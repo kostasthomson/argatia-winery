@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import { localizedAlternates } from "@/lib/seo";
+import { SITE, SITE_URL, pick } from "@/lib/site";
 import ArticleContent from "@/components/news/article-content";
 
 // Always render on demand — article IDs aren't known at build time
@@ -42,10 +44,7 @@ export async function generateMetadata({
 				publishedTime: article.date,
 				modifiedTime: article.updatedAt,
 			},
-			alternates: {
-				canonical: `/${locale}/news/${id}`,
-				languages: { el: `/el/news/${id}`, en: `/en/news/${id}` },
-			},
+			alternates: localizedAlternates(locale, `/news/${id}`),
 		};
 	} catch {
 		return {};
@@ -98,16 +97,16 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
 		},
 		publisher: {
 			"@type": "Organization",
-			name: "Αργατία Οινοποιείο",
+			name: pick(SITE.name, locale),
 			logo: {
 				"@type": "ImageObject",
-				url: "https://argatia.gr/images/logo.png",
+				url: `${SITE_URL}/images/brand/logo-gold.png`,
 			},
 		},
 		inLanguage: locale === "el" ? "el" : "en",
 		mainEntityOfPage: {
 			"@type": "WebPage",
-			"@id": `https://argatia.gr/${locale}/news/${article.id}`,
+			"@id": `${SITE_URL}/${locale}/news/${article.id}`,
 		},
 	};
 
@@ -119,26 +118,29 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
 			/>
 
 			{/* Hero */}
-			<section
-				className="relative h-[480px] flex items-center justify-center text-center text-white -mt-20 md:-mt-24"
-				style={{
-					background: article.imageUrl
-						? `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.45)), url('${article.imageUrl}') center/cover no-repeat`
-						: "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.45)), url('/images/winery.jpeg') center/cover no-repeat",
-				}}
-			>
-				<div className="container mx-auto px-6 max-w-3xl">
-					<h1
-						className="text-3xl md:text-5xl font-light tracking-wider"
-						style={{ fontFamily: "Georgia, serif" }}
-					>
+			<section className="relative flex items-center justify-center text-center text-white -mt-20 md:-mt-24 pt-20 md:pt-24 h-[480px]">
+				<Image
+					src={article.imageUrl ?? "/images/winery-hero.jpg"}
+					alt=""
+					fill
+					priority
+					sizes="100vw"
+					quality={72}
+					className="object-cover"
+				/>
+				<div
+					className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60"
+					aria-hidden="true"
+				/>
+				<div className="relative container mx-auto px-6 max-w-3xl">
+					<h1 className="text-3xl md:text-5xl tracking-wide text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
 						{title}
 					</h1>
 					<div
 						className="w-16 h-px bg-[var(--color-gold)] mx-auto mt-6 mb-4"
 						aria-hidden="true"
 					/>
-					<div className="flex items-center justify-center gap-4 text-sm opacity-80">
+					<div className="flex items-center justify-center gap-4 text-sm text-white">
 						<time dateTime={article.date}>{dateFormatted}</time>
 						<span aria-hidden="true">·</span>
 						<span>{article.author}</span>
@@ -152,7 +154,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
 					{/* Back link */}
 					<Link
 						href="/news"
-						className="inline-flex items-center gap-2 text-sm text-[var(--color-gold)] hover:text-[var(--color-gold-dark)] transition-colors mb-8"
+						className="inline-flex items-center gap-2 text-sm text-[var(--color-gold-ink)] hover:text-[var(--color-dark)] transition-colors mb-8"
 					>
 						<span aria-hidden="true">&larr;</span>
 						{t("backToNews")}
@@ -167,7 +169,6 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
 								fill
 								sizes="(max-width: 768px) 100vw, 768px"
 								className="object-cover"
-								priority
 							/>
 						</div>
 					)}
@@ -175,7 +176,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
 					{/* HTML content — DOMPurify-sanitized client-side after hydration */}
 					<ArticleContent
 						html={content}
-						className="prose prose-lg max-w-none prose-headings:font-light prose-headings:tracking-wide prose-a:text-[var(--color-gold)] prose-a:no-underline hover:prose-a:underline prose-blockquote:border-l-[var(--color-gold)] prose-blockquote:text-[var(--color-text-muted)] prose-img:rounded-lg prose-img:my-4 prose-hr:border-[var(--color-border)]"
+						className="prose prose-lg max-w-none prose-headings:font-normal prose-headings:tracking-wide prose-a:text-[var(--color-gold-ink)] prose-a:underline prose-blockquote:border-l-[var(--color-gold)] prose-blockquote:text-[var(--color-text-muted)] prose-img:rounded-lg prose-img:my-4 prose-hr:border-[var(--color-border)]"
 					/>
 
 					{/* Bottom nav */}

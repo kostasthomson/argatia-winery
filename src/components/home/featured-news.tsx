@@ -37,7 +37,7 @@ export default function FeaturedNews() {
             ))}
           </div>
         ) : (
-          <p className="text-center text-[var(--color-text-muted)] font-light py-8">
+          <p className="text-center text-[var(--color-text-muted)] font-normal py-8">
             {t("noNews")}
           </p>
         )}

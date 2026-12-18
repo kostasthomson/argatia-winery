@@ -8,13 +8,22 @@
     "type_en": "Red Wine",
     "description_el": "Ένας πολυποικιλιακός οίνος με κυρίαρχη ποικιλία το Ξινόμαυρο που παντρεύεται με τις ποικιλίες Νεγκόσκα και Μαυροδάφνη. Ένα κρασί ιδιαίτερα φρουτώδες με μέτριο σώμα, που μπορεί να συνοδέψει πιάτα με πουλερικά και μακαρονάδες με κόκκινη σάλτσα και τυριά.",
     "description_en": "A multi-variety wine with the dominant variety being Xinomauro, paired with Negoska and Mavrodafni. An especially fruity wine with medium body that can accompany dishes with poultry, pasta with red sauce and cheeses.",
-    "varieties": ["Ξινόμαυρο", "Νεγκόσκα", "Μαυροδάφνη"],
     "pairing_el": "Πουλερικά, μακαρονάδες με κόκκινη σάλτσα, τυριά",
     "pairing_en": "Poultry, pasta with red sauce, cheeses",
     "aging_el": "Ωρίμανση σε δεξαμενή",
     "aging_en": "Tank aged",
     "image": "/images/wines/red.png",
-    "order": 1
+    "order": 1,
+    "varieties_el": [
+      "Ξινόμαυρο",
+      "Νεγκόσκα",
+      "Μαυροδάφνη"
+    ],
+    "varieties_en": [
+      "Xinomavro",
+      "Negoska",
+      "Mavrodafni"
+    ]
   },
   {
     "id": "white",
@@ -25,13 +34,22 @@
     "type_en": "White Wine",
     "description_el": "Το λευκό μας κρασί παράγεται από τις ποικιλίες Μαλαγουζιά, Ασύρτικο και Ξινόμαυρο. Είναι ένα κρασί δεξαμενής που ωριμάζει με τις φίνες λάσπες του Ασύρτικου για περίπου 2-3 μήνες ανάλογα με τη χρονιά. Μετά από ένα χρόνο στη φιάλη είναι έτοιμο για να το απολαύσουμε.",
     "description_en": "Our white wine is produced from Malagousia, Assyrtiko, and Xinomauro varieties. It is a tank wine that matures on Assyrtiko's fine lees for approximately 2-3 months depending on the vintage. After one year in the bottle it is ready to enjoy.",
-    "varieties": ["Μαλαγουζιά", "Ασύρτικο", "Ξινόμαυρο"],
     "pairing_el": "Λιπαρά ψάρια, μακαρονάδες με θαλασσινά, πουλερικά",
     "pairing_en": "Fatty fish, seafood pasta, poultry",
     "aging_el": "2-3 μήνες στις φίνες λάσπες, 1 χρόνο στη φιάλη",
     "aging_en": "2-3 months on fine lees, 1 year in bottle",
     "image": "/images/wines/white.png",
-    "order": 2
+    "order": 2,
+    "varieties_el": [
+      "Μαλαγουζιά",
+      "Ασύρτικο",
+      "Ξινόμαυρο"
+    ],
+    "varieties_en": [
+      "Malagousia",
+      "Assyrtiko",
+      "Xinomavro"
+    ]
   },
   {
     "id": "nevma",
@@ -42,13 +60,20 @@
     "type_en": "Special Release",
     "description_el": "Ένα μοναδικό blend από τις ποικιλίες Νεγκόσκα και Μαυροδάφνη. Το κρασί αυτό «γεννήθηκε» το 2019 και από τότε παράγεται σε 650 φιάλες μόνο, όταν η χρονιά είναι εξαιρετική. Είναι μία διαφορετική πρόταση από το οινοποιείο μας που ταιριάζει πάρα πολύ καλά με παραδοσιακές τυρόπιτες.",
     "description_en": "A unique blend of Negoska and Mavrodafni varieties. This wine was 'born' in 2019 and has since been produced in only 650 bottles, and only when the vintage is exceptional. It is a different proposal from our winery that pairs very well with traditional cheese pies.",
-    "varieties": ["Νεγκόσκα", "Μαυροδάφνη"],
     "pairing_el": "Παραδοσιακές τυρόπιτες",
     "pairing_en": "Traditional cheese pies",
     "aging_el": "Ωρίμανση κατόπιν εξαιρετικής χρονιάς",
     "aging_en": "Aged only in exceptional vintages",
     "productionBottles": 650,
     "image": "/images/wines/nevma.png",
-    "order": 3
+    "order": 3,
+    "varieties_el": [
+      "Νεγκόσκα",
+      "Μαυροδάφνη"
+    ],
+    "varieties_en": [
+      "Negoska",
+      "Mavrodafni"
+    ]
   }
 ]

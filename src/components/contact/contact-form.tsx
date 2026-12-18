@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { SITE } from "@/lib/site";
 
 interface FormState {
   name: string;
@@ -96,20 +97,20 @@ export default function ContactForm() {
         className="p-8 bg-green-50 border border-green-200 rounded-xl text-center"
       >
         <p className="text-4xl mb-4" aria-hidden="true">✓</p>
-        <p className="text-[var(--color-dark)] font-light">{t("success")}</p>
+        <p className="text-[var(--color-dark)] font-normal">{t("success")}</p>
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-label={t("title")} className="space-y-6">
-      <h2 className="text-2xl font-light mb-6" style={{ fontFamily: "Georgia, serif" }}>
+      <h2 className="text-2xl font-normal mb-6" style={{ fontFamily: "var(--font-serif)" }}>
         {t("title")}
       </h2>
 
       {status === "error" && (
         <div role="alert" className="p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
-          {t("error")}
+          {t("error", { email: SITE.email })}
         </div>
       )}
 

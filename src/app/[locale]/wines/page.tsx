@@ -1,8 +1,11 @@
 import { useTranslations, useLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import { localizedAlternates } from "@/lib/seo";
+import PageHero from "@/components/ui/page-hero";
 import Image from "next/image";
 import winesDataRaw from "@/data/wines.json";
+import { SITE, SITE_URL, pick } from "@/lib/site";
 import type { Wine } from "@/types/wine";
 
 const winesData = winesDataRaw as Wine[];
@@ -22,12 +25,12 @@ function buildWineListJsonLd(locale: string) {
 					locale === "el"
 						? wine.description_el
 						: (wine.description_en ?? wine.description_el),
-				image: `https://argatia.gr${wine.image}`,
+				image: `${SITE_URL}${wine.image}`,
 				brand: { "@type": "Brand", name: "Αργατία / Argatia" },
 				manufacturer: {
 					"@type": "Organization",
-					name: "Αργατία Οινοποιείο",
-					url: "https://argatia.gr",
+					name: pick(SITE.name, locale),
+					url: SITE_URL,
 				},
 				countryOfOrigin: "GR",
 				additionalProperty: wine.abv
@@ -50,10 +53,7 @@ export async function generateMetadata({
 	return {
 		title: t("title"),
 		description: t("description"),
-		alternates: {
-			canonical: `/${locale}/wines`,
-			languages: { el: "/el/wines", en: "/en/wines" },
-		},
+		alternates: localizedAlternates(locale, "/wines"),
 	};
 }
 
@@ -75,34 +75,12 @@ export default function WinesPage() {
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(wineListJsonLd) }}
 			/>
 
-			{/* ══════════════════════════════════════════
-          PAGE HERO
-      ══════════════════════════════════════════ */}
-			<section
-				className="relative h-[480px] flex items-center justify-center text-center text-white"
-				style={{
-					background:
-						"linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.45)), url('/images/winery.jpeg') center/cover no-repeat",
-				}}
-				aria-label="Wines page hero"
-			>
-				<div className="container mx-auto px-6 max-w-3xl">
-					<p className="text-xs tracking-[0.4em] uppercase text-[var(--color-gold)] mb-4">
-						Naoussa · Xinomauro · Malagousia
-					</p>
-					<h1
-						className="text-4xl md:text-6xl font-light tracking-widest"
-						style={{ fontFamily: "Georgia, serif" }}
-					>
-						{t("title")}
-					</h1>
-					<div
-						className="w-16 h-px bg-[var(--color-gold)] mx-auto mt-6 mb-6"
-						aria-hidden="true"
-					/>
-					<p className="text-lg font-light opacity-80">{t("subtitle")}</p>
-				</div>
-			</section>
+			<PageHero
+				src="/images/winery-hero.jpg"
+				alt={t("heroAlt")}
+				title={t("title")} subtitle={t("subtitle")}
+				objectPosition="center"
+			/>
 
 			{/* ══════════════════════════════════════════
           WINE CARDS
@@ -134,7 +112,7 @@ export default function WinesPage() {
 											/>
 											<Image
 												src={wine.image}
-												alt={wine[`name_el`]}
+												alt={t("bottleAlt", { name: locale === "el" ? wine.name_el : wine.name_en })}
 												width={200}
 												height={340}
 												sizes="(max-width: 768px) 200px, 200px"
@@ -146,57 +124,57 @@ export default function WinesPage() {
 
 									{/* Wine details */}
 									<div>
-										<p className="text-xs tracking-[0.35em] uppercase text-[var(--color-gold)] mb-3 font-light">
+										<p className="text-xs tracking-[0.35em] uppercase text-[var(--color-gold-ink)] mb-3 font-normal">
 											{t(`${key}.type`)}
 										</p>
 										<h2
-											className="text-3xl md:text-4xl font-light mb-2"
-											style={{ fontFamily: "Georgia, serif" }}
+											className="text-3xl md:text-4xl font-normal mb-2"
+											style={{ fontFamily: "var(--font-serif)" }}
 										>
 											{t(`${key}.name`)}
 										</h2>
-										<p className="text-[var(--color-text-muted)] text-sm mb-6 font-light">
-											{wine.varieties.join(" · ")}
+										<p className="text-[var(--color-text-muted)] text-sm mb-6 font-normal">
+											{(locale === "el" ? wine.varieties_el : wine.varieties_en).join(" · ")}
 										</p>
-										<p className="text-[var(--color-dark)] leading-relaxed font-light mb-8 opacity-80">
+										<p className="text-[var(--color-dark)] leading-relaxed font-normal mb-8">
 											{t(`${key}.description`)}
 										</p>
 
 										{/* Detail rows */}
 										<dl className="space-y-4">
 											<div className="flex items-start gap-4 border-b border-[var(--color-border)] pb-4">
-												<dt className="w-32 flex-shrink-0 text-xs uppercase tracking-wider text-[var(--color-text-muted)] font-light pt-0.5">
+												<dt className="w-32 flex-shrink-0 text-xs uppercase tracking-wider text-[var(--color-text-muted)] font-normal pt-0.5">
 													{t("tastingNotes")}
 												</dt>
-												<dd className="text-sm font-light text-[var(--color-dark)]">
+												<dd className="text-sm font-normal text-[var(--color-dark)]">
 													{t(`${key}.tastingNotes`)}
 												</dd>
 											</div>
 											<div className="flex items-start gap-4 border-b border-[var(--color-border)] pb-4">
-												<dt className="w-32 flex-shrink-0 text-xs uppercase tracking-wider text-[var(--color-text-muted)] font-light pt-0.5">
+												<dt className="w-32 flex-shrink-0 text-xs uppercase tracking-wider text-[var(--color-text-muted)] font-normal pt-0.5">
 													{t("foodPairing")}
 												</dt>
-												<dd className="text-sm font-light text-[var(--color-dark)]">
+												<dd className="text-sm font-normal text-[var(--color-dark)]">
 													{t(`${key}.pairing`)}
 												</dd>
 											</div>
 											{wine.abv && (
 												<div className="flex items-start gap-4 border-b border-[var(--color-border)] pb-4">
-													<dt className="w-32 flex-shrink-0 text-xs uppercase tracking-wider text-[var(--color-text-muted)] font-light pt-0.5">
+													<dt className="w-32 flex-shrink-0 text-xs uppercase tracking-wider text-[var(--color-text-muted)] font-normal pt-0.5">
 														ABV
 													</dt>
-													<dd className="text-sm font-light text-[var(--color-dark)]">
+													<dd className="text-sm font-normal text-[var(--color-dark)]">
 														{wine.abv}%
 													</dd>
 												</div>
 											)}
 											{wine.productionBottles && (
 												<div className="flex items-start gap-4">
-													<dt className="w-32 flex-shrink-0 text-xs uppercase tracking-wider text-[var(--color-text-muted)] font-light pt-0.5">
+													<dt className="w-32 flex-shrink-0 text-xs uppercase tracking-wider text-[var(--color-text-muted)] font-normal pt-0.5">
 														{t("production")}
 													</dt>
-													<dd className="text-sm font-light text-[var(--color-dark)]">
-														{wine.productionBottles.toLocaleString()} bottles
+													<dd className="text-sm font-normal text-[var(--color-dark)]">
+														{t("bottlesCount", { count: wine.productionBottles.toLocaleString(locale === "el" ? "el-GR" : "en-US") })}
 													</dd>
 												</div>
 											)}

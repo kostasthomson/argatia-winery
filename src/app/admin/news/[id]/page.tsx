@@ -4,7 +4,7 @@ import { useParams, useRouter } from "next/navigation";
 import AuthGuard from "@/components/auth/auth-guard";
 import AdminHeader from "@/components/admin/admin-header";
 import NewsForm from "@/components/admin/news-form";
-import { useAdminNewsItem } from "@/hooks/useNews";
+import { useAdminNewsItem } from "@/hooks/useAdminNews";
 
 export default function AdminNewsEditPage() {
   return (

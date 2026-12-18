@@ -43,7 +43,13 @@ export default function NewsCard({ article }: NewsCardProps) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="h-full bg-gradient-to-br from-[var(--color-background)] to-[var(--color-gold-light)]" />
+          <Image
+            src="/images/winery-hero.jpg"
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover"
+          />
         )}
       </div>
 
@@ -51,27 +57,27 @@ export default function NewsCard({ article }: NewsCardProps) {
       <div className="p-6">
         <time
           dateTime={article.date}
-          className="text-xs tracking-wider uppercase text-[var(--color-gold)]"
+          className="text-xs tracking-wider uppercase text-[var(--color-gold-ink)]"
         >
           {dateFormatted}
         </time>
 
         <h3
-          className="text-xl font-light mt-2 mb-3 text-[var(--color-dark)] line-clamp-2"
-          style={{ fontFamily: "Georgia, serif" }}
+          className="text-xl font-normal mt-2 mb-3 text-[var(--color-dark)] line-clamp-2"
+          style={{ fontFamily: "var(--font-serif)" }}
         >
           {title}
         </h3>
 
         {excerpt && (
-          <p className="text-sm text-[var(--color-text-muted)] font-light line-clamp-3">
+          <p className="text-sm text-[var(--color-text-muted)] font-normal line-clamp-3">
             {excerpt}
           </p>
         )}
 
         <Link
           href={`/news/${article.id}`}
-          className="inline-flex items-center gap-1 mt-4 text-sm tracking-wider text-[var(--color-gold)] hover:text-[var(--color-gold-dark)] transition-colors"
+          className="inline-flex items-center gap-1 mt-4 text-sm tracking-wider text-[var(--color-gold-ink)] hover:text-[var(--color-gold-dark)] transition-colors"
         >
           {locale === "el" ? "Διαβάστε περισσότερα" : "Read more"}
           <span aria-hidden="true">&rarr;</span>

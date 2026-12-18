@@ -64,7 +64,7 @@ export default function NewsGrid() {
     return (
       <div className="text-center py-16 border border-dashed border-[var(--color-border)] rounded-2xl">
         <p className="text-4xl mb-4" aria-hidden="true">📰</p>
-        <p className="text-lg font-light text-[var(--color-text-muted)]">
+        <p className="text-lg font-normal text-[var(--color-text-muted)]">
           {t("noNews")}
         </p>
       </div>

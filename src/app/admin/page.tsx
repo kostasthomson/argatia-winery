@@ -50,7 +50,7 @@ function Dashboard() {
       {/* ── Content ── */}
       <main className="max-w-5xl mx-auto px-6 py-12" id="main-content">
         <div className="mb-10">
-          <h2 className="text-2xl font-light text-[#2c2c2c]" style={{ fontFamily: "Georgia, serif" }}>
+          <h2 className="text-2xl font-light text-[#2c2c2c]" style={{ fontFamily: "var(--font-serif)" }}>
             Καλωσήρθατε
           </h2>
           <p className="text-sm text-gray-400 mt-1">

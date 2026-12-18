@@ -7,12 +7,30 @@ import { useAuth } from "@/hooks/useAuth";
 import { signIn } from "@/lib/auth";
 import type { FirebaseError } from "firebase/app";
 
+const MAX_FAILURES = 5;
+const LOCKOUT_MS = 15 * 60 * 1000;
+const LOCK_KEY = "argatia-admin-login";
+
+function readLock(): { failures: number; lockedUntil: number } {
+  try {
+    const raw = localStorage.getItem(LOCK_KEY);
+    return raw ? JSON.parse(raw) : { failures: 0, lockedUntil: 0 };
+  } catch {
+    return { failures: 0, lockedUntil: 0 };
+  }
+}
+
 /**
  * Admin login page.
  * - Redirects to /admin if already authenticated.
  * - On submit, calls Firebase signInWithEmailAndPassword.
  * - Maps Firebase error codes to user-friendly messages.
- * - Rate-limited at the Firebase level (5 failed attempts → temporary lockout).
+ * - Rate-limited at the Firebase level (its own failed-attempt throttling) and
+ *   by a client-side lockout here (5 failures → 15 minutes, stored in
+ *   localStorage). The client lockout only slows casual guessing; the real
+ *   guards are Firebase Auth and the owner-UID Firestore/Storage rules.
+ * - Page loads are rate-limited and sent with X-Robots-Tag: noindex in
+ *   src/middleware.ts.
  */
 export default function LoginPage() {
   const { user, loading } = useAuth();
@@ -33,13 +51,34 @@ export default function LoginPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email.trim() || !password) return;
+
+    const lock = readLock();
+    if (Date.now() < lock.lockedUntil) {
+      const minutes = Math.ceil((lock.lockedUntil - Date.now()) / 60000);
+      setError(`Πάρα πολλές αποτυχημένες προσπάθειες. Δοκιμάστε ξανά σε ${minutes} λεπτά.`);
+      return;
+    }
+
     setError("");
     setSubmitting(true);
 
     try {
       await signIn(email.trim(), password);
+      localStorage.removeItem(LOCK_KEY);
       router.replace("/admin");
     } catch (err) {
+      const failures = lock.failures + 1;
+      try {
+        localStorage.setItem(
+          LOCK_KEY,
+          JSON.stringify({
+            failures: failures >= MAX_FAILURES ? 0 : failures,
+            lockedUntil: failures >= MAX_FAILURES ? Date.now() + LOCKOUT_MS : 0,
+          }),
+        );
+      } catch {
+        // storage unavailable: Firebase's own throttling still applies
+      }
       const code = (err as FirebaseError).code;
       setError(mapFirebaseError(code));
     } finally {
@@ -65,7 +104,7 @@ export default function LoginPage() {
           </p>
           <h1
             className="text-3xl font-light text-[#2c2c2c]"
-            style={{ fontFamily: "Georgia, serif" }}
+            style={{ fontFamily: "var(--font-serif)" }}
           >
             Σύνδεση Διαχειριστή
           </h1>

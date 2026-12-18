@@ -3,7 +3,7 @@
 import Link from "next/link";
 import AuthGuard from "@/components/auth/auth-guard";
 import AdminHeader from "@/components/admin/admin-header";
-import { useAdminNewsList } from "@/hooks/useNews";
+import { useAdminNewsList } from "@/hooks/useAdminNews";
 import { updateNewsItem } from "@/lib/news";
 import type { NewsItemClient } from "@/types/news";
 
@@ -38,7 +38,7 @@ function AdminNewsList() {
           <div>
             <h2
               className="text-2xl font-light text-[#2c2c2c]"
-              style={{ fontFamily: "Georgia, serif" }}
+              style={{ fontFamily: "var(--font-serif)" }}
             >
               Άρθρα
             </h2>

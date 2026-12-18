@@ -1,18 +1,30 @@
 {
   "nav": {
-    "home": "Home",
-    "about": "About",
+    "about": "The Winery",
     "vineyards": "Vineyards",
-    "wines": "Our Wines",
+    "wines": "Wines",
     "news": "News",
     "contact": "Contact",
-    "toggleMenu": "Toggle menu"
+    "visit": "Visit",
+    "book": "Book a visit",
+    "primary": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "switchTo": "Switch to Greek",
+    "homeLabel": "Argatia, home page",
+    "mobileHours": "Sat–Sun {opens}–{closes} · Mon–Fri by appointment",
+    "skip": "Skip to main content"
   },
   "home": {
     "hero": {
       "title": "Argatia",
-      "subtitle": "Argatia Winery in Rodochori, Naoussa — where tradition meets innovation at 480m elevation.",
-      "cta": "Discover Our Story"
+      "subtitle": "A family winery at the northernmost point of the Naoussa zone, with views of the foothills of Mount Vermio.",
+      "cta": "Our wines",
+      "eyebrow": "Rodochori, Naoussa · {elevation} metres · Organic farming",
+      "imageAlt": "Sunset over the Argatia vineyard at the foot of Mount Vermio",
+      "ctaVisit": "Visit us",
+      "scroll": "Scroll"
     },
     "news": {
       "title": "Latest News",
@@ -28,14 +40,20 @@
     },
     "about": {
       "title": "Our Story",
-      "subtitle": "Argatia — a tradition born from love for the land and wine",
-      "body": "Our founders united their skills, professional experience, and love for quality viticulture to establish Argatia in 2000. Organic farming, exclusively Greek grape varieties, and wines that express the place they come from.",
-      "learnMore": "Learn more"
+      "subtitle": "Argatia, a tradition born from love for the land",
+      "body": "Our parents, Panagiotis Georgiadis and Dr Charoula Spinthiropoulou, combined their skills, professional experience, love of quality viticulture and respect for Mother Earth, and in 2000 founded Georgiadis–Spinthiropoulou O.E., trading as Argatia. Our organic farming is certified by DIO. Today it is our turn to lead, Christoforos and Konstantinos, with the same respect for the land.",
+      "learnMore": "Get to know us"
+    },
+    "welcome": "Argatia winery is in Rodochori, Naoussa, at an altitude of 480 metres, at the northernmost point of the Naoussa zone. Everyone is welcome to visit the winery, take a tour of the production areas, learn about wine and taste different labels with a view of the foothills of Mount Vermio.",
+    "vineyards": {
+      "eyebrow": "Rodochori · Giannakochori · Vineyards at {min}–{max} m",
+      "imageAlt": "Rows of Argatia vines",
+      "cta": "See the vineyards"
     }
   },
   "about": {
     "meta": {
-      "title": "About the Winery | Argatia",
+      "title": "The Winery",
       "description": "The story of Argatia Winery. Founded in 2000 by Panagiotis Georgiadis and Dr. Charoula Spintheropoulou in Rodochori, Naoussa."
     },
     "title": "Our Winery",
@@ -84,11 +102,12 @@
         "bio": "Studied digital marketing at the American Farm School. His goal: the evolution of the winery and the spread of Argatia wines throughout the world."
       },
       "subtitle": "Two generations dedicated to quality"
-    }
+    },
+    "heroAlt": "Argatia winery in Rodochori, Naoussa"
   },
   "vineyards": {
     "meta": {
-      "title": "Vineyards & Terroir | Argatia",
+      "title": "Vineyards & Terroir",
       "description": "Argatia vineyards at three locations — Krasna, Lakka, Xerolacos. Organic farming, Greek grape varieties."
     },
     "title": "Vineyards & Terroir",
@@ -120,11 +139,14 @@
       "location": "Rodochori, Naoussa",
       "description": "Our newest vineyard is located in Xerolacos, Rodochori, at 550m elevation, with sandy-clay-loam soil and moderate calcium carbonate. It was planted in 2020 with Mavrodafni variety grafted onto 110R rootstock.",
       "soil": "Sandy-clay-loam"
-    }
+    },
+    "heroAlt": "Sunset over the Argatia vineyards",
+    "photoSoon": "Vineyard photo coming soon",
+    "elevationValue": "{value} m"
   },
   "wines": {
     "meta": {
-      "title": "Our Wines | Argatia",
+      "title": "Wines",
       "description": "Exceptional Greek wines from Argatia Winery. Red, White, and the special Argatia Nevma."
     },
     "title": "Our Wines",
@@ -156,11 +178,14 @@
       "pairing": "Traditional cheese pies",
       "limited": "Limited production of 650 bottles",
       "tastingNotes": "Dark fruits, chocolate, deep colour"
-    }
+    },
+    "heroAlt": "Argatia winery, exterior view",
+    "bottlesCount": "{count} bottles",
+    "bottleAlt": "Bottle of {name}"
   },
   "news": {
     "meta": {
-      "title": "News & Announcements | Argatia",
+      "title": "News & Announcements",
       "description": "Latest news from Argatia Winery — events, awards, announcements."
     },
     "title": "News & Announcements",
@@ -173,31 +198,18 @@
     "loadMore": "Load More",
     "loading": "Loading...",
     "comingSoon": "News articles will appear here soon. Please check back later.",
-    "articleNotFound": "Article not found."
+    "articleNotFound": "Article not found.",
+    "heroAlt": "Argatia winery"
   },
   "contact": {
     "meta": {
-      "title": "Contact | Argatia",
+      "title": "Contact",
       "description": "Contact Argatia Winery. Rodochori, Naoussa, Greece."
     },
     "title": "Contact",
     "subtitle": "Get in touch with us",
-    "address": {
-      "label": "Address",
-      "value": "Rodochori, Naoussa, Imathia, Greece"
-    },
-    "phone": {
-      "label": "Phone",
-      "value": "+30 23320 XXXXX"
-    },
     "email": {
-      "label": "Email",
-      "value": "info@argatia.gr"
-    },
-    "hours": {
-      "label": "Opening Hours",
-      "weekdays": "Monday - Saturday: 09:00 - 18:00",
-      "sunday": "Sunday: By appointment"
+      "label": "Email"
     },
     "form": {
       "title": "Send us a message",
@@ -220,17 +232,31 @@
       "submit": "Send Message",
       "submitting": "Sending...",
       "success": "Your message was sent successfully! We'll get back to you soon.",
-      "error": "There was an error. Please try again or contact us at info@argatia.gr."
+      "error": "There was an error. Please try again or contact us at {email}."
     },
     "social": {
       "title": "Follow Us",
       "facebook": "Facebook",
       "instagram": "Instagram",
       "youtube": "YouTube"
-    }
+    },
+    "address": {
+      "label": "Address"
+    },
+    "phone": {
+      "label": "Phone"
+    },
+    "hours": {
+      "label": "Opening hours",
+      "weekend": "Saturday–Sunday {opens}–{closes}",
+      "byAppointment": "Monday–Friday by appointment"
+    },
+    "heroAlt": "Argatia winery, Rodochori, Naoussa",
+    "directions": "Get directions",
+    "mapTitle": "Location of Argatia Winery"
   },
   "footer": {
-    "tagline": "Traditional winery in Naoussa committed to quality and tradition.",
+    "tagline": "Family-run organic winery in Rodochori, Naoussa, since 2000.",
     "quickLinks": "Quick Links",
     "followUs": "Follow Us",
     "copyright": "© {year} Argatia Winery. All rights reserved.",
@@ -238,10 +264,12 @@
     "organic": "Organic Wines",
     "navigate": "Navigate",
     "contact": "Contact",
-    "address": "Rodochori, Naoussa, 59200, Greece",
-    "phone": "+30 2332 0 22000",
     "rights": "All rights reserved.",
-    "location": "Rodochori, Naoussa, Macedonia"
+    "location": "Rodochori, Naoussa, Macedonia",
+    "hours": "Opening hours",
+    "hoursWeekend": "Saturday–Sunday {opens}–{closes}",
+    "hoursByAppointment": "Monday–Friday by appointment",
+    "legal": "© {year} {legalName}"
   },
   "common": {
     "loading": "Loading...",
@@ -308,5 +336,10 @@
       "imageAltEn": "Image alt text (English)",
       "authorLabel": "Author"
     }
+  },
+  "meta": {
+    "siteDescription": "Family-run organic winery in Rodochori, Naoussa, since 2000. Greek grape varieties, PDO Naoussa wines and winery visits.",
+    "homeTitle": "Argatia Winery | Organic wines from Naoussa",
+    "ogAlt": "Argatia Winery, Rodochori, Naoussa"
   }
 }

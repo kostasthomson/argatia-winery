@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import { localizedAlternates } from "@/lib/seo";
+import PageHero from "@/components/ui/page-hero";
 import NewsGrid from "@/components/news/news-grid";
 
 // Revalidate cached page every hour; ISR keeps content fresh without on-demand rebuilds.
@@ -17,10 +19,7 @@ export async function generateMetadata({
 	return {
 		title: t("title"),
 		description: t("description"),
-		alternates: {
-			canonical: `/${locale}/news`,
-			languages: { el: "/el/news", en: "/en/news" },
-		},
+		alternates: localizedAlternates(locale, "/news"),
 	};
 }
 
@@ -30,31 +29,12 @@ export default async function NewsPage({ params }: NewsPageProps) {
 
 	return (
 		<>
-			{/* ══════════════════════════════════════════
-          PAGE HERO
-      ══════════════════════════════════════════ */}
-			<section
-				className="relative h-[480px] flex items-center justify-center text-center text-white"
-				style={{
-					background:
-						"linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.45)), url('/images/winery.jpeg') center/cover no-repeat",
-				}}
-				aria-label="News page hero"
-			>
-				<div className="container mx-auto px-6 max-w-3xl">
-					<h1
-						className="text-4xl md:text-6xl font-light tracking-widest"
-						style={{ fontFamily: "Georgia, serif" }}
-					>
-						{t("title")}
-					</h1>
-					<div
-						className="w-16 h-px bg-[var(--color-gold)] mx-auto mt-6 mb-6"
-						aria-hidden="true"
-					/>
-					<p className="text-lg font-light opacity-80">{t("subtitle")}</p>
-				</div>
-			</section>
+			<PageHero
+				src="/images/winery-hero.jpg"
+				alt={t("heroAlt")}
+				title={t("title")} subtitle={t("subtitle")}
+				objectPosition="center"
+			/>
 
 			{/* ══════════════════════════════════════════
           NEWS GRID

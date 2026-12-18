@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://argatia.gr";
+import { SITE_URL as BASE_URL } from "@/lib/site";
+
+/** Static pages change only with a deploy, so their lastModified is the build time. */
+const BUILD_TIME = new Date();
 const LOCALES = ["el", "en"] as const;
 
 const STATIC_ROUTES = [
@@ -20,13 +23,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const route of STATIC_ROUTES) {
       entries.push({
         url: `${BASE_URL}/${locale}${route.path}`,
-        lastModified: new Date(),
+        lastModified: BUILD_TIME,
         changeFrequency: route.changeFrequency,
         priority: route.priority,
         alternates: {
-          languages: Object.fromEntries(
-            LOCALES.map((l) => [l, `${BASE_URL}/${l}${route.path}`]),
-          ),
+          languages: {
+            ...Object.fromEntries(
+              LOCALES.map((l) => [l, `${BASE_URL}/${l}${route.path}`]),
+            ),
+            "x-default": `${BASE_URL}/el${route.path}`,
+          },
         },
       });
     }
@@ -50,9 +56,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: "weekly",
             priority: 0.7,
             alternates: {
-              languages: Object.fromEntries(
-                LOCALES.map((l) => [l, `${BASE_URL}/${l}/news/${article.id}`]),
-              ),
+              languages: {
+                ...Object.fromEntries(
+                  LOCALES.map((l) => [l, `${BASE_URL}/${l}/news/${article.id}`]),
+                ),
+                "x-default": `${BASE_URL}/el/news/${article.id}`,
+              },
             },
           });
         }

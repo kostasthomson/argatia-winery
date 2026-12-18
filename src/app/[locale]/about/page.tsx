@@ -1,6 +1,8 @@
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import { localizedAlternates } from "@/lib/seo";
+import PageHero from "@/components/ui/page-hero";
 
 interface AboutPageProps {
 	params: Promise<{ locale: string }>;
@@ -14,10 +16,7 @@ export async function generateMetadata({
 	return {
 		title: t("title"),
 		description: t("description"),
-		alternates: {
-			canonical: `/${locale}/about`,
-			languages: { el: "/el/about", en: "/en/about" },
-		},
+		alternates: localizedAlternates(locale, "/about"),
 	};
 }
 
@@ -67,33 +66,12 @@ export default function AboutPage() {
 
 	return (
 		<>
-			{/* ══════════════════════════════════════════
-          PAGE HERO
-      ══════════════════════════════════════════ */}
-			<section
-				className="relative h-[480px] flex items-center justify-center text-center text-white"
-				style={{
-					background:
-						"linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.45)), url('/images/winery.jpeg') center/cover no-repeat",
-				}}
-				aria-label="About page hero"
-			>
-				<div className="container mx-auto px-6 max-w-3xl">
-					<p className="text-xs tracking-[0.4em] uppercase text-[var(--color-gold)] mb-4">
-						Est. 2000
-					</p>
-					<h1
-						className="text-4xl md:text-6xl font-light tracking-widest"
-						style={{ fontFamily: "Georgia, serif" }}
-					>
-						{t("title")}
-					</h1>
-					<div
-						className="w-16 h-px bg-[var(--color-gold)] mx-auto mt-6"
-						aria-hidden="true"
-					/>
-				</div>
-			</section>
+			<PageHero
+				src="/images/winery-house.jpg"
+				alt={t("heroAlt")}
+				title={t("title")}
+				objectPosition="center"
+			/>
 
 			{/* ══════════════════════════════════════════
           HISTORY
@@ -104,12 +82,12 @@ export default function AboutPage() {
 						<div className="fade-in">
 							<h2
 								id="history-heading"
-								className="text-3xl font-light mb-8"
-								style={{ fontFamily: "Georgia, serif" }}
+								className="text-3xl font-normal mb-8"
+								style={{ fontFamily: "var(--font-serif)" }}
 							>
 								{t("history.title")}
 							</h2>
-							<div className="space-y-5 text-[var(--color-dark)] font-light leading-relaxed opacity-80">
+							<div className="space-y-5 text-[var(--color-dark)] font-normal leading-relaxed">
 								<p>{t("history.founding")}</p>
 								<p>{t("history.vineyards")}</p>
 								<p>{t("history.tourism")}</p>
@@ -135,8 +113,8 @@ export default function AboutPage() {
 								<div key={year} className="flex gap-6 items-start">
 									<div className="flex-shrink-0 w-16 text-right">
 										<span
-											className="text-2xl font-light text-[var(--color-gold)]"
-											style={{ fontFamily: "Georgia, serif" }}
+											className="text-2xl font-normal text-[var(--color-gold-ink)]"
+											style={{ fontFamily: "var(--font-serif)" }}
 										>
 											{year}
 										</span>
@@ -148,7 +126,7 @@ export default function AboutPage() {
 											style={{ minHeight: "40px" }}
 										/>
 									</div>
-									<p className="text-sm text-[var(--color-text-muted)] font-light leading-relaxed pt-1">
+									<p className="text-sm text-[var(--color-text-muted)] font-normal leading-relaxed pt-1">
 										{label}
 									</p>
 								</div>
@@ -171,7 +149,7 @@ export default function AboutPage() {
 							className="w-16 h-px bg-[var(--color-gold)] mx-auto mb-8"
 							aria-hidden="true"
 						/>
-						<blockquote className="text-lg font-light leading-relaxed text-[var(--color-dark)] opacity-80 italic border-l-2 border-[var(--color-gold)] pl-6 text-left">
+						<blockquote className="text-lg font-normal leading-relaxed text-[var(--color-dark)] italic border-l-2 border-[var(--color-gold)] pl-6 text-left">
 							{t("argatia.text")}
 						</blockquote>
 					</div>
@@ -197,12 +175,12 @@ export default function AboutPage() {
 									{icon}
 								</div>
 								<h3
-									className="text-lg font-light mb-4 text-[var(--color-gold)]"
-									style={{ fontFamily: "Georgia, serif" }}
+									className="text-lg font-normal mb-4 text-[var(--color-gold-ink)]"
+									style={{ fontFamily: "var(--font-serif)" }}
 								>
 									{t(`philosophy.${titleKey}`)}
 								</h3>
-								<p className="text-sm text-[var(--color-text-muted)] leading-relaxed font-light">
+								<p className="text-sm text-[var(--color-text-muted)] leading-relaxed font-normal">
 									{t(`philosophy.${textKey}`)}
 								</p>
 							</div>
@@ -231,16 +209,16 @@ export default function AboutPage() {
 								>
 									<span className="text-3xl">🍷</span>
 								</div>
-								<p className="text-xs tracking-widest uppercase text-[var(--color-gold)] mb-1">
+								<p className="text-xs tracking-widest uppercase text-[var(--color-gold-ink)] mb-1">
 									{role}
 								</p>
 								<h3
-									className="text-xl font-light mb-3"
-									style={{ fontFamily: "Georgia, serif" }}
+									className="text-xl font-normal mb-3"
+									style={{ fontFamily: "var(--font-serif)" }}
 								>
 									{name}
 								</h3>
-								<p className="text-sm text-[var(--color-text-muted)] leading-relaxed font-light">
+								<p className="text-sm text-[var(--color-text-muted)] leading-relaxed font-normal">
 									{bio}
 								</p>
 							</article>
@@ -257,16 +235,16 @@ export default function AboutPage() {
 								>
 									<span className="text-3xl">✦</span>
 								</div>
-								<p className="text-xs tracking-widest uppercase text-[var(--color-gold)] mb-1">
+								<p className="text-xs tracking-widest uppercase text-[var(--color-gold-ink)] mb-1">
 									{role}
 								</p>
 								<h3
-									className="text-xl font-light mb-3"
-									style={{ fontFamily: "Georgia, serif" }}
+									className="text-xl font-normal mb-3"
+									style={{ fontFamily: "var(--font-serif)" }}
 								>
 									{name}
 								</h3>
-								<p className="text-sm text-[var(--color-text-muted)] leading-relaxed font-light">
+								<p className="text-sm text-[var(--color-text-muted)] leading-relaxed font-normal">
 									{bio}
 								</p>
 							</article>

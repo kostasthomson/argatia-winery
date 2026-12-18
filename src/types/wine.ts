@@ -15,8 +15,10 @@ export interface Wine {
   description_el: string;
   /** Full description in English */
   description_en: string;
-  /** Grape varieties used */
-  varieties: string[];
+  /** Grape varieties used, Greek names */
+  varieties_el: string[];
+  /** Grape varieties used, English names */
+  varieties_en: string[];
   /** Food pairing in Greek */
   pairing_el: string;
   /** Food pairing in English */

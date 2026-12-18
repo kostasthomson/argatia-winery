@@ -1,9 +1,11 @@
 import useSWR from "swr";
-import { getAllNews, getNewsItemById, toClientNewsItem } from "@/lib/news";
 import type { NewsItemClient } from "@/types/news";
 import type { ApiResponse } from "@/types/api";
 
 // ── Public hooks (fetch via API routes) ────────────────────────────
+// Keep this file free of Firebase imports: it is bundled on public pages,
+// and the Firebase SDK (Auth + Firestore) adds ~130 kB and blocking JS.
+// Admin hooks live in useAdminNews.ts.
 
 const apiFetcher = async (url: string) => {
   const res = await fetch(url);
@@ -68,40 +70,4 @@ export function useNewsItem(id: string | null) {
   );
 
   return { article: data ?? null, isLoading, error };
-}
-
-// ── Admin hooks (fetch directly from Firestore) ────────────────────
-
-/** Fetch ALL news (including drafts) for the admin panel. */
-export function useAdminNewsList() {
-  const { data, error, isLoading, mutate } = useSWR(
-    "admin-news",
-    async () => {
-      const items = await getAllNews();
-      return items.map(toClientNewsItem);
-    },
-    { revalidateOnFocus: false },
-  );
-
-  return {
-    articles: data ?? [],
-    isLoading,
-    error,
-    mutate,
-  };
-}
-
-/** Fetch a single news article (including drafts) for the admin editor. */
-export function useAdminNewsItem(id: string | null) {
-  const { data, error, isLoading, mutate } = useSWR(
-    id ? ["admin-news", id] : null,
-    async () => {
-      if (!id) return null;
-      const item = await getNewsItemById(id);
-      return item ? toClientNewsItem(item) : null;
-    },
-    { revalidateOnFocus: false },
-  );
-
-  return { article: data ?? null, isLoading, error, mutate };
 }

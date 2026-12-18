@@ -1,30 +1,37 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Noto_Sans, Noto_Serif_Display } from "next/font/google";
 import { getLocale } from "next-intl/server";
+import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+/** Body font: full Greek + Latin support, weight 400 for body copy. */
+const notoSans = Noto_Sans({
+  variable: "--font-noto-sans",
+  subsets: ["greek", "latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+/** Display serif for headings: full Greek support, self-hosted by next/font. */
+const notoSerif = Noto_Serif_Display({
+  variable: "--font-noto-serif",
+  subsets: ["greek", "latin"],
+  weight: ["300", "400", "500"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#f8f6f3",
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://argatia.gr"
-  ),
+  metadataBase: new URL(SITE_URL),
+  // The brand appears exactly once: pages supply only their own part ("Κρασιά"),
+  // the locale layout overrides this template per language.
   title: {
-    template: "%s | Αργατία Οινοποιείο",
-    default: "Αργατία Οινοποιείο | Νάουσα",
+    template: `%s | ${SITE.brand.el}`,
+    default: SITE.name.el,
   },
-  description:
-    "Οινοποιείο Αργατία — βιολογικά ελληνικά κρασιά από το Ροδοχώρι Νάουσας από το 2000.",
   robots: {
     index: true,
     follow: true,
@@ -56,9 +63,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${notoSans.variable} ${notoSerif.variable} antialiased`}>
         {children}
       </body>
     </html>

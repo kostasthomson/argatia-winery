@@ -1,6 +1,8 @@
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import { localizedAlternates } from "@/lib/seo";
+import PageHero from "@/components/ui/page-hero";
 import vineyardsData from "@/data/vineyards.json";
 
 interface VineyardsPageProps {
@@ -15,10 +17,7 @@ export async function generateMetadata({
 	return {
 		title: t("title"),
 		description: t("description"),
-		alternates: {
-			canonical: `/${locale}/vineyards`,
-			languages: { el: "/el/vineyards", en: "/en/vineyards" },
-		},
+		alternates: localizedAlternates(locale, "/vineyards"),
 	};
 }
 
@@ -28,40 +27,19 @@ export async function generateMetadata({
  */
 export default function VineyardsPage() {
 	const t = useTranslations("vineyards");
+	const locale = useLocale();
 
 	// Map vineyard JSON id to translation key
 	const vineyardKeys = ["krasna", "lakka", "xerolacos"] as const;
 
 	return (
 		<>
-			{/* ══════════════════════════════════════════
-          PAGE HERO
-      ══════════════════════════════════════════ */}
-			<section
-				className="relative h-[480px] flex items-center justify-center text-center text-white"
-				style={{
-					background:
-						"linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.45)), url('/images/winery.jpeg') center/cover no-repeat",
-				}}
-				aria-label="Vineyards page hero"
-			>
-				<div className="container mx-auto px-6 max-w-3xl">
-					<p className="text-xs tracking-[0.4em] uppercase text-[var(--color-gold)] mb-4">
-						Naoussa · Macedonia · Greece
-					</p>
-					<h1
-						className="text-4xl md:text-6xl font-light tracking-widest"
-						style={{ fontFamily: "Georgia, serif" }}
-					>
-						{t("title")}
-					</h1>
-					<div
-						className="w-16 h-px bg-[var(--color-gold)] mx-auto mt-6 mb-6"
-						aria-hidden="true"
-					/>
-					<p className="text-lg font-light opacity-80">{t("subtitle")}</p>
-				</div>
-			</section>
+			<PageHero
+				src="/images/hero-sunset.jpg"
+				alt={t("heroAlt")}
+				title={t("title")} subtitle={t("subtitle")}
+				objectPosition="center"
+			/>
 
 			{/* ══════════════════════════════════════════
           VINEYARD CARDS
@@ -82,34 +60,37 @@ export default function VineyardsPage() {
 									key={vineyard.id}
 									className={`grid grid-cols-1 md:grid-cols-2 gap-12 items-center fade-in ${isEven ? "" : "md:[&>*:first-child]:order-last"}`}
 								>
-									{/* Vineyard image placeholder */}
-									<div
-										className="relative h-72 md:h-96 rounded-2xl overflow-hidden bg-gradient-to-br from-[var(--color-background)] to-[var(--color-gold-light)] flex items-center justify-center"
-										aria-hidden="true"
-									>
-										<div className="text-center">
-											<p className="text-6xl mb-4">🍇</p>
-											<p className="text-sm tracking-widest uppercase text-[var(--color-gold)] font-light">
-												{t(`${key}.name`)}
+									{/* TODO(owner): per-parcel photo. Until then a typographic elevation panel
+									    (the map comes in phase 3). */}
+									<div className="relative h-72 md:h-96 rounded-2xl overflow-hidden bg-gradient-to-br from-[var(--color-background)] to-[var(--color-gold-light)] border border-[var(--color-gold-medium)] flex items-center justify-center">
+										<div className="text-center px-6">
+											<p className="text-xs tracking-[0.35em] uppercase text-[var(--color-gold-ink)] mb-2">
+												{t("elevation")}
 											</p>
-											<p className="text-xs text-[var(--color-text-muted)] mt-1">
-												{vineyard.elevationM}m
+											<p
+												className="text-7xl md:text-8xl text-[var(--color-dark)] leading-none"
+												style={{ fontFamily: "var(--font-serif)" }}
+											>
+												{t("elevationValue", { value: vineyard.elevationM })}
+											</p>
+											<p className="mt-4 text-sm tracking-widest uppercase text-[var(--color-text-muted)]">
+												{t(`${key}.name`)} · {t(`${key}.location`)}
 											</p>
 										</div>
 									</div>
 
 									{/* Vineyard info */}
 									<div>
-										<p className="text-xs tracking-[0.35em] uppercase text-[var(--color-gold)] mb-3 font-light">
+										<p className="text-xs tracking-[0.35em] uppercase text-[var(--color-gold-ink)] mb-3 font-normal">
 											{t(`${key}.location`)}
 										</p>
 										<h2
-											className="text-3xl md:text-4xl font-light mb-5"
-											style={{ fontFamily: "Georgia, serif" }}
+											className="text-3xl md:text-4xl font-normal mb-5"
+											style={{ fontFamily: "var(--font-serif)" }}
 										>
 											{t(`${key}.name`)}
 										</h2>
-										<p className="text-[var(--color-text-muted)] leading-relaxed font-light mb-8">
+										<p className="text-[var(--color-text-muted)] leading-relaxed font-normal mb-8">
 											{t(`${key}.description`)}
 										</p>
 
@@ -118,7 +99,7 @@ export default function VineyardsPage() {
 											{[
 												{
 													label: t("elevation"),
-													value: `${vineyard.elevationM}m`,
+													value: t("elevationValue", { value: vineyard.elevationM }),
 												},
 												{
 													label: t("established"),
@@ -127,18 +108,18 @@ export default function VineyardsPage() {
 												{ label: t("soil"), value: t(`${key}.soil`) },
 												{
 													label: t("varieties"),
-													value: vineyard.varieties.join(", "),
+													value: (locale === "el" ? vineyard.varieties_el : vineyard.varieties_en).join(", "),
 												},
-												{ label: t("rootstock"), value: vineyard.rootstock },
+												{ label: t("rootstock"), value: vineyard.rootstock.join(", ") },
 											].map(({ label, value }) => (
 												<div
 													key={label}
 													className="border-l-2 border-[var(--color-gold-medium)] pl-4"
 												>
-													<dt className="text-xs uppercase tracking-wider text-[var(--color-text-muted)] font-light mb-1">
+													<dt className="text-xs uppercase tracking-wider text-[var(--color-text-muted)] font-normal mb-1">
 														{label}
 													</dt>
-													<dd className="text-sm font-light text-[var(--color-dark)]">
+													<dd className="text-sm font-normal text-[var(--color-dark)]">
 														{value}
 													</dd>
 												</div>
@@ -168,17 +149,17 @@ export default function VineyardsPage() {
 							className="w-16 h-px bg-[var(--color-gold)] mx-auto mb-8"
 							aria-hidden="true"
 						/>
-						<p className="text-lg font-light leading-relaxed text-[var(--color-dark)] opacity-80 mb-8">
+						<p className="text-lg font-normal leading-relaxed text-[var(--color-dark)] mb-8">
 							{t("organic.text")}
 						</p>
 						<div className="inline-flex items-center gap-3 border border-[var(--color-gold)] rounded-full px-8 py-3">
 							<span
-								className="text-[var(--color-gold)] text-lg"
+								className="text-[var(--color-gold-ink)] text-lg"
 								aria-hidden="true"
 							>
 								✦
 							</span>
-							<span className="text-sm tracking-widest uppercase text-[var(--color-dark)] font-light">
+							<span className="text-sm tracking-widest uppercase text-[var(--color-dark)] font-normal">
 								{t("organic.certified")}
 							</span>
 						</div>

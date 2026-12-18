@@ -1,9 +1,11 @@
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import winesData from "@/data/wines.json";
+import { SITE } from "@/lib/site";
+import { localizedAlternates } from "@/lib/seo";
 import FeaturedNews from "@/components/home/featured-news";
 
 interface HomePageProps {
@@ -14,156 +16,114 @@ export async function generateMetadata({
 	params,
 }: HomePageProps): Promise<Metadata> {
 	const { locale } = await params;
-	await getTranslations({ locale, namespace: "home.hero" });
+	const t = await getTranslations({ locale, namespace: "meta" });
 
 	return {
-		title:
-			locale === "el" ? "Αρχική | Αργατία Οινοποιείο" : "Home | Argatia Winery",
-		description:
-			locale === "el"
-				? "Οινοποιείο Αργατία στο Ροδοχώρι Νάουσας — βιολογικά ελληνικά κρασιά από το 2000."
-				: "Argatia Winery in Rodochori, Naoussa — organic Greek wines since 2000.",
-		alternates: {
-			canonical: `/${locale}`,
-			languages: { el: "/el", en: "/en" },
-		},
+		// `absolute` skips the "%s | brand" template: the home title already names the brand.
+		title: { absolute: t("homeTitle") },
+		description: t("siteDescription"),
+		alternates: localizedAlternates(locale),
 	};
 }
 
-const organizationJsonLd = {
-	"@context": "https://schema.org",
-	"@type": "Winery",
-	name: "Αργατία Οινοποιείο",
-	alternateName: "Argatia Winery",
-	url: "https://argatia.gr",
-	logo: "https://argatia.gr/images/logo.png",
-	description:
-		"Βιολογικό οινοποιείο στο Ροδοχώρι Νάουσας, Μακεδονία. Organic winery in Rodochori, Naoussa, Macedonia, Greece.",
-	foundingDate: "2000",
-	address: {
-		"@type": "PostalAddress",
-		streetAddress: "Ροδοχώρι",
-		addressLocality: "Νάουσα",
-		addressRegion: "Ημαθία",
-		addressCountry: "GR",
-	},
-	geo: {
-		"@type": "GeoCoordinates",
-		latitude: 40.63,
-		longitude: 22.06,
-	},
-	contactPoint: {
-		"@type": "ContactPoint",
-		email: "info@argatia.gr",
-		contactType: "customer service",
-	},
-	sameAs: [
-		"https://www.instagram.com/argatia_winery",
-		"https://www.facebook.com/argatia",
-	],
-};
-
 export default function HomePage() {
+	const locale = useLocale();
 	const hero = useTranslations("home.hero");
 	const about = useTranslations("home.about");
 	const winesT = useTranslations("home.wines");
-
+	const vineyardsT = useTranslations("home.vineyards");
 	const winesDetail = useTranslations("wines");
 	const nav = useTranslations("nav");
+	const home = useTranslations("home");
 
 	return (
 		<>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-			/>
 			{/* ══════════════════════════════════════════
-          HERO SECTION
-          Full-viewport background image with fade-in headline.
+          HERO
+          next/image (priority = the page's LCP image), sunset photo from the owner.
           Negative margin pulls it under the fixed header.
       ══════════════════════════════════════════ */}
 			<section
 				id="home"
-				className="relative flex items-center justify-center min-h-screen text-center text-white -mt-20 md:-mt-24"
-				style={{
-					background:
-						"linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.45)), url('/images/winery.jpeg') center/cover no-repeat",
-				}}
-				aria-label="Hero section"
+				data-hero
+				className="relative flex items-end min-h-[600px] h-[88svh] md:h-screen text-white -mt-20 md:-mt-24"
 			>
-				<div className="container animate-fadeInUp px-6 max-w-3xl mx-auto">
-					<p className="text-xs tracking-[0.4em] uppercase text-[var(--color-gold)] mb-4 font-light">
-						Rodochori · Naoussa · Greece
+				<Image
+					src="/images/hero-sunset.jpg"
+					alt={hero("imageAlt")}
+					fill
+					priority
+					sizes="100vw"
+					quality={72}
+					className="object-cover object-[35%_50%] md:object-center"
+				/>
+				<div
+					className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-black/75"
+					aria-hidden="true"
+				/>
+				<div className="relative w-full mx-auto px-6 max-w-[1160px] pb-16 md:pb-20 animate-fadeInUp">
+					<p className="eyebrow-light text-sm tracking-[0.08em] font-medium mb-3">
+						{hero("eyebrow", { elevation: SITE.elevationM })}
 					</p>
-					<h1
-						className="text-5xl md:text-7xl font-light tracking-widest mb-6"
-						style={{ fontFamily: "Georgia, serif" }}
-					>
+					<h1 className="text-5xl md:text-8xl tracking-wide text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
 						{hero("title")}
 					</h1>
-					<div
-						className="w-16 h-px bg-[var(--color-gold)] mx-auto mb-6"
-						aria-hidden="true"
-					/>
-					<p className="text-lg md:text-xl font-light leading-relaxed mb-10 opacity-90 max-w-2xl mx-auto">
+					<p className="text-lg md:text-xl max-w-xl mt-4 mb-8 text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.45)]">
 						{hero("subtitle")}
 					</p>
-					<Link
-						href="/about"
-						className="btn btn-primary text-sm tracking-widest uppercase"
-					>
-						{hero("cta")}
-					</Link>
-				</div>
-
-				{/* Scroll indicator */}
-				<div
-					className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60"
-					aria-hidden="true"
-				>
-					<span className="text-xs tracking-widest uppercase text-white">
-						Scroll
-					</span>
-					<svg width="16" height="24" viewBox="0 0 16 24" fill="none">
-						<rect
-							x="1"
-							y="1"
-							width="14"
-							height="22"
-							rx="7"
-							stroke="white"
-							strokeWidth="1.5"
-						/>
-						<circle cx="8" cy="8" r="2" fill="white">
-							<animateTransform
-								attributeName="transform"
-								type="translate"
-								values="0,0;0,8;0,0"
-								dur="1.8s"
-								repeatCount="indefinite"
-							/>
-						</circle>
-					</svg>
+					<div className="flex flex-wrap gap-3">
+						<Link
+							href="/wines"
+							className="btn btn-gold text-sm tracking-widest uppercase font-medium"
+						>
+							{hero("cta")}
+						</Link>
+						<Link
+							href="/contact"
+							className="btn btn-primary !border-white text-sm tracking-widest uppercase font-medium hover:!bg-white hover:!text-[var(--color-dark)]"
+						>
+							{hero("ctaVisit")}
+						</Link>
+					</div>
 				</div>
 			</section>
 
 			{/* ══════════════════════════════════════════
-          ABOUT SNAPSHOT
-          Brief company introduction with a CTA to the full about page.
+          WELCOME
+          Owner's new welcome text: large, dark, on a plain background.
       ══════════════════════════════════════════ */}
-			<section id="about" className="section" aria-labelledby="about-heading">
+			<section className="py-16 md:py-20" aria-label={nav("about")}>
+				<div className="mx-auto px-6 max-w-[900px]">
+					<p
+						className="text-center text-[clamp(1.375rem,2.4vw,1.8rem)] leading-[1.5] text-[#2c2622]"
+						style={{ fontFamily: "var(--font-serif)" }}
+					>
+						{home("welcome")}
+					</p>
+				</div>
+			</section>
+
+			{/* ══════════════════════════════════════════
+          STORY SNAPSHOT
+      ══════════════════════════════════════════ */}
+			<section id="about" className="section-alt" aria-labelledby="about-heading">
 				<div className="container mx-auto px-6 max-w-[1200px]">
 					<div className="max-w-3xl mx-auto text-center fade-in">
-						<h2 id="about-heading" className="section-title">
-							{about("title")}
+						<p className="text-sm tracking-[0.12em] uppercase text-[var(--color-gold-ink)] font-medium mb-3">
+							{home("about.title")}
+						</p>
+						<h2
+							id="about-heading"
+							className="text-3xl md:text-4xl mb-6"
+						>
+							{about("subtitle")}
 						</h2>
-						<p className="section-subtitle">{about("subtitle")}</p>
-						<p className="text-[var(--color-dark)] leading-relaxed text-lg font-light mb-8 opacity-80">
+						<p className="text-[var(--color-dark)] leading-relaxed text-lg mb-8">
 							{about("body")}
 						</p>
 						<Link
 							href="/about"
-							className="btn btn-outline text-sm tracking-widest uppercase"
+							className="btn btn-outline text-sm tracking-widest uppercase font-medium"
 						>
 							{about("learnMore")}
 						</Link>
@@ -173,13 +133,8 @@ export default function HomePage() {
 
 			{/* ══════════════════════════════════════════
           WINES PREVIEW
-          3 wine cards on an off-white background.
       ══════════════════════════════════════════ */}
-			<section
-				id="wines"
-				className="section-alt"
-				aria-labelledby="wines-heading"
-			>
+			<section id="wines" className="section" aria-labelledby="wines-heading">
 				<div className="container mx-auto px-6 max-w-[1200px]">
 					<h2 id="wines-heading" className="section-title">
 						{winesT("title")}
@@ -189,6 +144,7 @@ export default function HomePage() {
 					<div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-4">
 						{winesData.map((wine) => {
 							const nameKey = wine.id as "red" | "white" | "nevma";
+							const name = locale === "el" ? wine.name_el : wine.name_en;
 							return (
 								<article
 									key={wine.id}
@@ -197,7 +153,7 @@ export default function HomePage() {
 									<div className="relative h-56 bg-gradient-to-b from-[var(--color-background)] to-white overflow-hidden flex items-center justify-center">
 										<Image
 											src={wine.image}
-											alt={wine[`name_el`]}
+											alt={winesDetail("bottleAlt", { name })}
 											width={120}
 											height={200}
 											sizes="120px"
@@ -206,16 +162,13 @@ export default function HomePage() {
 										/>
 									</div>
 									<div className="p-6">
-										<p className="text-xs tracking-widest uppercase text-[var(--color-gold)] mb-2 font-light">
+										<p className="text-xs tracking-widest uppercase text-[var(--color-gold-ink)] mb-2 font-medium">
 											{winesDetail(`${nameKey}.type`)}
 										</p>
-										<h3
-											className="text-xl font-light mb-3"
-											style={{ fontFamily: "Georgia, serif" }}
-										>
+										<h3 className="text-xl mb-3">
 											{winesDetail(`${nameKey}.name`)}
 										</h3>
-										<p className="text-sm text-[var(--color-text-muted)] leading-relaxed font-light line-clamp-3">
+										<p className="text-sm text-[var(--color-text-muted)] leading-relaxed line-clamp-3">
 											{winesDetail(`${nameKey}.description`)}
 										</p>
 									</div>
@@ -227,7 +180,7 @@ export default function HomePage() {
 					<div className="text-center mt-12">
 						<Link
 							href="/wines"
-							className="btn btn-gold text-sm tracking-widest uppercase"
+							className="btn btn-gold text-sm tracking-widest uppercase font-medium"
 						>
 							{winesT("viewAll")}
 						</Link>
@@ -241,36 +194,45 @@ export default function HomePage() {
 			<FeaturedNews />
 
 			{/* ══════════════════════════════════════════
-          VINEYARD TEASER BANNER
-          Full-width image with an overlay CTA.
+          VINEYARD BANNER
+          Static next/image (the old background-attachment: fixed janked on iOS).
+          States the real altitudes: winery 480 m, vineyards 250–550 m.
       ══════════════════════════════════════════ */}
 			<section
-				className="relative py-32 text-center text-white"
-				style={{
-					background:
-						"linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/images/vineyard.jpg') center/cover no-repeat fixed",
-				}}
-				aria-label="Vineyard CTA"
+				className="relative py-32 text-center text-white overflow-hidden"
+				aria-labelledby="vineyard-banner-heading"
 			>
-				<div className="container mx-auto px-6 max-w-2xl fade-in">
-					<p className="text-xs tracking-[0.4em] uppercase text-[var(--color-gold)] mb-4">
-						480m · Naoussa · Macedonia
+				<Image
+					src="/images/vineyard-aerial.jpg"
+					alt={vineyardsT("imageAlt")}
+					fill
+					sizes="100vw"
+					quality={72}
+					className="object-cover object-center"
+				/>
+				<div className="absolute inset-0 bg-black/55" aria-hidden="true" />
+				<div className="relative container mx-auto px-6 max-w-2xl fade-in">
+					<p className="eyebrow-light text-sm tracking-[0.1em] font-medium mb-4">
+						{vineyardsT("eyebrow", {
+							min: SITE.vineyardElevationM.min,
+							max: SITE.vineyardElevationM.max,
+						})}
 					</p>
 					<h2
-						className="text-3xl md:text-5xl font-light tracking-wide mb-6"
-						style={{ fontFamily: "Georgia, serif" }}
+						id="vineyard-banner-heading"
+						className="text-3xl md:text-5xl tracking-wide mb-6 text-white"
 					>
 						{nav("vineyards")}
 					</h2>
 					<div
-						className="w-16 h-px bg-[var(--color-gold)] mx-auto mb-6"
+						className="w-16 h-px bg-[var(--color-gold)] mx-auto mb-8"
 						aria-hidden="true"
 					/>
 					<Link
 						href="/vineyards"
-						className="btn btn-primary text-sm tracking-widest uppercase"
+						className="btn btn-primary !border-white text-sm tracking-widest uppercase font-medium hover:!bg-white hover:!text-[var(--color-dark)]"
 					>
-						{nav("vineyards")} →
+						{vineyardsT("cta")} →
 					</Link>
 				</div>
 			</section>

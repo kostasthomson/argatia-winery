@@ -273,7 +273,7 @@ export default function NewsForm({ article, onSuccess }: NewsFormProps) {
       <fieldset className="space-y-5">
         <legend
           className="text-lg font-light text-[#2c2c2c] mb-4 flex items-center gap-2"
-          style={{ fontFamily: "Georgia, serif" }}
+          style={{ fontFamily: "var(--font-serif)" }}
         >
           <span className="w-2 h-2 rounded-full bg-blue-500" aria-hidden="true" />
           Ελληνικά (υποχρεωτικό)
@@ -350,7 +350,7 @@ export default function NewsForm({ article, onSuccess }: NewsFormProps) {
       <fieldset className="space-y-5">
         <legend
           className="text-lg font-light text-[#2c2c2c] mb-4 flex items-center gap-2"
-          style={{ fontFamily: "Georgia, serif" }}
+          style={{ fontFamily: "var(--font-serif)" }}
         >
           <span className="w-2 h-2 rounded-full bg-gray-400" aria-hidden="true" />
           English (προαιρετικό)
@@ -427,7 +427,7 @@ export default function NewsForm({ article, onSuccess }: NewsFormProps) {
       <fieldset className="space-y-4" data-field="image">
         <legend
           className="text-lg font-light text-[#2c2c2c] mb-4"
-          style={{ fontFamily: "Georgia, serif" }}
+          style={{ fontFamily: "var(--font-serif)" }}
         >
           Εικόνα
         </legend>
@@ -520,7 +520,7 @@ export default function NewsForm({ article, onSuccess }: NewsFormProps) {
       <fieldset className="space-y-5">
         <legend
           className="text-lg font-light text-[#2c2c2c] mb-4"
-          style={{ fontFamily: "Georgia, serif" }}
+          style={{ fontFamily: "var(--font-serif)" }}
         >
           Ρυθμίσεις
         </legend>

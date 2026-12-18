@@ -10,6 +10,8 @@
   /* Brand Colors */
   --color-gold: #c69d53;
   --color-gold-dark: #b8925a;
+  /* Small gold text on light backgrounds (AA contrast) */
+  --color-gold-ink: #8a6a2f;
   --color-gold-white: hsl(39, 50%, 65%);
   --color-gold-light: rgba(198, 157, 83, 0.1);
   --color-gold-medium: rgba(198, 157, 83, 0.3);
@@ -17,13 +19,13 @@
   --color-background: #f8f6f3;
   --color-white: #ffffff;
   --color-wine-red: #8b1538;
-  --color-text-muted: #666666;
+  --color-text-muted: #5a5a5a;
   --color-border: rgba(198, 157, 83, 0.15);
 
   /* Typography */
-  --font-serif: "Georgia", serif;
-  --font-sans: var(--font-geist-sans), Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-serif: var(--font-noto-serif), Georgia, serif;
+  --font-sans: var(--font-noto-sans), Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Spacing */
   --section-padding: 6rem 0;
@@ -61,7 +63,9 @@ body {
   background: var(--color-white);
   color: var(--color-dark);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 400;
+  line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -78,16 +82,16 @@ h4,
 h5,
 h6 {
   font-family: var(--font-serif);
-  font-weight: 300;
-  line-height: 1.3;
-  color: var(--color-gold-white);
+  font-weight: 400;
+  line-height: 1.2;
+  /* colour is inherited: an unlayered colour here would beat Tailwind's text-* utilities */
 }
 
 /* Section titles with gold underline accent */
 .section-title {
   text-align: center;
   font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 300;
+  font-weight: 400;
   margin-bottom: 0.75rem;
   color: var(--color-dark);
   position: relative;
@@ -105,9 +109,9 @@ h6 {
 .section-subtitle {
   text-align: center;
   color: var(--color-text-muted);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   margin-bottom: 3rem;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 /* ============================================================
@@ -170,7 +174,7 @@ h6 {
 /* Gold filled button */
 .btn-gold {
   background: var(--color-gold);
-  color: var(--color-white);
+  color: #1d1a17; /* dark text: white on #c69d53 fails AA */
   border: 2px solid var(--color-gold);
 }
 
@@ -217,8 +221,9 @@ h6 {
 .nav-link {
   text-decoration: none;
   /* color: var(--color-dark); */
-  font-weight: 300;
-  font-size: 0.95rem;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
   transition: color 0.3s ease;
   position: relative;
   padding-bottom: 2px;
@@ -236,7 +241,7 @@ h6 {
 }
 
 .nav-link:hover {
-  color: var(--color-gold);
+  color: var(--nav-accent, var(--color-gold-ink));
 }
 
 .nav-link:hover::after {
@@ -244,7 +249,7 @@ h6 {
 }
 
 .nav-link.active {
-  color: var(--color-gold);
+  color: var(--nav-accent, var(--color-gold-ink));
 }
 
 .nav-link.active::after {
@@ -274,7 +279,7 @@ h6 {
 }
 
 .form-input::placeholder {
-  color: #aaa;
+  color: #767676;
 }
 
 /* Error state — red border + glow on invalid inputs */
@@ -416,21 +421,21 @@ h6 {
 
 .prose {
   color: var(--color-dark);
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .prose h2,
 .prose h3,
 .prose h4 {
   font-family: var(--font-serif);
-  font-weight: 300;
-  letter-spacing: 0.03em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--color-dark);
 }
 
 .prose a {
-  color: var(--color-gold);
-  text-decoration: none;
+  color: var(--color-gold-ink);
+  text-decoration: underline;
 }
 
 .prose a:hover {
@@ -467,5 +472,58 @@ h6 {
 
   .section-title {
     font-size: 1.75rem;
+  }
+}
+
+/* ============================================================
+   HERO / SERIF HELPERS / MOTION
+   ============================================================ */
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+/* Gold text that must stay readable on light backgrounds */
+.text-gold-ink {
+  color: var(--color-gold-ink);
+}
+
+/* Gold (#c69d53) text is only used on dark photo/dark-bg heroes. */
+.eyebrow-light {
+  color: #f0dcb3;
+}
+
+/* Full-screen mobile menu */
+.mobile-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.mobile-menu[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fade-in {
+    opacity: 1;
+    transform: none;
   }
 }

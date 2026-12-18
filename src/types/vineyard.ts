@@ -17,8 +17,10 @@ export interface Vineyard {
   soil_el: string;
   /** Soil type description in English */
   soil_en: string;
-  /** Grape varieties planted */
-  varieties: string[];
+  /** Grape varieties planted, Greek names */
+  varieties_el: string[];
+  /** Grape varieties planted, English names */
+  varieties_en: string[];
   /** Rootstock used */
   rootstock: string[];
   /** Full description in Greek */
