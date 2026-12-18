@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import AuthProvider from "@/components/auth/auth-provider";
+import { fontClassName } from "@/lib/fonts";
+import "../globals.css";
 
 // Admin pages are always server-rendered on demand (never statically generated)
 // because they require live Firebase Auth state and real credentials.
 export const dynamic = "force-dynamic";
+
+export const viewport: Viewport = { themeColor: "#f8f6f3" };
 
 export const metadata: Metadata = {
   title: {
@@ -15,10 +19,16 @@ export const metadata: Metadata = {
 };
 
 /**
- * Admin area layout.
- * Isolated from the public locale layout — no Header/Footer, no i18n provider.
+ * Admin root layout (its own <html>, separate from the public locale tree).
+ * No Header/Footer, no i18n provider.
  * AuthProvider makes useAuth() available to all admin child components.
  */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <AuthProvider>{children}</AuthProvider>;
+  return (
+    <html lang="el">
+      <body className={fontClassName}>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
+    </html>
+  );
 }

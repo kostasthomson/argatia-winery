@@ -63,6 +63,6 @@ export const config = {
   // Exclude: API routes, Next.js internals, static assets, and /admin/** (except /admin/login)
   matcher: [
     "/admin/login",
-    "/((?!api|admin|_next/static|_next/image|favicon.ico|images|robots.txt|sitemap.xml|opengraph-image|twitter-image).*)",
+    "/((?!api|admin|_next/static|_next/image|favicon.ico|images|robots.txt|sitemap.xml|llms.txt|llms-full.txt|opengraph-image|twitter-image).*)",
   ],
 };

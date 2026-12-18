@@ -1,7 +1,9 @@
-import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { useTranslations, useLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { use } from "react";
 import type { Metadata } from "next";
-import { localizedAlternates } from "@/lib/seo";
+import { localizedAlternates, localizedPath } from "@/lib/seo";
+import { buildPeopleSchema } from "@/lib/schema";
 import PageHero from "@/components/ui/page-hero";
 
 interface AboutPageProps {
@@ -24,7 +26,8 @@ export async function generateMetadata({
  * About page — company history, Argatia heritage meaning, philosophy pillars, and team bios.
  * All content is served from next-intl translations (messages/el.json, messages/en.json).
  */
-export default function AboutPage() {
+export default function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+	setRequestLocale(use(params).locale);
 	const t = useTranslations("about");
 	const team = useTranslations("about.team");
 
@@ -64,8 +67,26 @@ export default function AboutPage() {
 		{ icon: "🏔️", titleKey: "terroir", textKey: "terroirText" },
 	] as const;
 
+	const locale = useLocale();
+	const people = buildPeopleSchema(
+		[...founders, ...secondGen].map((p) => ({
+			id: p.key,
+			name: p.name,
+			jobTitle: p.role,
+			description: p.bio,
+		})),
+		localizedPath(locale, "/about"),
+	);
+
 	return (
 		<>
+			{people.map((person) => (
+				<script
+					key={person["@id"]}
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+				/>
+			))}
 			<PageHero
 				src="/images/winery-house.jpg"
 				alt={t("heroAlt")}

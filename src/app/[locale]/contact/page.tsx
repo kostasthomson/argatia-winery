@@ -1,5 +1,6 @@
 import { useTranslations, useLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { use } from "react";
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/page-hero";
 import { SITE, formatAddress, mapsDirectionsUrl } from "@/lib/site";
@@ -26,7 +27,8 @@ export async function generateMetadata({
  * Contact page — address, hours, contact form, and embedded Google Map.
  * The form is extracted to <ContactForm> (client component) for interactivity.
  */
-export default function ContactPage() {
+export default function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+	setRequestLocale(use(params).locale);
 	const t = useTranslations("contact");
 	const locale = useLocale();
 	const hours = { opens: SITE.hours.opens, closes: SITE.hours.closes };

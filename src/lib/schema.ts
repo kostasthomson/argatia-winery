@@ -58,3 +58,91 @@ export function buildWinerySchema(locale: string, description: string) {
     sameAs,
   };
 }
+
+const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
+
+export function buildBreadcrumbSchema(items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: abs(it.url),
+    })),
+  };
+}
+
+/** FAQPage: only render where the same Q&A is visible on the page. */
+export function buildFaqSchema(faq: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+interface ProductInput {
+  url: string;
+  name: string;
+  description: string;
+  images: string[];
+  varieties: string[];
+  abv: number | null;
+  appellation: string | null;
+  bottles: number | null;
+  locale: string;
+}
+
+/** Product for a wine. No `offers` until prices are public. */
+export function buildWineProductSchema(p: ProductInput) {
+  const props = [
+    { "@type": "PropertyValue", name: p.locale === "el" ? "Ποικιλία" : "Grape variety", value: p.varieties.join(", ") },
+    p.abv != null && { "@type": "PropertyValue", name: "ABV", value: `${p.abv}%`, unitText: "% vol" },
+    p.appellation && { "@type": "PropertyValue", name: p.locale === "el" ? "Ονομασία" : "Appellation", value: p.appellation },
+    p.bottles != null && { "@type": "PropertyValue", name: p.locale === "el" ? "Φιάλες" : "Bottles produced", value: p.bottles },
+  ].filter(Boolean);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${abs(p.url)}#product`,
+    url: abs(p.url),
+    name: p.name,
+    description: p.description,
+    image: p.images.map(abs),
+    category: "Wine",
+    inLanguage: p.locale,
+    brand: { "@type": "Brand", name: "Αργατία / Argatia" },
+    manufacturer: { "@id": WINERY_ID },
+    countryOfOrigin: { "@type": "Country", name: "GR" },
+    additionalProperty: props,
+  };
+}
+
+interface PersonInput {
+  id: string;
+  name: string;
+  jobTitle: string;
+  description: string;
+  image?: string;
+}
+
+/** Person nodes for the team, linked to the winery. */
+export function buildPeopleSchema(people: PersonInput[], aboutUrl: string) {
+  return people.map((p) => ({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${abs(aboutUrl)}#${p.id}`,
+    name: p.name,
+    jobTitle: p.jobTitle,
+    description: p.description,
+    image: p.image ? abs(p.image) : undefined,
+    worksFor: { "@id": WINERY_ID },
+  }));
+}

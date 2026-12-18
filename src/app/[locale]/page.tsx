@@ -1,12 +1,19 @@
 import { useTranslations, useLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { use } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import winesData from "@/data/wines.json";
+import { localizeWine, wines } from "@/lib/wines";
+import WineCard from "@/components/wines/wine-card";
+import PairingFinder from "@/components/home/pairing-finder";
+import QuickFacts from "@/components/home/quick-facts";
 import { SITE } from "@/lib/site";
 import { localizedAlternates } from "@/lib/seo";
 import FeaturedNews from "@/components/home/featured-news";
+
+/** Pairing chips, in display order; labels in messages finder.tags.* */
+const PAIRING_TAGS = ["game", "grill", "stew", "cheese-pie", "fish", "poultry", "pasta-red", "summer"];
 
 interface HomePageProps {
 	params: Promise<{ locale: string }>;
@@ -22,17 +29,18 @@ export async function generateMetadata({
 		// `absolute` skips the "%s | brand" template: the home title already names the brand.
 		title: { absolute: t("homeTitle") },
 		description: t("siteDescription"),
-		alternates: localizedAlternates(locale),
+		alternates: localizedAlternates(locale, "/"),
 	};
 }
 
-export default function HomePage() {
+export default function HomePage({ params }: HomePageProps) {
+	const { locale: paramLocale } = use(params);
+	setRequestLocale(paramLocale);
 	const locale = useLocale();
 	const hero = useTranslations("home.hero");
 	const about = useTranslations("home.about");
 	const winesT = useTranslations("home.wines");
 	const vineyardsT = useTranslations("home.vineyards");
-	const winesDetail = useTranslations("wines");
 	const nav = useTranslations("nav");
 	const home = useTranslations("home");
 
@@ -103,6 +111,8 @@ export default function HomePage() {
 				</div>
 			</section>
 
+			<QuickFacts />
+
 			{/* ══════════════════════════════════════════
           STORY SNAPSHOT
       ══════════════════════════════════════════ */}
@@ -141,41 +151,16 @@ export default function HomePage() {
 					</h2>
 					<p className="section-subtitle">{winesT("subtitle")}</p>
 
-					<div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-4">
-						{winesData.map((wine) => {
-							const nameKey = wine.id as "red" | "white" | "nevma";
-							const name = locale === "el" ? wine.name_el : wine.name_en;
-							return (
-								<article
-									key={wine.id}
-									className="card text-center group fade-in"
-								>
-									<div className="relative h-56 bg-gradient-to-b from-[var(--color-background)] to-white overflow-hidden flex items-center justify-center">
-										<Image
-											src={wine.image}
-											alt={winesDetail("bottleAlt", { name })}
-											width={120}
-											height={200}
-											sizes="120px"
-											className="h-44 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
-											loading="lazy"
-										/>
-									</div>
-									<div className="p-6">
-										<p className="text-xs tracking-widest uppercase text-[var(--color-gold-ink)] mb-2 font-medium">
-											{winesDetail(`${nameKey}.type`)}
-										</p>
-										<h3 className="text-xl mb-3">
-											{winesDetail(`${nameKey}.name`)}
-										</h3>
-										<p className="text-sm text-[var(--color-text-muted)] leading-relaxed line-clamp-3">
-											{winesDetail(`${nameKey}.description`)}
-										</p>
-									</div>
-								</article>
-							);
-						})}
+					<div className="grid gap-[18px] mt-4 grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
+						{wines.map((wine) => (
+							<WineCard key={wine.id} wine={wine} />
+						))}
 					</div>
+
+					<PairingFinder
+						wines={wines.map((w) => ({ id: w.id, name: localizeWine(w, locale).name, tags: w.pairingTags }))}
+						tags={PAIRING_TAGS}
+					/>
 
 					<div className="text-center mt-12">
 						<Link

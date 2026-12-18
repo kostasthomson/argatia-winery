@@ -1,13 +1,24 @@
 import { defineRouting } from "next-intl/routing";
 
 /**
- * Defines the routing configuration for internationalization.
- * Greek (el) is the primary language, English (en) is secondary.
+ * Routing: Greek (el) is primary, English (en) secondary.
+ * Wine URLs are localized: /el/krasia/[slug] and /en/wines/[slug].
  */
 export const routing = defineRouting({
   locales: ["el", "en"],
   defaultLocale: "el",
   localePrefix: "always",
+  pathnames: {
+    "/": "/",
+    "/about": "/about",
+    "/vineyards": "/vineyards",
+    "/news": "/news",
+    "/news/[id]": "/news/[id]",
+    "/contact": "/contact",
+    "/wines": { el: "/krasia", en: "/wines" },
+    "/wines/[slug]": { el: "/krasia/[slug]", en: "/wines/[slug]" },
+    "/wines/[slug]/sheet": { el: "/krasia/[slug]/sheet", en: "/wines/[slug]/sheet" },
+  },
 });
 
 export type Locale = (typeof routing.locales)[number];

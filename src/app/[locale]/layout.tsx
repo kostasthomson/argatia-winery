@@ -1,19 +1,28 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, getTranslations } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { SITE, pick } from "@/lib/site";
+import { fontClassName } from "@/lib/fonts";
+import { SITE, SITE_URL, pick } from "@/lib/site";
 import { buildWinerySchema } from "@/lib/schema";
 import { localizedAlternates } from "@/lib/seo";
+import { getWineSlugMap } from "@/lib/wines";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 import Main from "@/components/main/main";
+import "../globals.css";
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export const viewport: Viewport = { themeColor: "#f8f6f3" };
 
 export async function generateMetadata({
   params,
@@ -25,10 +34,16 @@ export async function generateMetadata({
   const brand = pick(SITE.brand, locale);
 
   return {
+    metadataBase: new URL(SITE_URL),
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    },
     // Pages give only their own part ("Κρασιά"); the brand is added once here.
     title: { template: `%s | ${brand}`, default: t("homeTitle") },
     description: t("siteDescription"),
-    alternates: localizedAlternates(locale),
+    alternates: localizedAlternates(locale, "/"),
     openGraph: {
       type: "website",
       locale: locale === "el" ? "el_GR" : "en_US",
@@ -62,27 +77,32 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  setRequestLocale(locale);
   const messages = await getMessages();
   const t = await getTranslations({ locale, namespace: "meta" });
   const nav = await getTranslations({ locale, namespace: "nav" });
   const winery = buildWinerySchema(locale, t("siteDescription"));
 
   return (
-    <NextIntlClientProvider messages={messages}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(winery) }}
-      />
-      {/* Skip to main content for accessibility */}
-      <a href="#main-content" className="skip-link">
-        {nav("skip")}
-      </a>
-      <Header />
-      {/* pt-20/pt-24 offsets the fixed header height on mobile/desktop */}
-      <Main id="main-content" className="flex flex-col min-h-screen pt-20 md:pt-24">
-        {children}
-      </Main>
-      <Footer />
-    </NextIntlClientProvider>
+    <html lang={locale} suppressHydrationWarning>
+      <body className={fontClassName}>
+        <NextIntlClientProvider messages={messages}>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(winery) }}
+          />
+          {/* Skip to main content for accessibility */}
+          <a href="#main-content" className="skip-link print:hidden">
+            {nav("skip")}
+          </a>
+          <Header wineSlugs={getWineSlugMap(locale)} />
+          {/* pt-20/pt-24 offsets the fixed header height on mobile/desktop */}
+          <Main id="main-content" className="flex flex-col min-h-screen pt-20 md:pt-24 print:pt-0">
+            {children}
+          </Main>
+          <Footer />
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

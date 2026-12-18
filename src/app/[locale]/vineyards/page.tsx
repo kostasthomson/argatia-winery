@@ -1,5 +1,6 @@
 import { useTranslations, useLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { use } from "react";
 import type { Metadata } from "next";
 import { localizedAlternates } from "@/lib/seo";
 import PageHero from "@/components/ui/page-hero";
@@ -25,7 +26,8 @@ export async function generateMetadata({
  * Vineyards page — three vineyard locations with terrain details and organic certification section.
  * Vineyard data comes from /data/vineyards.json; labels from next-intl translations.
  */
-export default function VineyardsPage() {
+export default function VineyardsPage({ params }: { params: Promise<{ locale: string }> }) {
+	setRequestLocale(use(params).locale);
 	const t = useTranslations("vineyards");
 	const locale = useLocale();
 

@@ -21,6 +21,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    // Old single wines page (pre phase 2) → localized Greek index. The English
+    // /en/wines path is unchanged; /en/krasia is redirected by next-intl.
+    // `permanent: true` sends 308 (the method-preserving form of 301).
+    return [
+      { source: "/el/wines", destination: "/el/krasia", permanent: true },
+      { source: "/el/wines/:slug*", destination: "/el/krasia/:slug*", permanent: true },
+      { source: "/en/krasia", destination: "/en/wines", permanent: true },
+      { source: "/en/krasia/:slug*", destination: "/en/wines/:slug*", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

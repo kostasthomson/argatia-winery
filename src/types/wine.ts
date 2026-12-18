@@ -1,37 +1,63 @@
-/** A wine product in the Argatia catalog */
+/** Taste profile, 0–100 per axis. null until the winemaker provides values. */
+export interface WineProfile {
+  body: number;
+  acidity: number;
+  tannin: number;
+  fruit: number;
+}
+
+export interface WineFaq {
+  q_el: string;
+  q_en: string;
+  a_el: string;
+  a_en: string;
+}
+
+/** A wine in the Argatia range. Unknown values are null (never invented). */
 export interface Wine {
+  /** Stable internal id, also used as the pairing-finder key */
   id: string;
-  /** Wine name in Greek */
+  /** URL slugs: /el/krasia/[slug_el], /en/wines/[slug_en] */
+  slug_el: string;
+  slug_en: string;
   name_el: string;
-  /** Wine name in English */
   name_en: string;
-  /** Wine type category */
-  type: "red" | "white" | "special";
-  /** Wine type label in Greek */
-  type_el: string;
-  /** Wine type label in English */
-  type_en: string;
-  /** Full description in Greek */
-  description_el: string;
-  /** Full description in English */
-  description_en: string;
-  /** Grape varieties used, Greek names */
+  type: "red" | "white" | "rose" | "special";
+  typeLabel_el: string;
+  typeLabel_en: string;
+  /** e.g. "ΠΟΠ Νάουσα"; null when the wine has no appellation */
+  appellation: string | null;
+  organic: boolean;
   varieties_el: string[];
-  /** Grape varieties used, English names */
   varieties_en: string[];
-  /** Food pairing in Greek */
+  /** One-line card text */
+  blurb_el: string;
+  blurb_en: string;
+  /** Answer-first paragraph that opens the wine page (quoted by search/AI answers) */
+  answer_el: string;
+  answer_en: string;
   pairing_el: string;
-  /** Food pairing in English */
   pairing_en: string;
-  /** Aging process description */
-  aging_el?: string;
-  aging_en?: string;
-  /** Annual production in bottles (if applicable) */
-  productionBottles?: number;
-  /** Alcohol by volume */
-  abv?: number;
-  /** Image path in /public/images/wines/ */
+  /** Keys matching home.pairing.tags.* in messages; drive the pairing finder */
+  pairingTags: string[];
+  /** Vineyard ids from vineyards.json; null = unconfirmed */
+  vineyardIds: string[] | null;
+  abv: number | null;
+  ageing_el: string | null;
+  ageing_en: string | null;
+  /** e.g. "8–10" (°C) */
+  servingTemp: string | null;
+  /** Bottles produced (limited releases only) */
+  bottles: number | null;
+  vintage: string | null;
+  profile: WineProfile | null;
+  /** Transparent bottle shot in /public/images/wines/ */
   image: string;
-  /** Sort order for display */
+  imageAlt_el: string;
+  imageAlt_en: string;
+  lifestyleImage: string | null;
+  lifestyleAlt_el: string | null;
+  lifestyleAlt_en: string | null;
+  faq: WineFaq[];
   order: number;
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
+import { useParams } from "next/navigation";
 import { usePathname, Link } from "@/i18n/navigation";
 import { SITE } from "@/lib/site";
 
@@ -36,11 +37,28 @@ const NAV_MOBILE = [
  * - White logo over dark hero photos, gold logo once scrolled.
  * - Language switcher is a real <a hreflang> link.
  */
-export default function Header() {
+export default function Header({
+  wineSlugs,
+}: {
+  /** slug in the current language → slug in the other language */
+  wineSlugs: Record<string, string>;
+}) {
   const t = useTranslations("nav");
   const locale = useLocale();
   const otherLocale = locale === "el" ? "en" : "el";
   const pathname = usePathname();
+  // Same page in the other language. Wine URLs have a different slug per language,
+  // so they are rebuilt from the slug map; other pages pass through unchanged.
+  const routeSlug = useParams().slug;
+  const rawSlug = typeof routeSlug === "string" ? routeSlug : undefined;
+  const switchHref = (
+    pathname.startsWith("/wines/") && rawSlug
+      ? {
+          pathname: pathname.endsWith("/sheet") ? "/wines/[slug]/sheet" : "/wines/[slug]",
+          params: { slug: wineSlugs[rawSlug] ?? rawSlug },
+        }
+      : pathname
+  ) as React.ComponentProps<typeof Link>["href"];
   const [scrolled, setScrolled] = useState(false);
   const [hasHero, setHasHero] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -127,7 +145,7 @@ export default function Header() {
         |{" "}
       </span>
       <Link
-        href={pathname}
+        href={switchHref}
         locale={otherLocale}
         hrefLang={otherLocale}
         lang={otherLocale}
@@ -142,7 +160,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${headerBg}`}
+        className={`print:hidden fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${headerBg}`}
         style={
           {
             "--nav-accent": overHero ? "#f0dcb3" : "var(--color-gold-ink)",

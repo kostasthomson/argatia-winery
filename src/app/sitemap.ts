@@ -1,37 +1,60 @@
 import type { MetadataRoute } from "next";
-
 import { SITE_URL as BASE_URL } from "@/lib/site";
+import { localizedPath } from "@/lib/seo";
+import { wines, wineSlug } from "@/lib/wines";
 
 /** Static pages change only with a deploy, so their lastModified is the build time. */
 const BUILD_TIME = new Date();
 const LOCALES = ["el", "en"] as const;
 
 const STATIC_ROUTES = [
-  { path: "", priority: 1.0, changeFrequency: "weekly" as const },
-  { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
-  { path: "/vineyards", priority: 0.8, changeFrequency: "monthly" as const },
-  { path: "/wines", priority: 0.9, changeFrequency: "monthly" as const },
-  { path: "/news", priority: 0.8, changeFrequency: "daily" as const },
-  { path: "/contact", priority: 0.6, changeFrequency: "yearly" as const },
-];
+  { href: "/", priority: 1.0, changeFrequency: "weekly" as const },
+  { href: "/about", priority: 0.8, changeFrequency: "monthly" as const },
+  { href: "/vineyards", priority: 0.8, changeFrequency: "monthly" as const },
+  { href: "/wines", priority: 0.9, changeFrequency: "monthly" as const },
+  { href: "/news", priority: 0.8, changeFrequency: "daily" as const },
+  { href: "/contact", priority: 0.6, changeFrequency: "yearly" as const },
+] as const;
+
+const abs = (path: string) => `${BASE_URL}${path}`;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
-  // Static pages — both locales
+  // Static pages: both locales, localized paths (/el/krasia, /en/wines)
   for (const locale of LOCALES) {
     for (const route of STATIC_ROUTES) {
       entries.push({
-        url: `${BASE_URL}/${locale}${route.path}`,
+        url: abs(localizedPath(locale, route.href)),
         lastModified: BUILD_TIME,
         changeFrequency: route.changeFrequency,
         priority: route.priority,
         alternates: {
           languages: {
-            ...Object.fromEntries(
-              LOCALES.map((l) => [l, `${BASE_URL}/${l}${route.path}`]),
-            ),
-            "x-default": `${BASE_URL}/el${route.path}`,
+            el: abs(localizedPath("el", route.href)),
+            en: abs(localizedPath("en", route.href)),
+            "x-default": abs(localizedPath("el", route.href)),
+          },
+        },
+      });
+    }
+  }
+
+  // Wine pages (the slug differs per language)
+  const wineHref = (l: string, slug: string) =>
+    ({ pathname: "/wines/[slug]", params: { slug } }) as const;
+  for (const wine of wines) {
+    for (const locale of LOCALES) {
+      entries.push({
+        url: abs(localizedPath(locale, wineHref(locale, wineSlug(wine, locale)))),
+        lastModified: BUILD_TIME,
+        changeFrequency: "monthly",
+        priority: 0.8,
+        alternates: {
+          languages: {
+            el: abs(localizedPath("el", wineHref("el", wine.slug_el))),
+            en: abs(localizedPath("en", wineHref("en", wine.slug_en))),
+            "x-default": abs(localizedPath("el", wineHref("el", wine.slug_el))),
           },
         },
       });
@@ -51,16 +74,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       for (const article of articles) {
         for (const locale of LOCALES) {
           entries.push({
-            url: `${BASE_URL}/${locale}/news/${article.id}`,
+            url: abs(`/${locale}/news/${article.id}`),
             lastModified: new Date(article.updatedAt ?? article.date),
             changeFrequency: "weekly",
             priority: 0.7,
             alternates: {
               languages: {
-                ...Object.fromEntries(
-                  LOCALES.map((l) => [l, `${BASE_URL}/${l}/news/${article.id}`]),
-                ),
-                "x-default": `${BASE_URL}/el/news/${article.id}`,
+                el: abs(`/el/news/${article.id}`),
+                en: abs(`/en/news/${article.id}`),
+                "x-default": abs(`/el/news/${article.id}`),
               },
             },
           });

@@ -44,7 +44,7 @@ export async function generateMetadata({
 				publishedTime: article.date,
 				modifiedTime: article.updatedAt,
 			},
-			alternates: localizedAlternates(locale, `/news/${id}`),
+			alternates: localizedAlternates(locale, { pathname: "/news/[id]", params: { id } }),
 		};
 	} catch {
 		return {};

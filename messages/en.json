@@ -35,7 +35,7 @@
     },
     "wines": {
       "title": "Our Wines",
-      "subtitle": "Exceptional labels from our vineyards",
+      "subtitle": "Five labels from Greek varieties and organic vineyards.",
       "viewAll": "View all wines"
     },
     "about": {
@@ -147,41 +147,22 @@
   "wines": {
     "meta": {
       "title": "Wines",
-      "description": "Exceptional Greek wines from Argatia Winery. Red, White, and the special Argatia Nevma."
+      "description": "Five labels from Argatia Winery: Naoussa Argatia PDO, Haroula Red, Haroula White, Choris rosé and NeYma."
     },
     "title": "Our Wines",
-    "subtitle": "Exceptional labels from our vineyards in Naoussa",
     "tastingNotes": "Tasting Notes",
     "foodPairing": "Food Pairing",
     "varieties": "Varieties",
     "aging": "Aging",
     "production": "Production",
     "availability": "Availability",
-    "red": {
-      "name": "Argatia Red",
-      "type": "Red Wine",
-      "description": "A multi-variety wine with the dominant variety being Xinomauro, paired with Negoska and Mavrodafni. An especially fruity wine with medium body.",
-      "pairing": "Poultry, pasta with red sauce and cheeses",
-      "tastingNotes": "Red fruits, spices, soft tannins"
-    },
-    "white": {
-      "name": "Argatia White",
-      "type": "White Wine",
-      "description": "Our white wine is produced from Malagousia, Assyrtiko, and Xinomauro varieties. A tank wine that matures on Assyrtiko's fine lees for approximately 2-3 months depending on the vintage.",
-      "pairing": "Fatty fish, seafood pasta, poultry",
-      "tastingNotes": "Citrus, floral notes, fresh acidity"
-    },
-    "nevma": {
-      "name": "Argatia Nevma",
-      "type": "Special Release",
-      "description": "A unique blend of Negoska and Mavrodafni varieties. This wine was 'born' in 2019 and has since been produced in only 650 bottles, and only when the vintage is exceptional.",
-      "pairing": "Traditional cheese pies",
-      "limited": "Limited production of 650 bottles",
-      "tastingNotes": "Dark fruits, chocolate, deep colour"
-    },
     "heroAlt": "Argatia winery, exterior view",
     "bottlesCount": "{count} bottles",
-    "bottleAlt": "Bottle of {name}"
+    "bottleAlt": "Bottle of {name}",
+    "rangeSubtitle": "Five labels from Greek varieties and organic vineyards.",
+    "pdo": "PDO Naoussa",
+    "heroSubtitle": "Five labels from Greek varieties and organic vineyards",
+    "subtitle": "Five labels from Greek varieties and organic vineyards"
   },
   "news": {
     "meta": {
@@ -341,5 +322,80 @@
     "siteDescription": "Family-run organic winery in Rodochori, Naoussa, since 2000. Greek grape varieties, PDO Naoussa wines and winery visits.",
     "homeTitle": "Argatia Winery | Organic wines from Naoussa",
     "ogAlt": "Argatia Winery, Rodochori, Naoussa"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "home": "Home page"
+  },
+  "wine": {
+    "crumbLabel": "Breadcrumb",
+    "home": "Home",
+    "list": "Wines",
+    "organicTag": "Organic · DIO",
+    "vintageTag": "Vintage: {value}",
+    "bottlesBadge": "{count} bottles",
+    "techSheet": "Tech sheet",
+    "whereToBuy": "Where to find it",
+    "pairsWith": "What it pairs with",
+    "profile": "Taste profile",
+    "axes": {
+      "body": "Body",
+      "acidity": "Acidity",
+      "tannin": "Tannins",
+      "fruit": "Fruit"
+    },
+    "spec": {
+      "variety": "Variety",
+      "appellation": "Appellation",
+      "vineyard": "Vineyard",
+      "ageing": "Ageing",
+      "abv": "Alcohol",
+      "serving": "Serving",
+      "vintage": "Vintage",
+      "bottles": "Production",
+      "organic": "Farming",
+      "organicValue": "Organic, certified by DIO"
+    },
+    "faq": "Frequently asked questions",
+    "related": "Also try",
+    "viewWine": "View the wine",
+    "metaSuffix": "{type} from Rodochori, Naoussa"
+  },
+  "sheet": {
+    "title": "Tech sheet",
+    "print": "Print / PDF",
+    "back": "Back to the wine page",
+    "producer": "Producer",
+    "contact": "Contact",
+    "generated": "Information from Argatia Winery"
+  },
+  "quickFacts": {
+    "label": "At a glance",
+    "founded": "Founded, {legalName}",
+    "organicValue": "DIO",
+    "organic": "Certified organic farming",
+    "vineyardsValue": "3",
+    "vineyards": "Vineyards: Krasna, Xerolakkos, Lakka",
+    "elevationValue": "{min}–{max} m",
+    "elevation": "Vineyard altitude",
+    "pdoValue": "PDO",
+    "pdo": "Naoussa, from Xinomavro"
+  },
+  "finder": {
+    "label": "Find a wine for your meal",
+    "question": "What are you eating?",
+    "suggest": "We suggest: {names}",
+    "none": "",
+    "tags": {
+      "game": "Game",
+      "grill": "Grilled meat",
+      "stew": "Stews",
+      "cheese-pie": "Cheese pie",
+      "fish": "Fish and seafood",
+      "poultry": "Poultry",
+      "pasta-red": "Pasta with red sauce",
+      "summer": "Summer table"
+    }
   }
 }
