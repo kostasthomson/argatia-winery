@@ -704,7 +704,7 @@ label:has(> input[type="radio"]) {
    ============================================================ */
 
 /* Anchor jumps land below the fixed header */
-html { scroll-padding-top: 5.5rem; }
+html { scroll-padding-top: 6.5rem; }
 
 /* Wine grid: 5 across on wide screens, 3 + 2 centred on tablets, 2 columns on phones */
 .wine-grid { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -725,7 +725,7 @@ html { scroll-padding-top: 5.5rem; }
 .tip { position: relative; display: inline-block; }
 .fn { border: 0; background: none; padding: 0; color: var(--color-gold-ink); font: inherit; cursor: help; border-bottom: 1px dotted var(--color-gold-ink); }
 .tip .pop { display: none; position: absolute; left: 0; top: calc(100% + 8px); width: min(360px, 80vw); background: #fff; border: 1px solid var(--color-border); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12); padding: 14px 16px; font-size: 0.9rem; line-height: 1.5; color: #3a3530; z-index: 9; }
-.tip:hover .pop, .tip:focus-within .pop { display: block; }
+.tip:hover .pop, .tip[data-open="true"] .pop { display: block; }
 
 /* Terroir elevation bars */
 .elev { list-style: none; padding: 0; }

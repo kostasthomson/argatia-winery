@@ -8,6 +8,7 @@ import { localizeWine, wines } from "@/lib/wines";
 import HomeHeroImage from "@/components/home/hero-image";
 import WineCard from "@/components/wines/wine-card";
 import PairingFinder from "@/components/home/pairing-finder";
+import Footnote from "@/components/home/footnote";
 import QuickFacts from "@/components/home/quick-facts";
 import { SITE, mapsDirectionsUrl, formatAddress } from "@/lib/site";
 import vineyardsData from "@/data/vineyards.json";
@@ -104,7 +105,7 @@ export default function HomePage({ params }: HomePageProps) {
 					<h1 className="text-5xl md:text-8xl tracking-wide text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
 						{hero("title")}
 					</h1>
-					<p className="text-lg md:text-xl max-w-xl mt-4 mb-8 text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.45)]">
+					<p className="text-lg md:text-xl max-w-xl mt-4 mb-8 text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.6),0_2px_20px_rgba(0,0,0,0.7)]">
 						{hero("subtitle")}
 					</p>
 					<div className="flex flex-wrap gap-3">
@@ -166,14 +167,7 @@ export default function HomePage({ params }: HomePageProps) {
 							<p className="text-[var(--color-dark)] leading-relaxed text-lg mb-4">
 								{story.rich("p1", {
 									term: (chunks) => (
-										<span className="tip">
-											<button type="button" className="fn" aria-describedby="argatia-def">
-												{chunks}
-											</button>
-											<span className="pop" role="tooltip" id="argatia-def">
-												<b>{story("defTitle")}</b>: {story("def")}
-											</span>
-										</span>
+										<Footnote label={chunks} title={story("defTitle")} text={story("def")} />
 									),
 								})}
 							</p>
@@ -283,7 +277,7 @@ export default function HomePage({ params }: HomePageProps) {
 					</div>
 					<div>
 						<p className="text-[13px] tracking-[0.1em] uppercase text-[#e2c48b] mb-2">{visit("contact")}</p>
-						<address className="not-italic">
+						<address className="not-italic flex flex-col">
 							{SITE.phones.map((ph) => (
 								<a key={ph.tel} href={`tel:${ph.tel}`} className="block hover:text-[var(--color-gold)]">
 									{ph.display}
