@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { localizedAlternates } from "@/lib/seo";
 import PageHero from "@/components/ui/page-hero";
 import NewsGrid from "@/components/news/news-grid";
+import { loadInitialNews } from "@/lib/news-server";
 
 export const revalidate = 3600;
 
@@ -26,6 +27,7 @@ export default async function AwardsPage({ params }: AwardsPageProps) {
 	const { locale } = await params;
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "awards" });
+	const initial = await loadInitialNews({ category: "award" });
 
 	return (
 		<>
@@ -35,10 +37,9 @@ export default async function AwardsPage({ params }: AwardsPageProps) {
 				title={t("title")}
 				subtitle={t("subtitle")}
 			/>
-			<section className="section" aria-labelledby="awards-heading">
+			<section className="section" aria-label={t("title")}>
 				<div className="container mx-auto px-6 max-w-[1200px]">
-					<h2 id="awards-heading" className="sr-only">{t("title")}</h2>
-					<NewsGrid category="award" emptyText={t("empty")} />
+					<NewsGrid category="award" emptyText={t("empty")} initial={initial} />
 					<p className="text-center mt-12">
 						<Link href="/news" className="text-[var(--color-gold-ink)] underline underline-offset-4">
 							{t("allNews")}

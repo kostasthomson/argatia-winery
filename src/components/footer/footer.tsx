@@ -1,4 +1,5 @@
 import { useTranslations, useLocale } from "next-intl";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import NewsletterForm from "@/components/footer/newsletter-form";
 import { SITE, formatAddress, pick } from "@/lib/site";
@@ -33,9 +34,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
           {/* Brand */}
           <div className="space-y-5">
-            <h2 className="text-[var(--color-gold)] text-xl tracking-widest uppercase">
-              Argatia
-            </h2>
+            <Image
+              src="/images/brand/logo-white.png"
+              alt={pick(SITE.brand, locale)}
+              width={415}
+              height={102}
+              className="w-[150px] h-auto"
+            />
             <p className="text-sm leading-relaxed text-gray-200 max-w-xs">
               {t("tagline")}
             </p>

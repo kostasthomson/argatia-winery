@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -12,6 +13,8 @@ interface NewsCardProps {
 export default function NewsCard({ article }: NewsCardProps) {
   const locale = useLocale();
   const t = useTranslations("news.categories");
+  // Remote image failed (e.g. Storage quota): show the winery photo instead of a blank box
+  const [imgFailed, setImgFailed] = useState(false);
 
   const title =
     locale === "el"
@@ -35,13 +38,14 @@ export default function NewsCard({ article }: NewsCardProps) {
     <article className="card overflow-hidden group">
       {/* Image */}
       <div className="relative h-48 overflow-hidden">
-        {article.imageUrl ? (
+        {article.imageUrl && !imgFailed ? (
           <Image
             src={article.imageUrl}
             alt={imageAlt}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
+            onError={() => setImgFailed(true)}
           />
         ) : (
           <Image
@@ -57,11 +61,13 @@ export default function NewsCard({ article }: NewsCardProps) {
       {/* Content */}
       <div className="p-6">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tracking-wider uppercase text-[var(--color-gold-ink)]">
+          {article.category !== "article" && (
           <span
             className={`px-2 py-0.5 border ${article.category === "award" ? "bg-[var(--color-wine-red)] border-[var(--color-wine-red)] text-white" : "border-[var(--color-gold-ink)]"}`}
           >
             {t(article.category)}
           </span>
+          )}
           <time dateTime={article.date}>{dateFormatted}</time>
         </p>
 

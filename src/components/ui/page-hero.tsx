@@ -47,7 +47,7 @@ export default function PageHero({
         style={{ objectPosition }}
       />
       <div
-        className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/60"
+        className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/35 to-black/60"
         aria-hidden="true"
       />
       <div className="relative container mx-auto px-6 max-w-3xl">

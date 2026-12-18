@@ -25,8 +25,8 @@ export const metadata: Metadata = {
  */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="el">
-      <body className={fontClassName}>
+    <html lang="el" className={fontClassName}>
+      <body>
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

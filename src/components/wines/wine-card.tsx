@@ -29,7 +29,7 @@ export default function WineCard({ wine, compact = false }: WineCardProps) {
     >
       {badge && (
         <span
-          className={`absolute top-3 left-3 z-10 text-[11.5px] px-2.5 py-1 text-white ${wine.appellation ? "bg-[var(--color-dark)]" : "bg-[var(--color-wine-red)]"}`}
+          className={`absolute top-3 left-3 z-10 text-[12.5px] px-2.5 py-1 text-white ${wine.appellation ? "bg-[var(--color-dark)]" : "bg-[var(--color-wine-red)]"}`}
         >
           {badge}
         </span>
@@ -47,7 +47,7 @@ export default function WineCard({ wine, compact = false }: WineCardProps) {
         />
       </div>
       <div className="flex flex-col flex-1 px-[18px] pt-[18px] pb-[22px]">
-        <small className="text-[11.5px] tracking-[0.06em] uppercase text-[var(--color-gold-ink)] font-medium">
+        <small className="text-[12.5px] tracking-[0.06em] uppercase text-[var(--color-gold-ink)] font-medium">
           {w.typeLabel}
           {!compact && ` · ${w.varieties.join(", ")}`}
         </small>

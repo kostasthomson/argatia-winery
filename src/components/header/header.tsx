@@ -153,7 +153,7 @@ export default function Header({
 
   // "EL | EN": the current language is plain text, the other one is a real link.
   const renderLang = (colorClass: string) => (
-    <span className={`text-xs tracking-widest font-medium whitespace-nowrap ${colorClass}`}>
+    <span className={`inline-flex items-center text-[13px] tracking-widest font-medium whitespace-nowrap ${colorClass}`}>
       <span aria-hidden="true">
         <u className="underline-offset-4 decoration-[var(--color-gold)]">
           {locale.toUpperCase()}
@@ -166,7 +166,7 @@ export default function Header({
         hrefLang={otherLocale}
         lang={otherLocale}
         aria-label={`${otherLocale.toUpperCase()}: ${t("switchTo")}`}
-        className="underline-offset-4 hover:underline"
+        className="inline-flex items-center min-h-11 px-2 -mx-1 underline-offset-4 hover:underline"
       >
         {otherLocale.toUpperCase()}
       </Link>
@@ -176,7 +176,7 @@ export default function Header({
   return (
     <>
       <header
-        className={`print:hidden fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${headerBg}`}
+        className={`print:hidden fixed top-0 left-0 right-0 z-40 transition-colors duration-150 ${headerBg}`}
         style={
           {
             "--nav-accent": overHero ? "#f0dcb3" : "var(--color-gold-ink)",

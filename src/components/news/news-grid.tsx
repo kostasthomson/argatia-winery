@@ -6,15 +6,18 @@ import { useNewsList } from "@/hooks/useNews";
 import NewsCard from "@/components/news/news-card";
 import { NEWS_CATEGORIES, type NewsCategory } from "@/lib/constants";
 import type { NewsItemClient } from "@/types/news";
+import type { InitialNews } from "@/lib/news-server";
 
 interface NewsGridProps {
   /** Fixed category (awards page). When omitted, filter chips are shown. */
   category?: NewsCategory;
   emptyText?: string;
+  /** Server-rendered first page for the initial filter (no category chosen, or `category`). */
+  initial?: InitialNews;
 }
 
 /** News list with category filter chips, or a fixed category (awards). */
-export default function NewsGrid({ category, emptyText }: NewsGridProps) {
+export default function NewsGrid({ category, emptyText, initial }: NewsGridProps) {
   const t = useTranslations("news");
   const [selected, setSelected] = useState<NewsCategory | undefined>(category);
 
@@ -33,12 +36,12 @@ export default function NewsGrid({ category, emptyText }: NewsGridProps) {
         </div>
       )}
       {/* key resets pagination when the category changes */}
-      <NewsList key={selected ?? "all"} category={selected} emptyText={emptyText ?? (selected ? t("noNewsCategory") : undefined)} />
+      <NewsList key={selected ?? "all"} category={selected} initial={selected === category ? initial : undefined} emptyText={emptyText ?? (selected ? t("noNewsCategory") : undefined)} />
     </div>
   );
 }
 
-function NewsList({ category, emptyText }: { category?: NewsCategory; emptyText?: string }) {
+function NewsList({ category, emptyText, initial }: { category?: NewsCategory; emptyText?: string; initial?: InitialNews }) {
   const t = useTranslations("news");
   const [allArticles, setAllArticles] = useState<NewsItemClient[]>([]);
   const [cursor, setCursor] = useState<string | undefined>(undefined);
@@ -48,6 +51,7 @@ function NewsList({ category, emptyText }: { category?: NewsCategory; emptyText?
   const { articles, meta, isLoading, error } = useNewsList({
     startAfter: cursor,
     category,
+    initial: cursor ? undefined : initial,
   });
 
   // Merge into accumulated list when new data arrives
@@ -65,7 +69,7 @@ function NewsList({ category, emptyText }: { category?: NewsCategory; emptyText?
   }
 
   // Loading state: skeleton cards
-  if (isLoading && !cursor) {
+  if (isLoading && !cursor && !initial) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" aria-busy="true">
         {Array.from({ length: 6 }).map((_, i) => (

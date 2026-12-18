@@ -28,6 +28,8 @@ export function useNewsList(params?: {
   limit?: number;
   startAfter?: string;
   category?: string;
+  /** Server-rendered first page: shown at once, then revalidated. */
+  initial?: { articles: NewsItemClient[]; hasMore: boolean };
 }) {
   const searchParams = new URLSearchParams();
   if (params?.limit) searchParams.set("limit", String(params.limit));
@@ -35,8 +37,16 @@ export function useNewsList(params?: {
   if (params?.category) searchParams.set("category", params.category);
   const url = `/api/news?${searchParams.toString()}`;
 
+  const initial = params?.initial;
   const { data, error, isLoading, mutate } = useSWR(url, apiFetcher, {
     dedupingInterval: 5000,
+    fallbackData: initial
+      ? {
+          success: true as const,
+          data: initial.articles,
+          meta: { total: initial.articles.length, page: 1, perPage: initial.articles.length, hasMore: initial.hasMore },
+        }
+      : undefined,
   });
 
   return {

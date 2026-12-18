@@ -145,7 +145,7 @@ export default function AboutPage({ params }: { params: Promise<{ locale: string
 										/>
 									</div>
 									<figcaption className="pt-4">
-										<small className="block text-[11px] md:text-xs tracking-[0.08em] uppercase text-[var(--color-gold-ink)] font-medium">
+										<small className="block text-xs md:text-[13px] tracking-[0.08em] uppercase text-[var(--color-gold-ink)] font-medium">
 											{t(`people.${key}.role`)}
 										</small>
 										<h3 className="text-[18px] md:text-[22px] my-1.5">{team(`${key}.name`)}</h3>

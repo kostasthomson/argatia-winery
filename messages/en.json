@@ -50,6 +50,38 @@
       "eyebrow": "Rodochori · Giannakochori · Vineyards at {min}–{max} m",
       "imageAlt": "Rows of Argatia vines",
       "cta": "See the vineyards"
+    },
+    "story": {
+      "imageAlt": "Panagiotis Georgiadis and Charoula Spinthiropoulou with glasses of wine in the winery cellar",
+      "p1": "Our parents, Panagiotis Georgiadis and Dr Charoula Spinthiropoulou, combined their skills, professional experience, love of quality viticulture and respect for Mother Earth, and in 2000 founded Georgiadis–Spinthiropoulou O.E., trading as <term>Argatia</term>.",
+      "p2": "Our organic farming is certified by DIO. Today it is our turn to lead, Christoforos and Konstantinos, with the same respect for the land.",
+      "defTitle": "Argatia (or Argateia)",
+      "def": "a very important institution of the Pontian agricultural society (S. Efstathiadis, 1984). It is considered the supreme manifestation of the collective spirit among the populations of Greek origin in Pontus, since it requires people to cooperate towards a common goal."
+    },
+    "terroir": {
+      "title": "Three vineyards, three altitudes",
+      "text": "Krasna and Xerolakkos in Rodochori, Lakka in Giannakochori. Organic farming since the first planting.",
+      "elevLabel": "Altitude by vineyard",
+      "winery": "Winery",
+      "metres": "{value} m",
+      "cta": "Explore the map"
+    },
+    "visit": {
+      "title": "Come to the winery",
+      "hours": "Opening hours",
+      "contact": "Contact",
+      "book": "Book a visit"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "When can I visit the winery?",
+      "a1": "Saturday and Sunday {opens}–{closes}. Monday to Friday by appointment, on {phone1} or {phone2}.",
+      "q2": "What does \"Argatia\" mean?",
+      "a2": "An institution of the Pontian agricultural society, the supreme manifestation of the collective spirit: people cooperating for a common goal.",
+      "q3": "Are the wines organic?",
+      "a3": "Yes. The vineyards have been farmed organically since the first planting and are certified by DIO.",
+      "q4": "Where can I buy Argatia wines?",
+      "a4Todo": "TODO(owner): list of shops and restaurants by city, from the sales manager."
     }
   },
   "about": {

@@ -50,17 +50,15 @@ export default function WinesPage({ params }: WinesPageProps) {
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }}
 			/>
 			<PageHero
-				src="/images/winery-hero.jpg"
+				src="/images/hero-sunset.jpg"
+				objectPosition="50% 62%"
 				alt={t("heroAlt")}
 				title={t("title")}
 				subtitle={t("subtitle")}
 			/>
-			<section className="section" aria-labelledby="wines-collection-heading">
+			<section className="section" aria-label={t("title")}>
 				<div className="container mx-auto px-6 max-w-[1200px]">
-					<h2 id="wines-collection-heading" className="sr-only">
-						{t("title")}
-					</h2>
-					<div className="grid gap-[18px] grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+					<div className="wine-grid">
 						{wines.map((wine) => (
 							<WineCard key={wine.id} wine={wine} />
 						))}

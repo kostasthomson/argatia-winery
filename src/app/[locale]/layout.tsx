@@ -86,8 +86,8 @@ export default async function LocaleLayout({
   const winery = buildWinerySchema(locale, t("siteDescription"));
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body className={fontClassName}>
+    <html lang={locale} className={fontClassName} suppressHydrationWarning>
+      <body>
         <NextIntlClientProvider messages={messages}>
           <script
             type="application/ld+json"
