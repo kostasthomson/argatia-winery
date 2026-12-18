@@ -75,7 +75,8 @@ export default function BookingForm({ locale }: { locale: string }) {
 
   const field = "w-full border border-[#cfc4ad] bg-white px-3.5 py-2.5 text-base";
   const label = "block text-sm mb-1.5 text-[var(--color-dark)]";
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2" aria-label={t("title")}>
@@ -94,7 +95,7 @@ export default function BookingForm({ locale }: { locale: string }) {
         <>
           <div>
             <label htmlFor="date" className={label}>{t("date")}</label>
-            <input id="date" name="date" type="date" min={today} className={field} />
+            <input id="date" name="date" type="date" min={today} lang={locale} className={field} />
           </div>
           <div>
             <label htmlFor="people" className={label}>{t("people")}</label>

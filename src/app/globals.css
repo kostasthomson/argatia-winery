@@ -582,3 +582,90 @@ h6 {
   .chip, .vmap .parcel .h { transition: none; }
 }
 .eyebrow-sm { font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gold-ink); font-weight: 500; margin: 0 0 0.25rem; }
+
+/* ── Phase 6: native controls (select, date, time) ──────────────────────
+   One consistent, touch-sized look. 16px text stops iOS zooming on focus;
+   appearance reset makes iOS/Android render the same box as desktop. */
+select,
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="month"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 2.9rem;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 1rem;
+  font-family: inherit;
+  line-height: 1.4;
+  color: var(--color-dark);
+  border-radius: 0;
+  text-align: left;
+  accent-color: var(--color-gold);
+}
+
+select {
+  padding-right: 2.5rem !important;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%238a6a2f' stroke-width='1.6'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.85rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+select:focus-visible,
+input[type="date"]:focus-visible,
+input[type="time"]:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+select option {
+  font-size: 1rem;
+  color: #2c2c2c;
+  background: #fff;
+}
+
+/* iOS Safari collapses empty date inputs and centres the value */
+input[type="date"],
+input[type="time"] {
+  display: block;
+  width: 100%;
+  background-color: #fff;
+}
+input[type="date"],
+input[type="time"] {
+  height: 2.9rem;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 0;
+}
+input[type="date"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit {
+  padding: 0;
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: 0.4rem;
+  margin-right: -0.4rem;
+  opacity: 0.75;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Bigger tap target for checkboxes and radios without changing the look */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-gold);
+}
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]) {
+  min-height: 2.75rem;
+}
