@@ -688,6 +688,9 @@ label:has(> input[type="radio"]) {
     align-items: center;
     min-height: 2.5rem;
   }
+  main nav[aria-label] ol {
+    align-items: center;
+  }
   header span a[hreflang] {
     display: inline-block;
     padding: 0.7rem 0.5rem;
