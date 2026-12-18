@@ -527,3 +527,40 @@ h6 {
     transform: none;
   }
 }
+
+/* ── Phase 3: chips, schematic map, photo slots ─────────────────────── */
+.chip {
+  border: 1px solid #d8ccb6;
+  background: #fff;
+  color: var(--color-dark);
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.chip:hover { border-color: var(--color-gold); }
+.chip[aria-pressed="true"] { background: var(--color-dark); border-color: var(--color-dark); color: #fff; }
+.chip:focus-visible, .parcel:focus-visible { outline: 3px solid var(--color-dark); outline-offset: 2px; }
+
+.vmap .parcel { cursor: pointer; outline: none; }
+.vmap .parcel .h { fill: transparent; stroke: transparent; transition: fill 0.2s, stroke 0.2s; }
+.vmap .parcel:hover .h, .vmap .parcel.on .h { fill: rgba(198, 157, 83, 0.18); stroke: var(--color-gold); }
+.vmap .parcel:focus-visible .h { stroke: var(--color-dark); stroke-width: 2.5; }
+.vmap .parcel.on text { font-weight: 600; }
+
+.photo-slot {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  color: #5a5348;
+  font-size: 0.9375rem;
+  background: repeating-linear-gradient(45deg, #f4ede0, #f4ede0 10px, #faf7f2 10px, #faf7f2 20px);
+  border: 1px dashed #d8ccb6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip, .vmap .parcel .h { transition: none; }
+}
+.eyebrow-sm { font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gold-ink); font-weight: 500; margin: 0 0 0.25rem; }

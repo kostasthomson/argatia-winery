@@ -1,10 +1,12 @@
+import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import type { Metadata } from "next";
+import { Link } from "@/i18n/navigation";
 import { localizedAlternates, localizedPath } from "@/lib/seo";
 import { buildPeopleSchema } from "@/lib/schema";
-import PageHero from "@/components/ui/page-hero";
+import timeline from "@/data/timeline.json";
 
 interface AboutPageProps {
 	params: Promise<{ locale: string }>;
@@ -22,61 +24,32 @@ export async function generateMetadata({
 	};
 }
 
+const PEOPLE = ["charoula", "panagiotis", "christoforos", "konstantinos"] as const;
+
 /**
- * About page — company history, Argatia heritage meaning, philosophy pillars, and team bios.
- * All content is served from next-intl translations (messages/el.json, messages/en.json).
+ * Winery page (mockup screen 2): intro + photo, timeline (only dates the
+ * owner's documents agree on; conflicts live in src/data/timeline.json as
+ * TODOs), founder quote, meaning of "Αργατία", four people with Person schema.
  */
 export default function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
 	setRequestLocale(use(params).locale);
 	const t = useTranslations("about");
 	const team = useTranslations("about.team");
-
-	const founders = [
-		{
-			key: "panagiotis",
-			role: team("panagiotis.role"),
-			name: team("panagiotis.name"),
-			bio: team("panagiotis.bio"),
-		},
-		{
-			key: "charoula",
-			role: team("charoula.role"),
-			name: team("charoula.name"),
-			bio: team("charoula.bio"),
-		},
-	];
-
-	const secondGen = [
-		{
-			key: "christoforos",
-			role: team("christoforos.role"),
-			name: team("christoforos.name"),
-			bio: team("christoforos.bio"),
-		},
-		{
-			key: "konstantinos",
-			role: team("konstantinos.role"),
-			name: team("konstantinos.name"),
-			bio: team("konstantinos.bio"),
-		},
-	];
-
-	const philosophyPillars = [
-		{ icon: "🌿", titleKey: "organic", textKey: "organicText" },
-		{ icon: "🍇", titleKey: "greek", textKey: "greekText" },
-		{ icon: "🏔️", titleKey: "terroir", textKey: "terroirText" },
-	] as const;
-
 	const locale = useLocale();
+
 	const people = buildPeopleSchema(
-		[...founders, ...secondGen].map((p) => ({
-			id: p.key,
-			name: p.name,
-			jobTitle: p.role,
-			description: p.bio,
+		PEOPLE.map((key) => ({
+			id: key,
+			name: team(`${key}.name`),
+			jobTitle: team(`${key}.role`),
+			description: team(`${key}.bio`),
+			image: `/images/people/${key}.jpg`,
 		})),
 		localizedPath(locale, "/about"),
 	);
+
+	// Only confirmed milestones are published; the rest stay TODOs in the data file
+	const milestones = timeline.filter((m) => m.confirmed && m.key);
 
 	return (
 		<>
@@ -87,190 +60,101 @@ export default function AboutPage({ params }: { params: Promise<{ locale: string
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
 				/>
 			))}
-			<PageHero
-				src="/images/winery-house.jpg"
-				alt={t("heroAlt")}
-				title={t("title")}
-				objectPosition="center"
-			/>
 
-			{/* ══════════════════════════════════════════
-          HISTORY
-      ══════════════════════════════════════════ */}
-			<section className="section" aria-labelledby="history-heading">
-				<div className="container mx-auto px-6 max-w-[1200px]">
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-						<div className="fade-in">
-							<h2
-								id="history-heading"
-								className="text-3xl font-normal mb-8"
-								style={{ fontFamily: "var(--font-serif)" }}
-							>
-								{t("history.title")}
-							</h2>
-							<div className="space-y-5 text-[var(--color-dark)] font-normal leading-relaxed">
-								<p>{t("history.founding")}</p>
-								<p>{t("history.vineyards")}</p>
-								<p>{t("history.tourism")}</p>
-								<p>{t("history.secondGen")}</p>
-							</div>
+			<section className="bg-white py-12 md:py-16" aria-labelledby="about-heading">
+				<div className="mx-auto w-full max-w-[1160px] px-6 md:px-7 grid gap-10 md:gap-14 md:grid-cols-[6fr_5fr] items-center">
+					<div>
+						<p className="text-[13.5px] tracking-[0.12em] uppercase text-[var(--color-gold-ink)] font-medium mb-3">
+							{t("hero.eyebrow")}
+						</p>
+						<h1 id="about-heading" className="text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.1]">
+							{t("hero.title")}
+						</h1>
+						<p className="text-[17px] mt-5 text-[#3a3530]">{t("hero.intro")}</p>
+						<Link href="/visit" className="btn btn-outline mt-7 text-xs uppercase tracking-widest font-medium">
+							{t("hero.visitCta")}
+						</Link>
+					</div>
+					<div className="relative aspect-[4/3]">
+						<Image
+							src="/images/winery-house.jpg"
+							alt={t("hero.alt")}
+							fill
+							priority
+							sizes="(max-width: 768px) 100vw, 45vw"
+							quality={72}
+							className="object-cover"
+						/>
+					</div>
+				</div>
+			</section>
+
+			<section className="section-alt" aria-labelledby="timeline-heading">
+				<div className="mx-auto w-full max-w-[1160px] px-6 md:px-7 grid gap-12 md:gap-16 md:grid-cols-2 items-start">
+					<div>
+						<h2 id="timeline-heading" className="text-[32px] mb-6">{t("timeline.title")}</h2>
+						<ol className="list-none p-0" aria-label={t("timeline.label")}>
+							{milestones.map((m) => (
+								<li key={m.year} className="grid grid-cols-[64px_16px_1fr] gap-4 pb-6">
+									<span className="text-2xl text-[var(--color-gold-ink)] text-right" style={{ fontFamily: "var(--font-serif)" }}>
+										{m.year}
+									</span>
+									<span className="flex flex-col items-center pt-2.5" aria-hidden="true">
+										<i className="block w-3 h-3 rounded-full bg-[var(--color-gold)]" />
+										<i className="block w-px flex-1 bg-[var(--color-border)] mt-2" />
+									</span>
+									<span className="text-[#3a3530] pt-0.5">
+										{t(`timeline.${m.key as "y2000" | "y2008" | "y2019" | "y2020"}`)}
+									</span>
+								</li>
+							))}
+						</ol>
+					</div>
+
+					<div className="md:self-center">
+						<blockquote className="m-0 border-l-2 border-[var(--color-gold)] pl-6">
+							<p className="text-[clamp(1.5rem,2.6vw,2rem)] leading-snug" style={{ fontFamily: "var(--font-serif)" }}>
+								«{t("quote.text")}»
+							</p>
+							<footer className="mt-3 text-sm text-[var(--color-text-muted)]">{t("quote.author")}</footer>
+						</blockquote>
+						<div className="mt-9 bg-white border border-[#e7dfd1] p-6">
+							<h3 className="text-[22px] mb-2">{t("argatia.title")}</h3>
+							<p className="text-[15px] text-[#3a3530]">{t("argatia.text")}</p>
 						</div>
-						{/* Timeline visual */}
-						<div className="fade-in space-y-6" aria-label="Timeline">
-							{[
-								{
-									year: "2000",
-									label: t("history.founding").substring(0, 60) + "…",
-								},
-								{
-									year: "2008",
-									label: t("history.vineyards").substring(0, 60) + "…",
-								},
-								{
-									year: "2025",
-									label: t("history.secondGen").substring(0, 60) + "…",
-								},
-							].map(({ year, label }) => (
-								<div key={year} className="flex gap-6 items-start">
-									<div className="flex-shrink-0 w-16 text-right">
-										<span
-											className="text-2xl font-normal text-[var(--color-gold-ink)]"
-											style={{ fontFamily: "var(--font-serif)" }}
-										>
-											{year}
-										</span>
-									</div>
-									<div className="flex-shrink-0 flex flex-col items-center pt-2">
-										<div className="w-3 h-3 rounded-full bg-[var(--color-gold)]" />
-										<div
-											className="w-px flex-1 bg-[var(--color-border)] mt-2"
-											style={{ minHeight: "40px" }}
+					</div>
+				</div>
+			</section>
+
+			<section className="section" aria-labelledby="people-heading">
+				<div className="mx-auto w-full max-w-[1160px] px-6 md:px-7">
+					<h2 id="people-heading" className="text-[32px]">{t("people.title")}</h2>
+					<p className="text-lg text-[var(--color-text-muted)] mb-8">{t("people.lead")}</p>
+					<ul className="list-none p-0 grid gap-6 grid-cols-[repeat(auto-fit,minmax(230px,1fr))]">
+						{PEOPLE.map((key) => (
+							<li key={key}>
+								<figure className="m-0">
+									<div className="relative aspect-[4/5]">
+										<Image
+											src={`/images/people/${key}.jpg`}
+											alt={t(`people.${key}.alt`)}
+											fill
+											sizes="(max-width: 640px) 100vw, 280px"
+											quality={72}
+											className="object-cover"
 										/>
 									</div>
-									<p className="text-sm text-[var(--color-text-muted)] font-normal leading-relaxed pt-1">
-										{label}
-									</p>
-								</div>
-							))}
-						</div>
-					</div>
-				</div>
-			</section>
-
-			{/* ══════════════════════════════════════════
-          ARGATIA HERITAGE
-      ══════════════════════════════════════════ */}
-			<section className="section-alt" aria-labelledby="argatia-heading">
-				<div className="container mx-auto px-6 max-w-[1200px]">
-					<div className="max-w-3xl mx-auto text-center fade-in">
-						<h2 id="argatia-heading" className="section-title">
-							{t("argatia.title")}
-						</h2>
-						<div
-							className="w-16 h-px bg-[var(--color-gold)] mx-auto mb-8"
-							aria-hidden="true"
-						/>
-						<blockquote className="text-lg font-normal leading-relaxed text-[var(--color-dark)] italic border-l-2 border-[var(--color-gold)] pl-6 text-left">
-							{t("argatia.text")}
-						</blockquote>
-					</div>
-				</div>
-			</section>
-
-			{/* ══════════════════════════════════════════
-          PHILOSOPHY PILLARS
-      ══════════════════════════════════════════ */}
-			<section className="section" aria-labelledby="philosophy-heading">
-				<div className="container mx-auto px-6 max-w-[1200px]">
-					<h2 id="philosophy-heading" className="section-title">
-						{t("philosophy.title")}
-					</h2>
-
-					<div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
-						{philosophyPillars.map(({ icon, titleKey, textKey }) => (
-							<div
-								key={titleKey}
-								className="text-center p-8 rounded-xl border border-[var(--color-border)] hover:border-[var(--color-gold)] transition-colors duration-300 fade-in"
-							>
-								<div className="text-4xl mb-4" aria-hidden="true">
-									{icon}
-								</div>
-								<h3
-									className="text-lg font-normal mb-4 text-[var(--color-gold-ink)]"
-									style={{ fontFamily: "var(--font-serif)" }}
-								>
-									{t(`philosophy.${titleKey}`)}
-								</h3>
-								<p className="text-sm text-[var(--color-text-muted)] leading-relaxed font-normal">
-									{t(`philosophy.${textKey}`)}
-								</p>
-							</div>
+									<figcaption className="pt-4">
+										<small className="block text-xs tracking-[0.08em] uppercase text-[var(--color-gold-ink)] font-medium">
+											{t(`people.${key}.role`)}
+										</small>
+										<h3 className="text-[22px] my-1.5">{team(`${key}.name`)}</h3>
+										<p className="text-[15px] text-[#3a3530]">{t(`people.${key}.short`)}</p>
+									</figcaption>
+								</figure>
+							</li>
 						))}
-					</div>
-				</div>
-			</section>
-
-			{/* ══════════════════════════════════════════
-          TEAM — FOUNDERS
-      ══════════════════════════════════════════ */}
-			<section className="section-alt" aria-labelledby="founders-heading">
-				<div className="container mx-auto px-6 max-w-[1200px]">
-					<h2 id="founders-heading" className="section-title">
-						{t("team.title")}
-					</h2>
-					<p className="section-subtitle">{t("team.subtitle")}</p>
-
-					{/* Founders row */}
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-3xl mx-auto mb-12">
-						{founders.map(({ key, role, name, bio }) => (
-							<article key={key} className="text-center fade-in">
-								<div
-									className="w-28 h-28 mx-auto mb-5 rounded-full bg-gradient-to-br from-[var(--color-gold-light)] to-[var(--color-background)] flex items-center justify-center border-2 border-[var(--color-gold-medium)]"
-									aria-hidden="true"
-								>
-									<span className="text-3xl">🍷</span>
-								</div>
-								<p className="text-xs tracking-widest uppercase text-[var(--color-gold-ink)] mb-1">
-									{role}
-								</p>
-								<h3
-									className="text-xl font-normal mb-3"
-									style={{ fontFamily: "var(--font-serif)" }}
-								>
-									{name}
-								</h3>
-								<p className="text-sm text-[var(--color-text-muted)] leading-relaxed font-normal">
-									{bio}
-								</p>
-							</article>
-						))}
-					</div>
-
-					{/* Second generation */}
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-3xl mx-auto">
-						{secondGen.map(({ key, role, name, bio }) => (
-							<article key={key} className="text-center fade-in">
-								<div
-									className="w-28 h-28 mx-auto mb-5 rounded-full bg-gradient-to-br from-[var(--color-gold-light)] to-[var(--color-background)] flex items-center justify-center border-2 border-[var(--color-gold-medium)]"
-									aria-hidden="true"
-								>
-									<span className="text-3xl">✦</span>
-								</div>
-								<p className="text-xs tracking-widest uppercase text-[var(--color-gold-ink)] mb-1">
-									{role}
-								</p>
-								<h3
-									className="text-xl font-normal mb-3"
-									style={{ fontFamily: "var(--font-serif)" }}
-								>
-									{name}
-								</h3>
-								<p className="text-sm text-[var(--color-text-muted)] leading-relaxed font-normal">
-									{bio}
-								</p>
-							</article>
-						))}
-					</div>
+					</ul>
 				</div>
 			</section>
 		</>

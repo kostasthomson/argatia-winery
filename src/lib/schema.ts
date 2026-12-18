@@ -146,3 +146,40 @@ export function buildPeopleSchema(people: PersonInput[], aboutUrl: string) {
     worksFor: { "@id": WINERY_ID },
   }));
 }
+
+interface PlaceInput {
+  url: string;
+  name: string;
+  description: string;
+  locality: string;
+  latitude: number;
+  longitude: number;
+  elevationM: number;
+  image?: string;
+}
+
+/** Place node for one vineyard parcel, contained in the winery's area. */
+export function buildVineyardPlaceSchema(p: PlaceInput) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "@id": abs(p.url),
+    url: abs(p.url),
+    name: p.name,
+    description: p.description,
+    image: p.image ? abs(p.image) : undefined,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: p.locality,
+      addressRegion: "Imathia",
+      addressCountry: "GR",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: p.latitude,
+      longitude: p.longitude,
+      elevation: p.elevationM,
+    },
+    containedInPlace: { "@id": WINERY_ID },
+  };
+}

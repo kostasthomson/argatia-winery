@@ -13,9 +13,8 @@ const NAV_LEFT = [
   { href: "/wines", key: "wines" },
 ] as const;
 
-// TODO(phase 3): point "visit" at /visit once the Visit page exists.
 const NAV_RIGHT = [
-  { href: "/contact", key: "visit" },
+  { href: "/visit", key: "visit" },
   { href: "/news", key: "news" },
 ] as const;
 
@@ -23,7 +22,7 @@ const NAV_MOBILE = [
   { href: "/about", key: "about" },
   { href: "/vineyards", key: "vineyards" },
   { href: "/wines", key: "wines" },
-  { href: "/contact", key: "visit" },
+  { href: "/visit", key: "visit" },
   { href: "/news", key: "news" },
   { href: "/contact", key: "contact" },
 ] as const;
@@ -216,7 +215,7 @@ export default function Header({
                 <li>{renderLang(linkColor)}</li>
                 <li>
                   <Link
-                    href="/contact"
+                    href="/visit"
                     className="btn btn-gold !py-2.5 !px-5 text-xs uppercase tracking-widest font-medium whitespace-nowrap"
                   >
                     {t("book")}
@@ -281,7 +280,7 @@ export default function Header({
             {t("mobileHours", hours)}
           </p>
           <Link
-            href="/contact"
+            href="/visit"
             onClick={() => setMenuOpen(false)}
             className="btn btn-gold text-sm uppercase tracking-widest font-medium"
           >

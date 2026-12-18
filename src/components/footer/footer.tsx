@@ -15,6 +15,7 @@ export default function Footer() {
     { href: "/about", label: nav("about") },
     { href: "/vineyards", label: nav("vineyards") },
     { href: "/wines", label: nav("wines") },
+    { href: "/visit", label: nav("visit") },
     { href: "/news", label: nav("news") },
     { href: "/contact", label: nav("contact") },
   ] as const;
@@ -26,7 +27,7 @@ export default function Footer() {
     "text-gray-300 hover:text-[var(--color-gold)] transition-colors duration-200";
 
   return (
-    <footer className="bg-[var(--color-dark)] text-white print:hidden">
+    <footer className="bg-[var(--color-dark)] text-white print:hidden pb-16 md:pb-0">
       <div className="mx-auto px-6 max-w-[var(--container-max)] py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
           {/* Brand */}

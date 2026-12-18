@@ -5,7 +5,12 @@ import type { Metadata } from "next";
 import PageHero from "@/components/ui/page-hero";
 import { SITE, formatAddress, mapsDirectionsUrl } from "@/lib/site";
 import { localizedAlternates } from "@/lib/seo";
+import MapFacade from "@/components/ui/map-facade";
 import ContactForm from "@/components/contact/contact-form";
+
+/** Owner-provided embed of the winery place */
+const MAP_EMBED =
+	"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3025.2743144419187!2d22.021622275508527!3d40.689955838965666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13579815354c3055%3A0x9006daf3b5f25865!2zzp_Ouc69zr_PgM6_zrnOtc6vzr8gzpHPgc6zzrHPhM6vzrEgzqHOv860zr_Ph8-Oz4HOuSDOnc6szr_Phc-DzrE!5e0!3m2!1sel!2sgr!4v1776116669990!5m2!1sel!2sgr";
 
 interface ContactPageProps {
 	params: Promise<{ locale: string }>;
@@ -30,6 +35,7 @@ export async function generateMetadata({
 export default function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
 	setRequestLocale(use(params).locale);
 	const t = useTranslations("contact");
+	const common = useTranslations("visit.how");
 	const locale = useLocale();
 	const hours = { opens: SITE.hours.opens, closes: SITE.hours.closes };
 
@@ -142,24 +148,17 @@ export default function ContactPage({ params }: { params: Promise<{ locale: stri
 
 			{/* ══════════════════════════════════════════
           MAP
-          Lazy-loaded iframe for Google Maps embed.
-          Replace the src with the actual embed URL from Google Maps.
+          Click-to-load: no Google request until the visitor asks for the map.
       ══════════════════════════════════════════ */}
 			<section className="section-alt" aria-label="Map">
 				<div className="container mx-auto px-6 max-w-[1200px]">
-					<div className="rounded-2xl overflow-hidden shadow-lg h-80 md:h-96 bg-[var(--color-background)] flex items-center justify-center">
-						{/* Google Maps embed — replace href with the real embed URL */}
-						<iframe
-							title={t("mapTitle")}
-							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3025.2743144419187!2d22.021622275508527!3d40.689955838965666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13579815354c3055%3A0x9006daf3b5f25865!2zzp_Ouc69zr_PgM6_zrnOtc6vzr8gzpHPgc6zzrHPhM6vzrEgzqHOv860zr_Ph8-Oz4HOuSDOnc6szr_Phc-DzrE!5e0!3m2!1sel!2sgr!4v1776116669990!5m2!1sel!2sgr"
-							width="100%"
-							height="100%"
-							style={{ border: 0 }}
-							allowFullScreen
-							loading="lazy"
-							referrerPolicy="no-referrer-when-downgrade"
-						/>
-					</div>
+					<MapFacade
+						src={MAP_EMBED}
+						title={t("mapTitle")}
+						label={common("mapButton")}
+						hint={common("mapLoad")}
+						className="h-80 md:h-96"
+					/>
 				</div>
 			</section>
 		</>

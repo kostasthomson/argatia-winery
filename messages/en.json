@@ -57,25 +57,9 @@
       "description": "The story of Argatia Winery. Founded in 2000 by Panagiotis Georgiadis and Dr. Charoula Spintheropoulou in Rodochori, Naoussa."
     },
     "title": "Our Winery",
-    "history": {
-      "title": "Our History",
-      "founding": "Our founders, Panagiotis Georgiadis and Dr. Charoula Spintheropoulou, united their skills, professional experience, their love for quality viticulture and respect for the land, and founded in 2000 the company Georgiadis-Spintheropoulou O.E., under the distinctive title Argatia.",
-      "vineyards": "That same year began the installation of our first vineyards, the cultivation of exclusively Greek grape varieties, and the production of wines that reveal the place they come from. Our organic farming is certified by DHO.",
-      "tourism": "Wishing to contribute to the agritourism development of the region, they created a visitable winery that attracts wine lovers from all over the world.",
-      "secondGen": "In 2025, the founders' children take full control. Christoforos takes over wine production and Konstantinos handles marketing and sales."
-    },
     "argatia": {
-      "title": "What is Argatia",
+      "title": "What Argatia means",
       "text": "Argatia (or Argateia) is a very important institution of the Pontian agricultural society, which according to S. Efstathiadis (1984) is created and established by the need of circumstances and operates in various ways depending on the objectives pursued each time. The institution of Argatia is considered the supreme manifestation of the collective spirit among the populations of Greek origin in Pontus."
-    },
-    "philosophy": {
-      "title": "Our Philosophy",
-      "organic": "Organic Farming",
-      "organicText": "Our vineyards are organically farmed from the very start and certified by DHO.",
-      "greek": "Greek Varieties",
-      "greekText": "Exclusively Greek varieties — Xinomauro, Negoska, Malagousia, Assyrtiko, Mavrodafni.",
-      "terroir": "Terroir",
-      "terroirText": "Wines that reveal their place of origin — expressing the soil, climate, and location's characteristics."
     },
     "team": {
       "title": "Our People",
@@ -103,7 +87,50 @@
       },
       "subtitle": "Two generations dedicated to quality"
     },
-    "heroAlt": "Argatia winery in Rodochori, Naoussa"
+    "heroAlt": "Argatia winery in Rodochori, Naoussa",
+    "hero": {
+      "eyebrow": "The Winery",
+      "title": "Argatia, a tradition born from love of the land and of wine",
+      "intro": "Panagiotis Georgiadis and Dr Charoula Spintheropoulou founded Georgiadis–Spintheropoulou O.E. in 2000, trading as Argatia. Wishing to contribute to the agritourism development of the area, they created a winery open to visitors that attracts lovers of quality wine from all over the world.",
+      "alt": "The Argatia winery building behind the vines",
+      "visitCta": "Visit us"
+    },
+    "timeline": {
+      "title": "Our journey",
+      "label": "Timeline",
+      "y2000": "Georgiadis–Spintheropoulou O.E. is founded. Xinomavro, Negoska, Malagousia, Assyrtiko.",
+      "y2008": "New Xinomavro vineyard at Lakka, Giannakochori.",
+      "y2019": "NeYma is born. New Assyrtiko vineyard at Krasna.",
+      "y2020": "Mavrodafni planted at Xerolacos, at 550 m."
+    },
+    "quote": {
+      "text": "To create in our own place.",
+      "author": "Panagiotis Georgiadis, founder"
+    },
+    "people": {
+      "title": "The people",
+      "lead": "Two generations, one family.",
+      "charoula": {
+        "role": "Viticulturist · Co-founder",
+        "short": "Having devoted her life to the vine and to the study of Greek varieties, she lays the foundations for high-quality grapes that express the terroir of the area.",
+        "alt": "Dr Charoula Spintheropoulou at the winery entrance"
+      },
+      "panagiotis": {
+        "role": "Owner · Co-founder",
+        "short": "Born in Rodochori, he worked in Naoussa, Thessaloniki and Athens before returning. His goal: for Argatia to become synonymous with the quality of Xinomavro.",
+        "alt": "Panagiotis Georgiadis tasting wine next to a barrel"
+      },
+      "christoforos": {
+        "role": "Winemaker · 2nd generation",
+        "short": "A graduate of the oenology school of Drama, he is responsible for making Argatia's wines.",
+        "alt": "Christoforos Georgiadis raising a glass of wine"
+      },
+      "konstantinos": {
+        "role": "Sales & marketing · 2nd generation",
+        "short": "He studied digital marketing at the American Farm School and is Argatia's sales manager.",
+        "alt": "Konstantinos Georgiadis holding two bottles of Argatia"
+      }
+    }
   },
   "vineyards": {
     "meta": {
@@ -142,7 +169,24 @@
     },
     "heroAlt": "Sunset over the Argatia vineyards",
     "photoSoon": "Vineyard photo coming soon",
-    "elevationValue": "{value} m"
+    "elevationValue": "{value} m",
+    "hero": {
+      "eyebrow": "Vineyards",
+      "title": "Three areas, one way of farming",
+      "intro": "Our vineyards are in three areas: Krasna and Xerolacos in Rodochori, and Lakka in Giannakochori. They have been farmed organically since planting and are certified by DHO. Our aim is vines of moderate vigour and robustness, a necessary condition for high-quality wines.",
+      "alt": "Aerial photo of the vineyard rows"
+    },
+    "map": {
+      "label": "Schematic map of the Argatia vineyards",
+      "note": "Schematic map, positions approximate",
+      "winery": "Winery · {value} m",
+      "group": "Vineyards",
+      "parcel": "{name}, {value} metres",
+      "more": "Full details",
+      "unit": "{value} m"
+    },
+    "photoSlot": "Photo: {name}",
+    "photoPending": "Coming soon"
   },
   "wines": {
     "meta": {
@@ -397,5 +441,86 @@
       "pasta-red": "Pasta with red sauce",
       "summer": "Summer table"
     }
+  },
+  "visit": {
+    "meta": {
+      "title": "Visit & tasting",
+      "description": "Visit Argatia winery in Rodochori, Naoussa: weekends 11:00–17:00, weekdays by appointment. Tour and tasting."
+    },
+    "hero": {
+      "eyebrow": "Visit & tasting",
+      "title": "Come to Rodochori",
+      "subtitle": "A tour of the production areas and a tasting with a view of the foothills of Mount Vermio.",
+      "alt": "Argatia winery among the vines on a summer day"
+    },
+    "hours": {
+      "label": "Visiting hours",
+      "weekend": "Weekends",
+      "weekendNote": "Walk-in visits",
+      "weekdays": "Monday–Friday",
+      "weekdaysValue": "By appointment",
+      "address": "Address",
+      "region": "Imathia",
+      "gps": "GPS {lat}, {lng}",
+      "times": "{opens}–{closes}"
+    },
+    "experiences": {
+      "title": "Experiences",
+      "tasting": {
+        "title": "Tour & tasting",
+        "text": "The production areas, the family's story and several different labels.",
+        "cta": "Book"
+      },
+      "group": {
+        "title": "Groups & trade",
+        "text": "For groups, restaurants and importers: technical sheets and samples by arrangement.",
+        "cta": "Get in touch"
+      },
+      "from": "From {price}",
+      "duration": "Duration: {value}"
+    },
+    "form": {
+      "title": "Visit request",
+      "lead": "Fill in the form and we will confirm the time by email or phone.",
+      "typeLabel": "What are you interested in?",
+      "types": {
+        "visit": "Visit / tasting",
+        "trade": "Trade / export",
+        "general": "General question"
+      },
+      "date": "Date",
+      "people": "Guests",
+      "company": "Company",
+      "country": "Country",
+      "name": "Full name",
+      "email": "Email",
+      "tourLang": "Tour language",
+      "langEl": "Greek",
+      "langEn": "English",
+      "phone": "Phone (optional)",
+      "message": "Message",
+      "submit": "Send request",
+      "submitting": "Sending…",
+      "success": "Thank you! We have received your request and will confirm the time.",
+      "errRequired": "Required field",
+      "errEmail": "Enter a valid email",
+      "errMessage": "Write at least 10 characters",
+      "errSend": "Your request was not sent. Please try again or call us on {phone}.",
+      "errRate": "Too many requests. Please try again later.",
+      "errorsTitle": "Please correct these fields:"
+    },
+    "how": {
+      "title": "How to get here",
+      "mapButton": "Google Map",
+      "mapLoad": "Click to load",
+      "note": "At the northernmost point of the Naoussa zone",
+      "directions": "Directions on your phone"
+    }
+  },
+  "actionBar": {
+    "label": "Quick actions",
+    "call": "Call",
+    "directions": "Directions",
+    "visit": "Visit"
   }
 }

@@ -8,6 +8,7 @@ import { SITE, SITE_URL, pick } from "@/lib/site";
 import { buildWinerySchema } from "@/lib/schema";
 import { localizedAlternates } from "@/lib/seo";
 import { getWineSlugMap } from "@/lib/wines";
+import MobileActionBar from "@/components/ui/mobile-action-bar";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 import Main from "@/components/main/main";
@@ -101,6 +102,7 @@ export default async function LocaleLayout({
             {children}
           </Main>
           <Footer />
+          <MobileActionBar />
         </NextIntlClientProvider>
       </body>
     </html>

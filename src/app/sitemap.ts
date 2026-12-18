@@ -12,6 +12,7 @@ const STATIC_ROUTES = [
   { href: "/about", priority: 0.8, changeFrequency: "monthly" as const },
   { href: "/vineyards", priority: 0.8, changeFrequency: "monthly" as const },
   { href: "/wines", priority: 0.9, changeFrequency: "monthly" as const },
+  { href: "/visit", priority: 0.8, changeFrequency: "monthly" as const },
   { href: "/news", priority: 0.8, changeFrequency: "daily" as const },
   { href: "/contact", priority: 0.6, changeFrequency: "yearly" as const },
 ] as const;

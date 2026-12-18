@@ -1,0 +1,34 @@
+[
+  {
+    "year": 2000,
+    "key": "y2000",
+    "confirmed": true
+  },
+  {
+    "year": 2008,
+    "key": "y2008",
+    "confirmed": true
+  },
+  {
+    "year": 2019,
+    "key": "y2019",
+    "confirmed": true
+  },
+  {
+    "year": 2020,
+    "key": "y2020",
+    "confirmed": true
+  },
+  {
+    "year": 1999,
+    "key": null,
+    "confirmed": false,
+    "todo": "TODO(owner): ΙΣΤΟΡΙΑ.docx says the first Krasna vineyards were planted in 1999, argatia.docx says 2000. Not shown until confirmed."
+  },
+  {
+    "year": 2018,
+    "key": null,
+    "confirmed": false,
+    "todo": "TODO(owner): mockup says Christoforos took over in 2018 and Konstantinos soon after; ΑΝΘΡΩΠΟΙ.docx says the children took over entirely in 2025. Not shown until confirmed."
+  }
+]

@@ -29,6 +29,13 @@ export interface Vineyard {
   description_en: string;
   /** GPS coordinates [latitude, longitude] */
   coordinates: [number, number];
-  /** Image path in /public/images/vineyards/ */
-  image?: string;
+  /** URL anchor on the vineyards page (#krasna, #lakka, #xerolakos) */
+  anchor: string;
+  /** Position and hit radius on the schematic SVG map (viewBox 620×700) */
+  mapPoint: { x: number; y: number; r: number };
+  /**
+   * Photo path in /public/images/vineyards/. null until the owner supplies one
+   * (TODO(owner): one photo per parcel).
+   */
+  photo: string | null;
 }

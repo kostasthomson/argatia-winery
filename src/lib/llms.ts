@@ -12,6 +12,7 @@ const keyPages = () => [
   ["Winery / Το Οινοποιείο", url(localizedPath("en", "/about")), url(localizedPath("el", "/about"))],
   ["Vineyards / Αμπελώνες", url(localizedPath("en", "/vineyards")), url(localizedPath("el", "/vineyards"))],
   ["Wines / Κρασιά", url(localizedPath("en", "/wines")), url(localizedPath("el", "/wines"))],
+  ["Visit & tasting / Επίσκεψη", url(localizedPath("en", "/visit")), url(localizedPath("el", "/visit"))],
   ["News / Νέα", url(localizedPath("en", "/news")), url(localizedPath("el", "/news"))],
   ["Contact & visit / Επικοινωνία", url(localizedPath("en", "/contact")), url(localizedPath("el", "/contact"))],
 ];

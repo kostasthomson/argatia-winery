@@ -1,0 +1,23 @@
+[
+  {
+    "id": "tasting",
+    "confirmed": true,
+    "price": null,
+    "duration": null,
+    "todo": "TODO(owner): duration and price of the tour & tasting."
+  },
+  {
+    "id": "vineyard-walk",
+    "confirmed": false,
+    "price": null,
+    "duration": null,
+    "todo": "TODO(owner): mockup flagged 'if offered' for a vineyard walk during harvest. Not shown until the owner confirms it exists, with duration and price."
+  },
+  {
+    "id": "group",
+    "confirmed": true,
+    "price": null,
+    "duration": null,
+    "todo": null
+  }
+]

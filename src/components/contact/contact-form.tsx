@@ -10,6 +10,7 @@ interface FormState {
   inquiryType: string;
   subject: string;
   message: string;
+  website: string;
 }
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
@@ -28,6 +29,7 @@ export default function ContactForm() {
     inquiryType: "general",
     subject: "",
     message: "",
+    website: "", // honeypot
   });
   const [errors, setErrors] = useState<Partial<FormState>>({});
   const [status, setStatus] = useState<SubmitStatus>("idle");
@@ -113,6 +115,14 @@ export default function ContactForm() {
           {t("error", { email: SITE.email })}
         </div>
       )}
+
+      {/* Honeypot: hidden from people and assistive tech */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>
+          Website
+          <input name="website" value={form.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
 
       {/* Name */}
       <div>
