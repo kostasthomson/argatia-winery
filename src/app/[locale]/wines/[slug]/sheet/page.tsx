@@ -89,7 +89,7 @@ function Sheet({ wine }: { wine: Wine }) {
         <PrintButton label={t("print")} />
       </div>
 
-      <header className="flex items-start justify-between gap-6 border-b border-[var(--color-gold)] pb-5">
+      <header className="flex flex-wrap items-start justify-between gap-6 border-b border-[var(--color-gold)] pb-5">
         <div>
           <p className="text-xs tracking-[0.12em] uppercase text-[var(--color-gold-ink)] font-medium">
             {t("title")} · {pick(SITE.name, locale)}
@@ -102,19 +102,19 @@ function Sheet({ wine }: { wine: Wine }) {
         <Image src="/images/brand/logo-gold.png" alt="" width={140} height={75} className="h-[75px] w-auto" />
       </header>
 
-      <div className="grid grid-cols-[1fr_160px] gap-8 mt-6 print:grid-cols-[1fr_140px]">
+      <div className="grid grid-cols-1 sm:grid-cols-[1fr_160px] gap-8 mt-6 print:grid-cols-[1fr_140px]">
         <div>
           <p className="text-[17px] leading-relaxed">{w.answer}</p>
           <dl className="mt-6">
             {rows.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[170px_1fr] gap-4 border-t border-[#e7dfd1] py-2.5 break-inside-avoid">
+              <div key={k} className="grid grid-cols-1 sm:grid-cols-[170px_1fr] gap-1 sm:gap-4 border-t border-[#e7dfd1] py-2.5 break-inside-avoid">
                 <dt className="text-xs tracking-[0.08em] uppercase text-[var(--color-gold-ink)] font-medium pt-0.5">{k}</dt>
                 <dd>{v}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <Image src={wine.image} alt={w.imageAlt} width={171} height={450} className="h-[330px] w-auto justify-self-center" />
+        <Image src={wine.image} alt={w.imageAlt} width={171} height={450} className="h-[260px] sm:h-[330px] w-auto justify-self-center order-first sm:order-none" />
       </div>
 
       <footer className="mt-10 pt-5 border-t border-[#e7dfd1] text-sm">

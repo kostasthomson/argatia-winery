@@ -130,7 +130,7 @@ export default function AboutPage({ params }: { params: Promise<{ locale: string
 				<div className="mx-auto w-full max-w-[1160px] px-6 md:px-7">
 					<h2 id="people-heading" className="text-[32px]">{t("people.title")}</h2>
 					<p className="text-lg text-[var(--color-text-muted)] mb-8">{t("people.lead")}</p>
-					<ul className="list-none p-0 grid gap-6 grid-cols-[repeat(auto-fit,minmax(230px,1fr))]">
+					<ul className="list-none p-0 grid gap-x-4 gap-y-8 md:gap-6 grid-cols-2 lg:grid-cols-4">
 						{PEOPLE.map((key) => (
 							<li key={key}>
 								<figure className="m-0">
@@ -145,11 +145,16 @@ export default function AboutPage({ params }: { params: Promise<{ locale: string
 										/>
 									</div>
 									<figcaption className="pt-4">
-										<small className="block text-xs tracking-[0.08em] uppercase text-[var(--color-gold-ink)] font-medium">
+										<small className="block text-[11px] md:text-xs tracking-[0.08em] uppercase text-[var(--color-gold-ink)] font-medium">
 											{t(`people.${key}.role`)}
 										</small>
-										<h3 className="text-[22px] my-1.5">{team(`${key}.name`)}</h3>
-										<p className="text-[15px] text-[#3a3530]">{t(`people.${key}.short`)}</p>
+										<h3 className="text-[18px] md:text-[22px] my-1.5">{team(`${key}.name`)}</h3>
+										<p className="hidden md:block text-[15px] text-[#3a3530]">{t(`people.${key}.short`)}</p>
+										{/* Phones: two portraits per row, tap for the bio */}
+										<details className="md:hidden text-[15px] text-[#3a3530]">
+											<summary className="cursor-pointer text-[var(--color-gold-ink)] underline underline-offset-4">{t("people.more")}</summary>
+											<p className="mt-2">{t(`people.${key}.short`)}</p>
+										</details>
 									</figcaption>
 								</figure>
 							</li>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import { useParams } from "next/navigation";
 import { usePathname, Link } from "@/i18n/navigation";
-import { SITE } from "@/lib/site";
+import { SITE, mapsDirectionsUrl } from "@/lib/site";
 
 const NAV_LEFT = [
   { href: "/about", key: "about" },
@@ -43,6 +43,7 @@ export default function Header({
   wineSlugs: Record<string, string>;
 }) {
   const t = useTranslations("nav");
+  const bar = useTranslations("actionBar");
   const locale = useLocale();
   const otherLocale = locale === "el" ? "en" : "el";
   const pathname = usePathname();
@@ -91,6 +92,22 @@ export default function Header({
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeMenu();
+      // Keep Tab inside the dialog
+      if (e.key === "Tab") {
+        const f = document.querySelectorAll<HTMLElement>(
+          "#mobile-menu a[href], #mobile-menu button:not([disabled])",
+        );
+        if (!f.length) return;
+        const first = f[0];
+        const last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => {
@@ -176,7 +193,7 @@ export default function Header({
               aria-label={t("openMenu")}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className={`md:hidden col-start-1 row-start-1 justify-self-start p-2 -ml-2 ${linkColor}`}
+              className={`lg:hidden col-start-1 row-start-1 justify-self-start p-2 -ml-2 ${linkColor}`}
             >
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                 <path d="M3 7h18M3 12h18M3 17h18" />
@@ -186,7 +203,7 @@ export default function Header({
             {logo}
 
             {/* Desktop: single <nav>, split visually around the logo */}
-            <nav aria-label={t("primary")} className="hidden md:contents">
+            <nav aria-label={t("primary")} className="hidden lg:contents">
               <ul className="col-start-1 row-start-1 flex items-center gap-7 justify-self-start">
                 {NAV_LEFT.map(({ href, key }) => (
                   <li key={key}>
@@ -225,7 +242,7 @@ export default function Header({
             </nav>
 
             {/* Mobile: language (right) */}
-            <div className="md:hidden col-start-3 row-start-1 justify-self-end">
+            <div className="lg:hidden col-start-3 row-start-1 justify-self-end">
               {renderLang(linkColor)}
             </div>
           </div>
@@ -240,7 +257,7 @@ export default function Header({
         aria-label={t("openMenu")}
         data-open={menuOpen}
         inert={!menuOpen}
-        className="mobile-menu md:hidden fixed inset-0 z-50 bg-[var(--color-background)] flex flex-col px-7 pt-4 pb-7 overflow-y-auto"
+        className="mobile-menu lg:hidden fixed inset-0 z-50 bg-[var(--color-background)] flex flex-col px-7 pt-4 pb-7 overflow-y-auto"
       >
         <div className="flex items-center justify-between h-16 shrink-0">
           <Link href="/" onClick={() => setMenuOpen(false)} aria-label={t("homeLabel")}>
@@ -261,24 +278,34 @@ export default function Header({
 
         <nav aria-label={t("primary")} className="mt-6">
           <ul>
-            {NAV_MOBILE.map(({ href, key }, i) => (
-              <li key={`${key}-${i}`}>
-                <Link
-                  href={href}
-                  onClick={() => setMenuOpen(false)}
-                  className="block font-serif-display text-[1.9rem] leading-tight py-3 border-b border-[var(--color-gold-medium)] text-[var(--color-dark)]"
-                >
-                  {t(key)}
-                </Link>
-              </li>
-            ))}
+            {NAV_MOBILE.map(({ href, key }, i) => {
+              const current = isActive(href) && key !== "visit";
+              return (
+                <li key={`${key}-${i}`} style={{ "--i": i } as React.CSSProperties}>
+                  <Link
+                    href={href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={current ? "page" : undefined}
+                    className={`flex items-baseline justify-between font-serif-display text-[clamp(1.6rem,7vw,2.25rem)] leading-tight py-3 border-b border-[var(--color-gold-medium)] ${current ? "text-[var(--color-gold-ink)]" : "text-[var(--color-dark)]"}`}
+                  >
+                    {t(key)}
+                    <span aria-hidden="true" className="text-base text-[var(--color-gold-ink)]">→</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
-        <div className="mt-auto pt-8 grid gap-3">
-          <p className="text-sm text-center text-[var(--color-text-muted)]">
-            {t("mobileHours", hours)}
-          </p>
+        <div className="mt-auto pt-8 grid gap-4 mm-foot">
+          <div className="grid grid-cols-2 gap-3">
+            <a href={`tel:${SITE.phones[0].tel}`} className="btn btn-outline text-sm uppercase tracking-widest font-medium text-center !px-2">
+              {bar("call")}
+            </a>
+            <a href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline text-sm uppercase tracking-widest font-medium text-center !px-2">
+              {bar("directions")}
+            </a>
+          </div>
           <Link
             href="/visit"
             onClick={() => setMenuOpen(false)}
@@ -286,6 +313,9 @@ export default function Header({
           >
             {t("book")}
           </Link>
+          <p className="text-sm text-center text-[var(--color-text-muted)]">
+            {t("mobileHours", hours)}
+          </p>
           <p className="text-center text-sm text-[var(--color-dark)]">{renderLang("text-[var(--color-dark)]")}</p>
         </div>
       </div>

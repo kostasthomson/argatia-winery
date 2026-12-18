@@ -42,7 +42,7 @@ export default function MobileActionBar() {
       aria-label={t("label")}
       // inert while hidden so links are not tabbable off-screen
       inert={!visible}
-      className={`md:hidden print:hidden fixed inset-x-0 bottom-0 z-30 flex bg-white shadow-[0_-2px_12px_rgba(0,0,0,0.12)] transition-transform duration-300 motion-reduce:transition-none ${visible ? "translate-y-0" : "translate-y-full"}`}
+      className={`lg:hidden print:hidden fixed inset-x-0 bottom-0 z-30 flex bg-white shadow-[0_-2px_12px_rgba(0,0,0,0.12)] transition-transform duration-300 motion-reduce:transition-none ${visible ? "translate-y-0" : "translate-y-full"}`}
     >
       <a href={`tel:${SITE.phones[0].tel}`} className={item}>{t("call")}</a>
       <a href={mapsDirectionsUrl} target="_blank" rel="noopener noreferrer" className={item}>{t("directions")}</a>
