@@ -226,6 +226,14 @@ function WineView({ wine }: { wine: Wine }) {
                 </div>
               </section>
             )}
+            {/* Mockup screen 4: bars appear once the winemaker supplies values (wines.json → profile).
+                Until then a marked TODO shows outside production; nothing is invented. */}
+            {!profile && process.env.NODE_ENV !== "production" && (
+              <section aria-labelledby="profile-h">
+                <h2 id="profile-h" className="text-[28px] mb-1.5">{t("profile")}</h2>
+                <p className="todo mb-2 text-sm">{t("profileTodo")}</p>
+              </section>
+            )}
 
             <dl className="grid sm:grid-cols-2 gap-x-8 my-6">
               {specs.map((s) => (

@@ -462,7 +462,8 @@
     "faq": "Frequently asked questions",
     "related": "Also try",
     "viewWine": "View the wine",
-    "metaSuffix": "{type} from Rodochori, Naoussa"
+    "metaSuffix": "{type} from Rodochori, Naoussa",
+    "profileTodo": "TODO(winemaker): values for Body, Acidity, Tannins, Fruit (0–100)."
   },
   "sheet": {
     "title": "Tech sheet",
