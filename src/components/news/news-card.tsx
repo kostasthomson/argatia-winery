@@ -80,7 +80,7 @@ export default function NewsCard({ article }: NewsCardProps) {
 
         <Link
           href={{ pathname: "/news/[slug]", params: { slug: article.slug ?? article.id } }}
-          className="inline-flex items-center gap-1 mt-4 text-sm tracking-wider text-[var(--color-gold-ink)] hover:text-[var(--color-gold-dark)] transition-colors"
+          className="inline-flex items-center gap-1 mt-2 min-h-10 text-sm tracking-wider text-[var(--color-gold-ink)] hover:text-[var(--color-gold-dark)] transition-colors"
         >
           {locale === "el" ? "Διαβάστε περισσότερα" : "Read more"}
           <span aria-hidden="true">&rarr;</span>

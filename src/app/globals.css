@@ -669,3 +669,28 @@ label:has(> input[type="checkbox"]),
 label:has(> input[type="radio"]) {
   min-height: 2.75rem;
 }
+
+/* ── Phase 7: touch targets (≥ 40px) on phones/tablets ─────────────────── */
+@media (pointer: coarse) {
+  footer a[href^="mailto:"],
+  footer a[href^="tel:"],
+  footer a[aria-label*="Facebook"],
+  main a[href*="facebook.com"],
+  footer a[href*="politiki-aporritou"],
+  footer a[href$="/privacy"],
+  main a[href^="mailto:"],
+  main a[href^="tel:"],
+  main a[href*="google.com/maps"],
+  main nav[aria-label] ol a,
+  main article a[class*="underline"],
+  main a.inline-block[class*="underline"] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+  header span a[hreflang] {
+    display: inline-block;
+    padding: 0.7rem 0.5rem;
+    margin: -0.7rem -0.5rem;
+  }
+}
