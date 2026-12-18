@@ -1,9 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { localizedAlternates } from "@/lib/seo";
+import { localizedAlternates, localizedPath } from "@/lib/seo";
 import { SITE, SITE_URL, pick } from "@/lib/site";
 import ArticleContent from "@/components/news/article-content";
 
@@ -12,17 +12,17 @@ import ArticleContent from "@/components/news/article-content";
 export const dynamic = "force-dynamic";
 
 interface ArticlePageProps {
-	params: Promise<{ locale: string; id: string }>;
+	params: Promise<{ locale: string; slug: string }>;
 }
 
 export async function generateMetadata({
 	params,
 }: ArticlePageProps): Promise<Metadata> {
-	const { locale, id } = await params;
+	const { locale, slug: key } = await params;
 	try {
-		const { getNewsItemById, toClientNewsItem } = await import("@/lib/news");
-		const item = await getNewsItemById(id);
-		if (!item || !item.published) return {};
+		const { getPublishedNewsByKey, toClientNewsItem } = await import("@/lib/news");
+		const item = await getPublishedNewsByKey(key);
+		if (!item) return {};
 		const article = toClientNewsItem(item);
 		const title =
 			locale === "el"
@@ -44,7 +44,7 @@ export async function generateMetadata({
 				publishedTime: article.date,
 				modifiedTime: article.updatedAt,
 			},
-			alternates: localizedAlternates(locale, { pathname: "/news/[id]", params: { id } }),
+			alternates: localizedAlternates(locale, { pathname: "/news/[slug]", params: { slug: article.slug ?? article.id } }),
 		};
 	} catch {
 		return {};
@@ -52,17 +52,26 @@ export async function generateMetadata({
 }
 
 export default async function NewsArticlePage({ params }: ArticlePageProps) {
-	const { locale, id } = await params;
+	const { locale, slug: key } = await params;
 	const t = await getTranslations({ locale, namespace: "news" });
+	const tc = await getTranslations({ locale, namespace: "news.categories" });
 
 	let article;
 	try {
-		const { getNewsItemById, toClientNewsItem } = await import("@/lib/news");
-		const item = await getNewsItemById(id);
-		if (!item || !item.published) notFound();
+		const { getPublishedNewsByKey, toClientNewsItem } = await import("@/lib/news");
+		const item = await getPublishedNewsByKey(key);
+		if (!item) notFound();
 		article = toClientNewsItem(item!);
 	} catch {
 		notFound();
+	}
+
+	// Old id URLs (and any non-canonical key) move permanently to the slug URL
+	const canonicalKey = article.slug ?? article.id;
+	if (canonicalKey !== key) {
+		permanentRedirect(
+			localizedPath(locale, { pathname: "/news/[slug]", params: { slug: canonicalKey } }),
+		);
 	}
 
 	const title =
@@ -88,6 +97,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
 			locale === "el"
 				? (article.excerpt_el ?? title)
 				: (article.excerpt_en ?? article.excerpt_el ?? title),
+		articleSection: tc(article.category),
 		image: article.imageUrl ?? undefined,
 		datePublished: article.date,
 		dateModified: article.updatedAt ?? article.date,
@@ -106,7 +116,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
 		inLanguage: locale === "el" ? "el" : "en",
 		mainEntityOfPage: {
 			"@type": "WebPage",
-			"@id": `${SITE_URL}/${locale}/news/${article.id}`,
+			"@id": `${SITE_URL}${localizedPath(locale, { pathname: "/news/[slug]", params: { slug: canonicalKey } })}`,
 		},
 	};
 
@@ -141,6 +151,8 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
 						aria-hidden="true"
 					/>
 					<div className="flex items-center justify-center gap-4 text-sm text-white">
+						<span className="uppercase tracking-wider border border-white px-2 py-0.5 text-xs">{tc(article.category)}</span>
+						<span aria-hidden="true">·</span>
 						<time dateTime={article.date}>{dateFormatted}</time>
 						<span aria-hidden="true">·</span>
 						<span>{article.author}</span>

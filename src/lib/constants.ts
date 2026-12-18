@@ -22,7 +22,16 @@ export const DEFAULT_LOCALE: Locale = "el";
 /** Firestore collection names */
 export const COLLECTIONS = {
   news: "news",
+  /** Admin-editable site settings (doc "home": hero image). Public read, owner write. */
+  settings: "settings",
+  /** Newsletter subscribers. Server-only (firebase-admin); denied to every client. */
+  subscribers: "subscribers",
 } as const;
+
+/** News categories. Keys are stored in Firestore; labels live in messages (news.categories.*). */
+export const NEWS_CATEGORIES = ["award", "harvest", "event", "article"] as const;
+export type NewsCategory = (typeof NEWS_CATEGORIES)[number];
+export const DEFAULT_NEWS_CATEGORY: NewsCategory = "article";
 
 /** Firebase Storage paths */
 export const STORAGE_PATHS = {

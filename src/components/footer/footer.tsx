@@ -1,5 +1,6 @@
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import NewsletterForm from "@/components/footer/newsletter-form";
 import { SITE, formatAddress, pick } from "@/lib/site";
 
 /**
@@ -57,7 +58,7 @@ export default function Footer() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="text-sm text-gray-200 hover:text-[var(--color-gold)] transition-colors duration-200"
+                      className="inline-block py-1 text-sm text-gray-200 hover:text-[var(--color-gold)] transition-colors duration-200"
                     >
                       {label}
                     </Link>
@@ -135,9 +136,17 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className="mt-12 pt-10 border-t border-gray-700 relative">
+          <NewsletterForm />
+        </div>
+
         <div className="border-t border-gray-700 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-300">
           <p>{t("legal", { year: currentYear, legalName: pick(SITE.legalName, locale) })}</p>
-          <p>{t("location")}</p>
+          <p>
+            <Link href="/privacy" className="underline hover:text-[var(--color-gold)]">{t("privacy")}</Link>
+            {" · "}
+            {t("location")}
+          </p>
         </div>
       </div>
     </footer>

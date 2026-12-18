@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SITE } from "@/lib/site";
+import { sendMail, type SendResult } from "@/lib/mail";
 
 // ---------------------------------------------------------------------------
 // In-memory rate limiting — 5 requests per IP per hour.
@@ -113,7 +113,7 @@ function validatePayload(
 }
 
 // ---------------------------------------------------------------------------
-// Email through Resend (plain REST call, no SDK)
+// Email (Resend, see src/lib/mail.ts)
 // ---------------------------------------------------------------------------
 
 const escapeHtml = (v: string) =>
@@ -148,40 +148,9 @@ function buildEmail(d: ContactPayload) {
   };
 }
 
-type SendResult = "sent" | "dry-run" | "unconfigured" | "failed";
-
 async function sendEmail(d: ContactPayload): Promise<SendResult> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  if (!apiKey || !to) {
-    if (process.env.NODE_ENV !== "production") {
-      console.warn("[contact] RESEND_API_KEY / CONTACT_TO_EMAIL not set: dry run", {
-        type: d.inquiryType,
-        name: d.name,
-      });
-      return "dry-run";
-    }
-    console.error("[contact] email is not configured (RESEND_API_KEY, CONTACT_TO_EMAIL)");
-    return "unconfigured";
-  }
-
-  const from = process.env.CONTACT_FROM_EMAIL ?? `${SITE.name.en} <onboarding@resend.dev>`;
   const { subject, text, html } = buildEmail(d);
-  try {
-    const res = await fetch(process.env.RESEND_API_URL ?? "https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: to.split(",").map((x) => x.trim()), reply_to: d.email, subject, text, html }),
-    });
-    if (!res.ok) {
-      console.error("[contact] Resend rejected the message", res.status, await res.text());
-      return "failed";
-    }
-    return "sent";
-  } catch (err) {
-    console.error("[contact] Resend request failed", err);
-    return "failed";
-  }
+  return sendMail({ subject, text, html, replyTo: d.email });
 }
 
 // ---------------------------------------------------------------------------

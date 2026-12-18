@@ -1,4 +1,5 @@
 import { Timestamp } from "firebase/firestore";
+import type { NewsCategory } from "@/lib/constants";
 
 /** A news article stored in Firestore */
 export interface NewsItem {
@@ -15,6 +16,10 @@ export interface NewsItem {
   imageAlt_el?: string;
   imageAlt_en?: string;
   author: string;
+  /** Βράβευση | Τρύγος | Εκδήλωση | Άρθρο (stored as award | harvest | event | article). Missing on old articles = article. */
+  category: NewsCategory;
+  /** URL slug (latin, unique). Missing on old articles: the Firestore id is used in URLs. */
+  slug?: string;
   /** If true, shown in the featured section on the home page */
   featured: boolean;
   /** If false, article is a draft and not visible publicly */

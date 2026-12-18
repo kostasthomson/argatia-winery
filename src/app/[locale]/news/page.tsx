@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { localizedAlternates } from "@/lib/seo";
 import PageHero from "@/components/ui/page-hero";
@@ -25,6 +25,7 @@ export async function generateMetadata({
 
 export default async function NewsPage({ params }: NewsPageProps) {
 	const { locale } = await params;
+	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "news" });
 
 	return (

@@ -10,12 +10,12 @@ export async function GET(
 ) {
   try {
     // Lazy import to avoid Firebase initialization at build time
-    const { getNewsItemById, toClientNewsItem } = await import("@/lib/news");
+    const { getPublishedNewsByKey, toClientNewsItem } = await import("@/lib/news");
 
     const { id } = await params;
-    const item = await getNewsItemById(id);
+    const item = await getPublishedNewsByKey(id);
 
-    if (!item || !item.published) {
+    if (!item) {
       const body: ApiError = { success: false, error: "Article not found.", code: "NOT_FOUND" };
       return NextResponse.json(body, { status: 404 });
     }

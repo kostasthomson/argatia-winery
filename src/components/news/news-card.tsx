@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { NewsItemClient } from "@/types/news";
 
@@ -11,6 +11,7 @@ interface NewsCardProps {
 
 export default function NewsCard({ article }: NewsCardProps) {
   const locale = useLocale();
+  const t = useTranslations("news.categories");
 
   const title =
     locale === "el"
@@ -55,12 +56,14 @@ export default function NewsCard({ article }: NewsCardProps) {
 
       {/* Content */}
       <div className="p-6">
-        <time
-          dateTime={article.date}
-          className="text-xs tracking-wider uppercase text-[var(--color-gold-ink)]"
-        >
-          {dateFormatted}
-        </time>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tracking-wider uppercase text-[var(--color-gold-ink)]">
+          <span
+            className={`px-2 py-0.5 border ${article.category === "award" ? "bg-[var(--color-wine-red)] border-[var(--color-wine-red)] text-white" : "border-[var(--color-gold-ink)]"}`}
+          >
+            {t(article.category)}
+          </span>
+          <time dateTime={article.date}>{dateFormatted}</time>
+        </p>
 
         <h3
           className="text-xl font-normal mt-2 mb-3 text-[var(--color-dark)] line-clamp-2"
@@ -76,7 +79,7 @@ export default function NewsCard({ article }: NewsCardProps) {
         )}
 
         <Link
-          href={{ pathname: "/news/[id]", params: { id: article.id } }}
+          href={{ pathname: "/news/[slug]", params: { slug: article.slug ?? article.id } }}
           className="inline-flex items-center gap-1 mt-4 text-sm tracking-wider text-[var(--color-gold-ink)] hover:text-[var(--color-gold-dark)] transition-colors"
         >
           {locale === "el" ? "Διαβάστε περισσότερα" : "Read more"}

@@ -16,7 +16,7 @@ import {
   type DocumentData,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import { COLLECTIONS, NEWS_LIMITS } from "@/lib/constants";
+import { COLLECTIONS, NEWS_LIMITS, NEWS_CATEGORIES, DEFAULT_NEWS_CATEGORY, type NewsCategory } from "@/lib/constants";
 import type { NewsItem, NewsItemClient, CreateNewsInput, UpdateNewsInput } from "@/types/news";
 
 // ── Converters ─────────────────────────────────────────────────────
@@ -35,6 +35,8 @@ function docToNewsItem(docSnap: QueryDocumentSnapshot<DocumentData>): NewsItem {
     imageAlt_el: data.imageAlt_el,
     imageAlt_en: data.imageAlt_en,
     author: data.author,
+    category: NEWS_CATEGORIES.includes(data.category) ? data.category : DEFAULT_NEWS_CATEGORY,
+    slug: data.slug || undefined,
     featured: data.featured ?? false,
     published: data.published ?? false,
     date: data.date,
@@ -66,11 +68,56 @@ export async function getNewsItemById(id: string): Promise<NewsItem | null> {
   return docToNewsItem(docSnap as QueryDocumentSnapshot<DocumentData>);
 }
 
+/**
+ * Resolve a URL segment to a published article: slug first, then Firestore id
+ * (old links). The slug query includes `published == true` so it satisfies the
+ * public read rule.
+ */
+export async function getPublishedNewsByKey(key: string): Promise<NewsItem | null> {
+  const bySlug = await getDocs(
+    query(newsCol(), where("published", "==", true), where("slug", "==", key), firestoreLimit(1)),
+  );
+  if (!bySlug.empty) return docToNewsItem(bySlug.docs[0]);
+  try {
+    const item = await getNewsItemById(key);
+    return item && item.published ? item : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Admin only: is this slug used by another article (drafts included)? */
+export async function isSlugTaken(slug: string, exceptId?: string): Promise<boolean> {
+  const snap = await getDocs(query(newsCol(), where("slug", "==", slug), firestoreLimit(2)));
+  return snap.docs.some((d) => d.id !== exceptId);
+}
+
 /** Fetch published news with cursor-based pagination. */
 export async function getPublishedNews(options?: {
   limit?: number;
   startAfterDate?: string;
+  /**
+   * Filter by category. Done in memory over the latest 50 published articles so
+   * no composite Firestore index is needed; the result is not paginated.
+   */
+  category?: NewsCategory;
 }): Promise<{ items: NewsItem[]; hasMore: boolean }> {
+  if (options?.category) {
+    const snap = await getDocs(
+      query(
+        newsCol(),
+        where("published", "==", true),
+        orderBy("date", "desc"),
+        firestoreLimit(NEWS_LIMITS.maxPerPage),
+      ),
+    );
+    const items = snap.docs
+      .map(docToNewsItem)
+      .filter((n) => n.category === options.category)
+      .slice(0, options.limit ?? NEWS_LIMITS.maxPerPage);
+    return { items, hasMore: false };
+  }
+
   const pageSize = Math.min(
     options?.limit ?? NEWS_LIMITS.newsPageDefault,
     NEWS_LIMITS.maxPerPage,

@@ -27,10 +27,12 @@ const singleFetcher = async (url: string) => {
 export function useNewsList(params?: {
   limit?: number;
   startAfter?: string;
+  category?: string;
 }) {
   const searchParams = new URLSearchParams();
   if (params?.limit) searchParams.set("limit", String(params.limit));
   if (params?.startAfter) searchParams.set("startAfter", params.startAfter);
+  if (params?.category) searchParams.set("category", params.category);
   const url = `/api/news?${searchParams.toString()}`;
 
   const { data, error, isLoading, mutate } = useSWR(url, apiFetcher, {

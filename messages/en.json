@@ -27,11 +27,12 @@
       "scroll": "Scroll"
     },
     "news": {
-      "title": "Latest News",
-      "subtitle": "Announcements & Events",
+      "title": "News & awards",
+      "subtitle": "Announcements, awards and events",
       "readMore": "Read more",
       "viewAll": "All News",
-      "noNews": "No news at this time."
+      "noNews": "No news at this time.",
+      "awards": "All awards"
     },
     "wines": {
       "title": "Our Wines",
@@ -224,7 +225,18 @@
     "loading": "Loading...",
     "comingSoon": "News articles will appear here soon. Please check back later.",
     "articleNotFound": "Article not found.",
-    "heroAlt": "Argatia winery"
+    "heroAlt": "Argatia winery",
+    "categories": {
+      "award": "Award",
+      "harvest": "Harvest",
+      "event": "Event",
+      "article": "Article"
+    },
+    "filter": {
+      "label": "Category",
+      "all": "All"
+    },
+    "noNewsCategory": "No news in this category yet."
   },
   "contact": {
     "meta": {
@@ -294,7 +306,20 @@
     "hours": "Opening hours",
     "hoursWeekend": "Saturday–Sunday {opens}–{closes}",
     "hoursByAppointment": "Monday–Friday by appointment",
-    "legal": "© {year} {legalName}"
+    "legal": "© {year} {legalName}",
+    "newsletter": {
+      "title": "Newsletter",
+      "text": "News, awards and events from the winery.",
+      "email": "Your email",
+      "submit": "Subscribe",
+      "submitting": "Sending…",
+      "consent": "We will send you a confirmation email. See the <link>privacy policy</link>.",
+      "success": "Almost done! We sent a confirmation email. Open the link in it to complete your subscription.",
+      "errInvalid": "Enter a valid email.",
+      "errSend": "Your subscription was not completed. Please try again later.",
+      "errRate": "Too many attempts. Please try again later."
+    },
+    "privacy": "Privacy policy"
   },
   "common": {
     "loading": "Loading...",
@@ -522,5 +547,73 @@
     "call": "Call",
     "directions": "Directions",
     "visit": "Visit"
+  },
+  "awards": {
+    "meta": {
+      "title": "Awards",
+      "description": "Awards and recognition for the wines of Argatia, Rodochori, Naoussa."
+    },
+    "title": "Awards",
+    "subtitle": "Awards and recognition for our wines",
+    "heroAlt": "An Argatia vineyard in autumn",
+    "empty": "Our awards will appear here.",
+    "allNews": "All news"
+  },
+  "newsletter": {
+    "confirmed": {
+      "title": "Your subscription is confirmed",
+      "text": "Thank you! You will receive news from Argatia. You can unsubscribe at any time from the link in every email."
+    },
+    "invalid": {
+      "title": "Invalid link",
+      "text": "This link is not valid or has expired. Try subscribing again from the bottom of the page."
+    },
+    "unsubscribed": {
+      "title": "You have been unsubscribed",
+      "text": "You will no longer receive emails from us."
+    },
+    "home": "Home",
+    "meta": {
+      "title": "Newsletter"
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy policy",
+      "description": "How Argatia processes your personal data: contact forms, newsletter and page-speed measurements."
+    },
+    "title": "Privacy policy",
+    "updated": "Last updated: December 2026",
+    "controller": {
+      "title": "Data controller",
+      "text": "{name}, {address}. Email: {email}, phone: {phone}."
+    },
+    "data": {
+      "title": "What data we collect",
+      "contact": "Contact and visit forms: name, email, phone (optional) and what you enter in the request (date, number of guests, company, country, message).",
+      "newsletter": "Newsletter: email address, language, date of subscription and confirmation.",
+      "speed": "Page-speed measurements (Vercel Speed Insights): anonymous technical data, no cookies and no identification of individuals."
+    },
+    "purpose": {
+      "title": "Purpose and legal basis",
+      "contact": "Contact and visit requests: to answer your request (Art. 6(1)(b) and (f) GDPR).",
+      "newsletter": "Newsletter: with your consent (Art. 6(1)(a) GDPR), using double opt-in. You can withdraw it at any time with the unsubscribe link in every email."
+    },
+    "recipients": {
+      "title": "Recipients",
+      "text": "We use these providers as processors: Resend (sending email), Google Firebase (storing subscribers) and Vercel (hosting and speed measurements). Some may process data outside the EEA with appropriate safeguards (standard contractual clauses)."
+    },
+    "retention": {
+      "title": "Retention",
+      "text": "Contact requests: as long as needed to serve you and as the law requires. Subscribers: until you unsubscribe. Subscription requests that are never confirmed are not used for mailings."
+    },
+    "rights": {
+      "title": "Your rights",
+      "text": "You have the right of access, rectification, erasure, restriction, objection and portability, and to withdraw consent. Write to us at {email}. You can also complain to the Hellenic Data Protection Authority (dpa.gr)."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "text": "We do not use tracking or advertising cookies. The Google map loads only when you ask for it, and Google may then set its own cookies."
+    }
   }
 }

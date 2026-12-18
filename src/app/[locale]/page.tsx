@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { localizeWine, wines } from "@/lib/wines";
+import HomeHeroImage from "@/components/home/hero-image";
 import WineCard from "@/components/wines/wine-card";
 import PairingFinder from "@/components/home/pairing-finder";
 import QuickFacts from "@/components/home/quick-facts";
@@ -14,6 +15,9 @@ import FeaturedNews from "@/components/home/featured-news";
 
 /** Pairing chips, in display order; labels in messages finder.tags.* */
 const PAIRING_TAGS = ["game", "grill", "stew", "cheese-pie", "fish", "poultry", "pasta-red", "summer"];
+
+// Hero photo comes from Firestore settings: refresh every 5 minutes
+export const revalidate = 300;
 
 interface HomePageProps {
 	params: Promise<{ locale: string }>;
@@ -56,15 +60,7 @@ export default function HomePage({ params }: HomePageProps) {
 				data-hero
 				className="relative flex items-end min-h-[600px] h-[88svh] md:h-screen text-white -mt-20 md:-mt-24"
 			>
-				<Image
-					src="/images/hero-sunset.jpg"
-					alt={hero("imageAlt")}
-					fill
-					priority
-					sizes="100vw"
-					quality={72}
-					className="object-cover object-[35%_50%] md:object-center"
-				/>
+				<HomeHeroImage locale={locale} />
 				<div
 					className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-black/75"
 					aria-hidden="true"

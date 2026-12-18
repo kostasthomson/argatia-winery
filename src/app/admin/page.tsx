@@ -76,6 +76,13 @@ function Dashboard() {
               color: "border-gray-200 bg-white",
             },
             {
+              href: "/admin/settings",
+              icon: "🖼️",
+              title: "Φωτογραφία Αρχικής",
+              desc: "Αλλάξτε τη φωτογραφία στην κορυφή της αρχικής",
+              color: "border-gray-200 bg-white",
+            },
+            {
               href: "/",
               icon: "🌐",
               title: "Προβολή Ιστοτόπου",

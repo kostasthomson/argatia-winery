@@ -3,7 +3,9 @@
 import { useState, useCallback, useRef, type FormEvent, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import DOMPurify from "dompurify";
-import { createNewsItem, updateNewsItem, deleteNewsItem } from "@/lib/news";
+import { createNewsItem, updateNewsItem, deleteNewsItem, isSlugTaken } from "@/lib/news";
+import { slugify } from "@/lib/slug";
+import { NEWS_CATEGORIES, DEFAULT_NEWS_CATEGORY, type NewsCategory } from "@/lib/constants";
 import { uploadNewsImage, deleteNewsImage } from "@/lib/storage";
 import { validateNewsInput, validateNewsUpdate, validateImageFile } from "@/lib/validation";
 import RichTextEditor from "@/components/admin/rich-text-editor";
@@ -26,6 +28,8 @@ interface FormState {
   imageAlt_el: string;
   imageAlt_en: string;
   author: string;
+  category: NewsCategory;
+  slug: string;
   featured: boolean;
   published: boolean;
 }
@@ -33,6 +37,13 @@ interface FormState {
 type Status = "idle" | "saving" | "success" | "error";
 
 // ── Helpers ────────────────────────────────────────────────────────
+
+const CATEGORY_LABELS: Record<NewsCategory, string> = {
+  award: "Βράβευση",
+  harvest: "Τρύγος",
+  event: "Εκδήλωση",
+  article: "Άρθρο",
+};
 
 /** Scroll to the first field that has a validation error. */
 function scrollToFirstError(errors: Record<string, string>) {
@@ -63,10 +74,15 @@ export default function NewsForm({ article, onSuccess }: NewsFormProps) {
     imageAlt_el: article?.imageAlt_el ?? "",
     imageAlt_en: article?.imageAlt_en ?? "",
     author: article?.author ?? "",
+    category: article?.category ?? DEFAULT_NEWS_CATEGORY,
+    // Old articles have no slug yet: suggest one from the title so saving just works
+    slug: article ? (article.slug ?? slugify(article.title_en?.trim() || article.title_el)) : "",
     featured: article?.featured ?? false,
     published: article?.published ?? false,
   });
 
+  // The slug follows the title until the owner edits it by hand (or the article already has one)
+  const [slugTouched, setSlugTouched] = useState(Boolean(article?.slug));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [statusMessage, setStatusMessage] = useState("");
@@ -93,7 +109,13 @@ export default function NewsForm({ article, onSuccess }: NewsFormProps) {
 
   const updateField = useCallback(
     <K extends keyof FormState>(field: K, value: FormState[K]) => {
-      setForm((prev) => ({ ...prev, [field]: value }));
+      setForm((prev) => {
+        const next = { ...prev, [field]: value };
+        if ((field === "title_en" || field === "title_el") && !slugTouched) {
+          next.slug = slugify(next.title_en.trim() || next.title_el);
+        }
+        return next;
+      });
       // Clear the error for this field on change
       setErrors((prev) => {
         if (!(field in prev)) return prev;
@@ -102,7 +124,7 @@ export default function NewsForm({ article, onSuccess }: NewsFormProps) {
         return next;
       });
     },
-    [],
+    [slugTouched],
   );
 
   function handleImageChange(e: ChangeEvent<HTMLInputElement>) {
@@ -155,6 +177,15 @@ export default function NewsForm({ article, onSuccess }: NewsFormProps) {
         return;
       }
 
+      // Slug must be unique
+      if (await isSlugTaken(form.slug.trim(), article?.id)) {
+        const slugErrors = { slug: "Αυτό το slug χρησιμοποιείται ήδη από άλλο άρθρο." };
+        setErrors(slugErrors);
+        setStatus("idle");
+        requestAnimationFrame(() => scrollToFirstError(slugErrors));
+        return;
+      }
+
       // Upload image if new file selected
       let imageUrl: string | undefined = existingImageUrl;
       if (imageFile) {
@@ -189,6 +220,8 @@ export default function NewsForm({ article, onSuccess }: NewsFormProps) {
           imageAlt_el: data.imageAlt_el,
           imageAlt_en: data.imageAlt_en,
           author: data.author as string,
+          category: data.category as NewsCategory,
+          slug: data.slug as string,
           featured: Boolean(data.featured),
           published: Boolean(data.published),
         });
@@ -524,6 +557,48 @@ export default function NewsForm({ article, onSuccess }: NewsFormProps) {
         >
           Ρυθμίσεις
         </legend>
+
+        <div data-field="category">
+          <label htmlFor="category" className={`form-label ${hasError("category") ? "is-invalid" : ""}`}>
+            Κατηγορία <span className="text-red-500">*</span>
+          </label>
+          <select
+            id="category"
+            value={form.category}
+            onChange={(e) => updateField("category", e.target.value as NewsCategory)}
+            className="form-input"
+            aria-invalid={hasError("category")}
+          >
+            {NEWS_CATEGORIES.map((c) => (
+              <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>
+            ))}
+          </select>
+          {errors.category && <p className="form-error" role="alert">{errors.category}</p>}
+        </div>
+
+        <div data-field="slug">
+          <label htmlFor="slug" className={`form-label ${hasError("slug") ? "is-invalid" : ""}`}>
+            Slug (διεύθυνση άρθρου) <span className="text-red-500">*</span>
+          </label>
+          <input
+            id="slug"
+            type="text"
+            value={form.slug}
+            onChange={(e) => {
+              setSlugTouched(true);
+              updateField("slug", e.target.value.toLowerCase());
+            }}
+            className="form-input"
+            aria-invalid={hasError("slug")}
+            aria-describedby="slug-hint"
+            maxLength={80}
+          />
+          <p id="slug-hint" className="text-xs text-gray-500 mt-1">
+            Συμπληρώνεται αυτόματα από τον τίτλο. Λατινικά, αριθμοί και παύλες. Αν το αλλάξετε αργότερα,
+            οι παλιοί σύνδεσμοι με slug θα σταματήσουν να λειτουργούν.
+          </p>
+          {errors.slug && <p id="slug-error" className="form-error" role="alert">{errors.slug}</p>}
+        </div>
 
         <div data-field="author">
           <label

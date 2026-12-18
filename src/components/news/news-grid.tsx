@@ -4,9 +4,41 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useNewsList } from "@/hooks/useNews";
 import NewsCard from "@/components/news/news-card";
+import { NEWS_CATEGORIES, type NewsCategory } from "@/lib/constants";
 import type { NewsItemClient } from "@/types/news";
 
-export default function NewsGrid() {
+interface NewsGridProps {
+  /** Fixed category (awards page). When omitted, filter chips are shown. */
+  category?: NewsCategory;
+  emptyText?: string;
+}
+
+/** News list with category filter chips, or a fixed category (awards). */
+export default function NewsGrid({ category, emptyText }: NewsGridProps) {
+  const t = useTranslations("news");
+  const [selected, setSelected] = useState<NewsCategory | undefined>(category);
+
+  return (
+    <div>
+      {!category && (
+        <div role="group" aria-label={t("filter.label")} className="flex flex-wrap gap-2 mb-10 justify-center">
+          <button type="button" className="chip" aria-pressed={!selected} onClick={() => setSelected(undefined)}>
+            {t("filter.all")}
+          </button>
+          {NEWS_CATEGORIES.map((c) => (
+            <button key={c} type="button" className="chip" aria-pressed={selected === c} onClick={() => setSelected(c)}>
+              {t(`categories.${c}`)}
+            </button>
+          ))}
+        </div>
+      )}
+      {/* key resets pagination when the category changes */}
+      <NewsList key={selected ?? "all"} category={selected} emptyText={emptyText ?? (selected ? t("noNewsCategory") : undefined)} />
+    </div>
+  );
+}
+
+function NewsList({ category, emptyText }: { category?: NewsCategory; emptyText?: string }) {
   const t = useTranslations("news");
   const [allArticles, setAllArticles] = useState<NewsItemClient[]>([]);
   const [cursor, setCursor] = useState<string | undefined>(undefined);
@@ -15,6 +47,7 @@ export default function NewsGrid() {
   // Fetch the current page
   const { articles, meta, isLoading, error } = useNewsList({
     startAfter: cursor,
+    category,
   });
 
   // Merge into accumulated list when new data arrives
@@ -36,7 +69,7 @@ export default function NewsGrid() {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" aria-busy="true">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="card overflow-hidden" aria-label={t("loading")}>
+          <div key={i} className="card overflow-hidden" aria-hidden="true">
             <div className="h-48 bg-gradient-to-br from-[var(--color-background)] to-[var(--color-gold-light)] animate-pulse" />
             <div className="p-6 space-y-3">
               <div className="h-3 bg-gray-200 rounded animate-pulse w-1/3" />
@@ -65,7 +98,7 @@ export default function NewsGrid() {
       <div className="text-center py-16 border border-dashed border-[var(--color-border)] rounded-2xl">
         <p className="text-4xl mb-4" aria-hidden="true">📰</p>
         <p className="text-lg font-normal text-[var(--color-text-muted)]">
-          {t("noNews")}
+          {emptyText ?? t("noNews")}
         </p>
       </div>
     );

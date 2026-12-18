@@ -27,6 +27,17 @@ service cloud.firestore {
       allow read: if isAdmin();
     }
 
+    // ── Site settings (Home hero image) ──────────────────
+    // Only the "home" document is public; only the owner can change it.
+    match /settings/{docId} {
+      allow read: if docId == "home";
+      allow write: if isAdmin();
+    }
+
+    // ── Subscribers ──────────────────────────────────────
+    // Deliberately no rule: the newsletter API writes with firebase-admin
+    // (which bypasses rules), so no browser can read or write this collection.
+
     // ── Deny everything else by default ──────────────────
     match /{document=**} {
       allow read, write: if false;

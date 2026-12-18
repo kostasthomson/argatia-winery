@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import { NextResponse, type NextRequest } from "next/server";
-import { NEWS_LIMITS } from "@/lib/constants";
+import { NEWS_LIMITS, NEWS_CATEGORIES, type NewsCategory } from "@/lib/constants";
 import type { ApiResponse, ApiError, ApiMeta } from "@/types/api";
 import type { NewsItemClient } from "@/types/news";
 
@@ -17,6 +17,10 @@ export async function GET(request: NextRequest) {
       ? Math.min(Math.max(limitParam, 1), NEWS_LIMITS.maxPerPage)
       : NEWS_LIMITS.newsPageDefault;
     const startAfterDate = params.get("startAfter") ?? undefined;
+    const categoryParam = params.get("category");
+    const category = (NEWS_CATEGORIES as readonly string[]).includes(categoryParam ?? "")
+      ? (categoryParam as NewsCategory)
+      : undefined;
 
     if (featured) {
       const items = await getFeaturedNews();
@@ -31,7 +35,7 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    const { items, hasMore } = await getPublishedNews({ limit, startAfterDate });
+    const { items, hasMore } = await getPublishedNews({ limit, startAfterDate, category });
     const data = items.map(toClientNewsItem);
     const meta: ApiMeta = {
       total: data.length,

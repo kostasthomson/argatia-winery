@@ -8,6 +8,7 @@ import { SITE, SITE_URL, pick } from "@/lib/site";
 import { buildWinerySchema } from "@/lib/schema";
 import { localizedAlternates } from "@/lib/seo";
 import { getWineSlugMap } from "@/lib/wines";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import MobileActionBar from "@/components/ui/mobile-action-bar";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
@@ -103,6 +104,8 @@ export default async function LocaleLayout({
           </Main>
           <Footer />
           <MobileActionBar />
+          {/* Cookieless real-user Core Web Vitals; only reports on Vercel */}
+          {process.env.VERCEL && <SpeedInsights />}
         </NextIntlClientProvider>
       </body>
     </html>

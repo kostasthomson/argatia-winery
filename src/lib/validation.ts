@@ -1,4 +1,6 @@
 import type { CreateNewsInput } from "@/types/news";
+import { NEWS_CATEGORIES, type NewsCategory } from "@/lib/constants";
+import { isValidSlug } from "@/lib/slug";
 
 // ── HTML sanitization ──────────────────────────────────────────────
 // Server-side defense-in-depth: strips dangerous HTML before Firestore write.
@@ -118,6 +120,15 @@ function toOptionalString(value: unknown): string | undefined {
   return trimmed.length > 0 ? trimmed : undefined;
 }
 
+const isCategory = (v: unknown): v is NewsCategory =>
+  typeof v === "string" && (NEWS_CATEGORIES as readonly string[]).includes(v);
+
+function slugError(value: unknown): string | null {
+  if (typeof value !== "string" || !isValidSlug(value.trim()))
+    return "Το «Slug» πρέπει να έχει λατινικούς χαρακτήρες, αριθμούς και παύλες (π.χ. vraveusi-2025).";
+  return null;
+}
+
 /** Convert an HTML value to sanitized string or undefined. */
 function toOptionalHtml(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
@@ -161,6 +172,10 @@ export function validateNewsInput(
   const imgAltEnErr = optionalString(data.imageAlt_en, "Alt εικόνας (Αγγλικά)", 200);
   if (imgAltEnErr) errors.imageAlt_en = imgAltEnErr;
 
+  if (!isCategory(data.category)) errors.category = "Επιλέξτε κατηγορία.";
+  const sErr = slugError(data.slug);
+  if (sErr) errors.slug = sErr;
+
   if (Object.keys(errors).length > 0) return { valid: false, errors };
 
   // Build the clean payload — optional fields are `undefined` (omitted from Firestore)
@@ -175,6 +190,8 @@ export function validateNewsInput(
     imageAlt_el: toOptionalString(data.imageAlt_el),
     imageAlt_en: toOptionalString(data.imageAlt_en),
     author: (data.author as string).trim(),
+    category: data.category as NewsCategory,
+    slug: (data.slug as string).trim(),
     featured: Boolean(data.featured),
     published: Boolean(data.published),
   };
@@ -221,6 +238,12 @@ export function validateNewsUpdate(
     if (err) errors.excerpt_en = err;
   }
 
+  if ("category" in data && !isCategory(data.category)) errors.category = "Επιλέξτε κατηγορία.";
+  if ("slug" in data) {
+    const sErr = slugError(data.slug);
+    if (sErr) errors.slug = sErr;
+  }
+
   if (Object.keys(errors).length > 0) return { valid: false, errors };
 
   // Build the clean partial — use `undefined` for cleared optional fields
@@ -236,6 +259,8 @@ export function validateNewsUpdate(
   if ("imageAlt_el" in data) update.imageAlt_el = toOptionalString(data.imageAlt_el);
   if ("imageAlt_en" in data) update.imageAlt_en = toOptionalString(data.imageAlt_en);
   if ("author" in data) update.author = (data.author as string).trim();
+  if ("category" in data) update.category = data.category as NewsCategory;
+  if ("slug" in data) update.slug = (data.slug as string).trim();
   if ("featured" in data) update.featured = Boolean(data.featured);
   if ("published" in data) update.published = Boolean(data.published);
 

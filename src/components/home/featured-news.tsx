@@ -2,12 +2,19 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { useFeaturedNews } from "@/hooks/useNews";
+import { useFeaturedNews, useNewsList } from "@/hooks/useNews";
 import NewsCard from "@/components/news/news-card";
 
 export default function FeaturedNews() {
   const t = useTranslations("home.news");
-  const { articles, isLoading } = useFeaturedNews();
+  const featured = useFeaturedNews();
+  const latest = useNewsList({ limit: 6 });
+  const isLoading = featured.isLoading || latest.isLoading;
+  // Featured first, then the latest news and awards, three cards in total
+  const seen = new Set<string>();
+  const articles = [...featured.articles, ...latest.articles].filter(
+    (a) => !seen.has(a.id) && seen.add(a.id),
+  );
 
   return (
     <section id="news" className="section" aria-labelledby="news-heading">
@@ -42,9 +49,12 @@ export default function FeaturedNews() {
           </p>
         )}
 
-        <div className="text-center mt-12">
+        <div className="text-center mt-12 flex flex-wrap justify-center gap-3">
           <Link href="/news" className="btn btn-outline text-sm tracking-widest uppercase">
             {t("viewAll")}
+          </Link>
+          <Link href="/awards" className="btn btn-outline text-sm tracking-widest uppercase">
+            {t("awards")}
           </Link>
         </div>
       </div>

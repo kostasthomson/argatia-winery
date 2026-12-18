@@ -14,6 +14,8 @@ const STATIC_ROUTES = [
   { href: "/wines", priority: 0.9, changeFrequency: "monthly" as const },
   { href: "/visit", priority: 0.8, changeFrequency: "monthly" as const },
   { href: "/news", priority: 0.8, changeFrequency: "daily" as const },
+  { href: "/awards", priority: 0.6, changeFrequency: "monthly" as const },
+  { href: "/privacy", priority: 0.2, changeFrequency: "yearly" as const },
   { href: "/contact", priority: 0.6, changeFrequency: "yearly" as const },
 ] as const;
 
@@ -69,21 +71,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
     if (res.ok) {
       const json = await res.json();
-      const articles: Array<{ id: string; date: string; updatedAt?: string }> =
+      const articles: Array<{ id: string; slug?: string; date: string; updatedAt?: string }> =
         json?.data ?? [];
 
       for (const article of articles) {
+        const key = article.slug ?? article.id;
         for (const locale of LOCALES) {
           entries.push({
-            url: abs(`/${locale}/news/${article.id}`),
+            url: abs(`/${locale}/news/${key}`),
             lastModified: new Date(article.updatedAt ?? article.date),
             changeFrequency: "weekly",
             priority: 0.7,
             alternates: {
               languages: {
-                el: abs(`/el/news/${article.id}`),
-                en: abs(`/en/news/${article.id}`),
-                "x-default": abs(`/el/news/${article.id}`),
+                el: abs(`/el/news/${key}`),
+                en: abs(`/en/news/${key}`),
+                "x-default": abs(`/el/news/${key}`),
               },
             },
           });
