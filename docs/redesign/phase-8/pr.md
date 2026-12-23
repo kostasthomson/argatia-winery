@@ -20,3 +20,14 @@ Not verified: the admin screens after sign-in (needs the owner login), real Fire
 
 ## Not yet admin-managed
 Vineyards, visit experiences, team/milestones, Home FAQ.
+
+## Deploy commands (run by the owner / developer account)
+```powershell
+npm install -g firebase-tools vercel
+firebase login
+firebase deploy --only firestore:rules,storage
+vercel login
+vercel link
+vercel domains add admin.argatia.gr
+```
+Firebase console → Authentication → Settings → Authorized domains → Add domain → `admin.argatia.gr`.
