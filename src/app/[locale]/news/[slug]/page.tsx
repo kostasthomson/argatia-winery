@@ -86,7 +86,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
 			: (article.imageAlt_en ?? article.imageAlt_el ?? title);
 	const dateFormatted = new Date(article.date).toLocaleDateString(
 		locale === "el" ? "el-GR" : "en-US",
-		{ year: "numeric", month: "long", day: "numeric" },
+		{ timeZone: "Europe/Athens", year: "numeric", month: "long", day: "numeric" },
 	);
 
 	const newsArticleJsonLd = {

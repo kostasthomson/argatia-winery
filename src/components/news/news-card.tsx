@@ -31,7 +31,7 @@ export default function NewsCard({ article }: NewsCardProps) {
 
   const dateFormatted = new Date(article.date).toLocaleDateString(
     locale === "el" ? "el-GR" : "en-US",
-    { year: "numeric", month: "long", day: "numeric" },
+    { timeZone: "Europe/Athens", year: "numeric", month: "long", day: "numeric" },
   );
 
   return (
