@@ -47,17 +47,16 @@ export default function Header({
   const locale = useLocale();
   const otherLocale = locale === "el" ? "en" : "el";
   const pathname = usePathname();
-  // Same page in the other language. Wine URLs have a different slug per language,
-  // so they are rebuilt from the slug map; other pages pass through unchanged.
-  const routeSlug = useParams().slug;
-  const rawSlug = typeof routeSlug === "string" ? routeSlug : undefined;
+  // Same page in the other language. On dynamic routes usePathname() returns the
+  // pattern ("/news/[slug]"), so its params must be passed along. Wines have a
+  // different slug per language; articles and other pages keep the same one.
+  const { locale: _locale, ...routeParams } = useParams<Record<string, string>>();
+  void _locale;
+  if (pathname.startsWith("/wines/") && routeParams.slug) {
+    routeParams.slug = wineSlugs[routeParams.slug] ?? routeParams.slug;
+  }
   const switchHref = (
-    pathname.startsWith("/wines/") && rawSlug
-      ? {
-          pathname: pathname.endsWith("/sheet") ? "/wines/[slug]/sheet" : "/wines/[slug]",
-          params: { slug: wineSlugs[rawSlug] ?? rawSlug },
-        }
-      : pathname
+    pathname.includes("[") ? { pathname, params: routeParams } : pathname
   ) as React.ComponentProps<typeof Link>["href"];
   const [scrolled, setScrolled] = useState(false);
   const [hasHero, setHasHero] = useState(true);
