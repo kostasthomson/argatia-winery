@@ -38,7 +38,8 @@ function isHtmlEmpty(html: string): boolean {
 // ── Image validation ───────────────────────────────────────────────
 
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
-const MAX_IMAGE_SIZE_MB = 5;
+/** Photos are shrunk in the browser before upload (storage.ts), so phone originals are fine. */
+const MAX_IMAGE_SIZE_MB = 25;
 const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
 
 /** Returns an error message string, or null if the file is valid. */

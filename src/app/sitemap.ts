@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL as BASE_URL } from "@/lib/site";
 import { localizedPath } from "@/lib/seo";
 import { wineSlug } from "@/lib/wines";
-import { getWines } from "@/lib/wines-server";
+import { getWines } from "@/lib/content-server";
 
 /** Static pages change only with a deploy, so their lastModified is the build time. */
 const BUILD_TIME = new Date();

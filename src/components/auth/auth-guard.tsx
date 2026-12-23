@@ -25,7 +25,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen flex items-center justify-center bg-[#f8f6f3]">
         <div className="flex flex-col items-center gap-4">
           <div className="w-8 h-8 border-2 border-[#c69d53] border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm text-gray-500 font-light tracking-wider">Loading…</p>
+          <p className="text-sm text-gray-500 ">Φόρτωση…</p>
         </div>
       </div>
     );

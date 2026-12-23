@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import AuthProvider from "@/components/auth/auth-provider";
 import { fontClassName } from "@/lib/fonts";
 import "../globals.css";
+import "./admin.css";
 
 // Admin pages are always server-rendered on demand (never statically generated)
 // because they require live Firebase Auth state and real credentials.
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="el" className={fontClassName}>
-      <body>
+      <body className="adm">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

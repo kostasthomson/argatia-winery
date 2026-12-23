@@ -180,16 +180,15 @@ onAuthStateChanged
 
 Always use `NewsItemClient` (not `NewsItem`) when passing news data to client components — Firestore `Timestamp` objects are not serialisable across the server/client boundary.
 
-## Planned but not yet built (Week 4+)
+## Managed content and the admin panel
 
-The following are scaffolded but incomplete:
-- `src/app/[locale]/news/page.tsx` — static shell, no live Firestore data yet
-- Home page news section — placeholder skeleton, will be wired to Firestore featured news
-- Admin news editor (`/admin/news/new`, `/admin/news/[id]`) — not yet created
-- Firestore CRUD library (`src/lib/news.ts`)
-- Firebase Storage upload helper
-- SWR hooks for news data (`src/hooks/useNews.ts`)
-- API routes (`src/app/api/news/`)
-- JSON-LD structured data, sitemap.xml, robots.txt
+Wines, vineyards, visit experiences and team are edited in `/admin` and stored in Firestore.
 
-When building these, use `NewsItemClient` for all client-side data, `COLLECTIONS.news` (not the string `"news"`) for Firestore collection references, and `STORAGE_PATHS.newsImages` for the Storage path.
+- `src/lib/content-docs.ts` (pure): parses each document type defensively and holds the bundled fallback items from `src/data/*.json`.
+- `src/lib/content-server.ts`: `getWines()`, `getVineyards()`, `getExperiences()`, `getTeam()` for public pages. Published items only; bundled items are used until `settings/content` flags the collection as managed, or when Firestore cannot be read. Never import the JSON files in pages.
+- `src/lib/content-admin.ts`: one CRUD implementation for all four. The first write copies the bundled items to Firestore. `src/lib/news-admin.ts` gives articles the same interface.
+- `src/app/admin/(panel)/`: signed-in pages. A list is `ItemList`, an editor is `ItemEditor` plus an `EditorConfig` (`[id]` = `new` creates). Fields come from `src/components/admin/fields.tsx`, styles from `src/app/admin/admin.css`.
+- Saving calls `/api/admin/revalidate`, which accepts only the owner's Firebase ID token.
+- A new content type needs: a parser and fallback, a collection in `constants.ts`, a rules block, a list page and an editor page.
+
+Test signed-in screens with `firebase emulators:start` and `NEXT_PUBLIC_FIREBASE_EMULATORS=1` (the CLI needs JDK 25 or newer), never against production data.

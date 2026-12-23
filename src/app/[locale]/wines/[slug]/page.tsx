@@ -5,12 +5,13 @@ import { useTranslations, useLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import vineyardsData from "@/data/vineyards.json";
 import { localizedAlternates, localizedPath } from "@/lib/seo";
 import { getWineBySlug, localizeWine, wineSlug } from "@/lib/wines";
-import { getWines } from "@/lib/wines-server";
+import { getVineyards, getWines } from "@/lib/content-server";
+import { pickText } from "@/lib/content-docs";
 import { buildBreadcrumbSchema, buildFaqSchema, buildWineProductSchema } from "@/lib/schema";
 import WineCard from "@/components/wines/wine-card";
+import type { Vineyard } from "@/types/vineyard";
 import type { Wine } from "@/types/wine";
 
 interface Props {
@@ -61,10 +62,10 @@ export default async function WinePage({ params }: Props) {
   const wine = getWineBySlug(wines, locale, slug);
   if (!wine) notFound();
 
-  return <WineView wine={wine} wines={wines} />;
+  return <WineView wine={wine} wines={wines} vineyardsData={await getVineyards()} />;
 }
 
-function WineView({ wine, wines }: { wine: Wine; wines: Wine[] }) {
+function WineView({ wine, wines, vineyardsData }: { wine: Wine; wines: Wine[]; vineyardsData: Vineyard[] }) {
   const t = useTranslations("wine");
   const locale = useLocale();
   const w = localizeWine(wine, locale);
@@ -72,7 +73,7 @@ function WineView({ wine, wines }: { wine: Wine; wines: Wine[] }) {
 
   const vineyards = (wine.vineyardIds ?? [])
     .map((id) => vineyardsData.find((v) => v.id === id))
-    .map((v) => (v ? (locale === "el" ? v.name_el : v.name_en) : null))
+    .map((v) => (v ? pickText(locale, v.name_el, v.name_en) : null))
     .filter(Boolean)
     .join(" / ");
 
@@ -229,7 +230,7 @@ function WineView({ wine, wines }: { wine: Wine; wines: Wine[] }) {
                 </div>
               </section>
             )}
-            {/* Mockup screen 4: bars appear once the winemaker supplies values (wines.json → profile).
+            {/* Mockup screen 4: bars appear once the winemaker supplies values (admin panel → Κρασιά).
                 Until then a marked TODO shows outside production; nothing is invented. */}
             {!profile && process.env.NODE_ENV !== "production" && (
               <section aria-labelledby="profile-h">

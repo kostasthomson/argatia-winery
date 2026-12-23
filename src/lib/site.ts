@@ -30,10 +30,8 @@ export const SITE = {
     country: "GR",
   },
   geo: { latitude: 40.6892856, longitude: 22.0216 },
-  /** Winery building elevation in metres (vineyards are 250–550 m) */
+  /** Winery building elevation in metres (vineyard altitudes come from the admin panel) */
   elevationM: 480,
-  /** Vineyard elevation range in metres, from src/data/vineyards.json */
-  vineyardElevationM: { min: 250, max: 550 },
   /**
    * Opening hours. Mon–Fri are by appointment only, so they are NOT part of
    * the openingHoursSpecification in JSON-LD.

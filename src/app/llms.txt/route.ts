@@ -1,4 +1,4 @@
-import { getWines } from "@/lib/wines-server";
+import { getWines } from "@/lib/content-server";
 import { buildLlmsTxt } from "@/lib/llms";
 
 export const revalidate = 300;

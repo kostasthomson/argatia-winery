@@ -15,13 +15,39 @@ function sanitizeFilename(name: string): string {
     .toLowerCase();
 }
 
+export type ImageFolder = (typeof STORAGE_PATHS)[keyof typeof STORAGE_PATHS];
+
+/** Longest side of an uploaded photo; the largest the site ever displays. */
+const MAX_SIDE = 2000;
+
 /**
- * Upload a news image to Firebase Storage.
+ * Shrink phone photos in the browser before upload (WebP keeps transparency).
+ * Falls back to the original file if the browser cannot convert it.
+ */
+async function shrink(file: File): Promise<Blob> {
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    if (scale === 1 && file.size < 1_000_000) return file;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.86));
+    return blob && blob.size < file.size ? blob : file;
+  } catch {
+    return file;
+  }
+}
+
+/**
+ * Upload an image to Firebase Storage.
  * Returns the public download URL.
  */
-export async function uploadNewsImage(file: File): Promise<string> {
-  const filename = `${Date.now()}-${sanitizeFilename(file.name)}`;
-  const storageRef = ref(storage, `${STORAGE_PATHS.newsImages}/${filename}`);
+export async function uploadImage(folder: ImageFolder, original: File): Promise<string> {
+  const file = await shrink(original);
+  const filename = `${Date.now()}-${sanitizeFilename(original.name)}`;
+  const storageRef = ref(storage, `${folder}/${filename}`);
 
   await uploadBytes(storageRef, file, {
     contentType: file.type,
@@ -47,12 +73,4 @@ export async function deleteNewsImage(imageUrl: string): Promise<void> {
   } catch {
     // Silently ignore — the image may already be deleted or the URL malformed
   }
-}
-
-/** Upload a wine image (bottle or lifestyle photo). Returns the public download URL. */
-export async function uploadWineImage(file: File): Promise<string> {
-  const filename = `${Date.now()}-${sanitizeFilename(file.name)}`;
-  const storageRef = ref(storage, `${STORAGE_PATHS.wineImages}/${filename}`);
-  await uploadBytes(storageRef, file, { contentType: file.type });
-  return getDownloadURL(storageRef);
 }

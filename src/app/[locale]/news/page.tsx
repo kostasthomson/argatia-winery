@@ -6,7 +6,7 @@ import NewsGrid from "@/components/news/news-grid";
 import { loadInitialNews } from "@/lib/news-server";
 
 // Revalidate cached page every hour; ISR keeps content fresh without on-demand rebuilds.
-export const revalidate = 3600;
+export const revalidate = 300;
 
 interface NewsPageProps {
 	params: Promise<{ locale: string }>;

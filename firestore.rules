@@ -33,10 +33,25 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // ── Vineyards, visit experiences, team ───────────────
+    match /vineyards/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+    match /experiences/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+    match /team/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
     // ── Site settings (Home hero image) ──────────────────
-    // Only the "home" document is public; only the owner can change it.
+    // "home" (hero photo) and "content" (which lists are managed here) are
+    // public; only the owner can change them.
     match /settings/{docId} {
-      allow read: if docId == "home";
+      allow read: if docId in ["home", "content"];
       allow write: if isAdmin();
     }
 

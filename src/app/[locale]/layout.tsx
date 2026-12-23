@@ -8,7 +8,7 @@ import { SITE, SITE_URL, pick } from "@/lib/site";
 import { buildWinerySchema } from "@/lib/schema";
 import { localizedAlternates } from "@/lib/seo";
 import { getWineSlugMap } from "@/lib/wines";
-import { getWines } from "@/lib/wines-server";
+import { getWines } from "@/lib/content-server";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import MobileActionBar from "@/components/ui/mobile-action-bar";
 import Header from "@/components/header/header";

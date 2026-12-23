@@ -1,6 +1,10 @@
 /** A vineyard location owned by Argatia */
 export interface Vineyard {
   id: string;
+  /** Display order */
+  order: number;
+  /** Missing = published (bundled fallback data). */
+  published?: boolean;
   /** Vineyard name in Greek */
   name_el: string;
   /** Vineyard name in English */
@@ -11,8 +15,8 @@ export interface Vineyard {
   location_en: string;
   /** Elevation above sea level in meters */
   elevationM: number;
-  /** Year the vineyard was established */
-  established: number;
+  /** Year the vineyard was established; null = unknown, not shown */
+  established: number | null;
   /** Soil type description in Greek */
   soil_el: string;
   /** Soil type description in English */
@@ -27,15 +31,14 @@ export interface Vineyard {
   description_el: string;
   /** Full description in English */
   description_en: string;
-  /** GPS coordinates [latitude, longitude] */
-  coordinates: [number, number];
+  /** GPS coordinates [latitude, longitude]; null = left out of the structured data */
+  coordinates: [number, number] | null;
   /** URL anchor on the vineyards page (#krasna, #lakka, #xerolakos) */
   anchor: string;
-  /** Position and hit radius on the schematic SVG map (viewBox 620×700) */
-  mapPoint: { x: number; y: number; r: number };
+  /** Position and hit radius on the schematic SVG map (viewBox 620×700); null = not on the map */
+  mapPoint: { x: number; y: number; r: number } | null;
   /**
-   * Photo path in /public/images/vineyards/. null until the owner supplies one
-   * (TODO(owner): one photo per parcel).
+   * Photo. null until the owner supplies one (TODO(owner): one photo per parcel).
    */
   photo: string | null;
 }

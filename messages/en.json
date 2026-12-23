@@ -36,7 +36,7 @@
     },
     "wines": {
       "title": "Our Wines",
-      "subtitle": "Five labels from Greek varieties and organic vineyards.",
+      "subtitle": "{count, plural, =5 {Five labels} one {# label} other {# labels}} from Greek varieties and organic vineyards.",
       "viewAll": "View all wines"
     },
     "about": {
@@ -59,7 +59,7 @@
       "def": "a very important institution of the Pontian agricultural society (S. Efstathiadis, 1984). It is considered the supreme manifestation of the collective spirit among the populations of Greek origin in Pontus, since it requires people to cooperate towards a common goal."
     },
     "terroir": {
-      "title": "Three vineyards, three altitudes",
+      "title": "{count, plural, =3 {Three vineyards, three altitudes} other {Our vineyards}}",
       "text": "Krasna and Xerolakkos in Rodochori, Lakka in Giannakochori. Organic farming since the first planting.",
       "elevLabel": "Altitude by vineyard",
       "winery": "Winery",
@@ -94,32 +94,6 @@
       "title": "What Argatia means",
       "text": "Argatia (or Argateia) is a very important institution of the Pontian agricultural society, which according to S. Efstathiadis (1984) is created and established by the need of circumstances and operates in various ways depending on the objectives pursued each time. The institution of Argatia is considered the supreme manifestation of the collective spirit among the populations of Greek origin in Pontus."
     },
-    "team": {
-      "title": "Our People",
-      "founders": "Founders",
-      "secondGen": "2nd Generation",
-      "charoula": {
-        "name": "Dr. Charoula Spintheropoulou",
-        "role": "Viticulturist & Co-Founder",
-        "bio": "Charoula Spintheropoulou is the viticulturist of Argatia Winery and co-founder of the company. Having dedicated her life to viticulture and the study of Greek grape varieties, she lays the foundation for producing high-quality grapes that showcase indigenous varieties and the region's terroir."
-      },
-      "panagiotis": {
-        "name": "Panagiotis Georgiadis",
-        "role": "Owner & Co-Founder",
-        "bio": "Born and raised in Rodochori, he was active in Naoussa, then Thessaloniki, Athens, and finally returned to Rodochori. His bond and memories from village life defined his business choices. His vision: 'To create in our place.' His goal: the winery he and Charoula Spintheropoulou built to become synonymous with quality Xinomauro and a winery that wine lovers reference."
-      },
-      "christoforos": {
-        "name": "Christoforos Georgiadis",
-        "role": "Oenologist",
-        "bio": "Graduated from the Oenology School of Drama. He takes over wine production at Argatia with faith in the potential of Greek wines and optimism for the future."
-      },
-      "konstantinos": {
-        "name": "Konstantinos Georgiadis",
-        "role": "Marketing & Sales",
-        "bio": "Studied digital marketing at the American Farm School. His goal: the evolution of the winery and the spread of Argatia wines throughout the world."
-      },
-      "subtitle": "Two generations dedicated to quality"
-    },
     "heroAlt": "Argatia winery in Rodochori, Naoussa",
     "hero": {
       "eyebrow": "The Winery",
@@ -143,26 +117,6 @@
     "people": {
       "title": "The people",
       "lead": "Two generations, one family.",
-      "charoula": {
-        "role": "Viticulturist · Co-founder",
-        "short": "Having devoted her life to the vine and to the study of Greek varieties, she lays the foundations for high-quality grapes that express the terroir of the area.",
-        "alt": "Dr Charoula Spintheropoulou at the winery entrance"
-      },
-      "panagiotis": {
-        "role": "Owner · Co-founder",
-        "short": "Born in Rodochori, he worked in Naoussa, Thessaloniki and Athens before returning. His goal: for Argatia to become synonymous with the quality of Xinomavro.",
-        "alt": "Panagiotis Georgiadis tasting wine next to a barrel"
-      },
-      "christoforos": {
-        "role": "Winemaker · 2nd generation",
-        "short": "A graduate of the oenology school of Drama, he is responsible for making Argatia's wines.",
-        "alt": "Christoforos Georgiadis raising a glass of wine"
-      },
-      "konstantinos": {
-        "role": "Sales & marketing · 2nd generation",
-        "short": "He studied digital marketing at the American Farm School and is Argatia's sales manager.",
-        "alt": "Konstantinos Georgiadis holding two bottles of Argatia"
-      },
       "more": "Bio"
     }
   },
@@ -240,7 +194,7 @@
     "rangeSubtitle": "Five labels from Greek varieties and organic vineyards.",
     "pdo": "PDO Naoussa",
     "heroSubtitle": "Five labels from Greek varieties and organic vineyards",
-    "subtitle": "Five labels from Greek varieties and organic vineyards"
+    "subtitle": "{count, plural, =5 {Five labels} one {# label} other {# labels}} from Greek varieties and organic vineyards"
   },
   "news": {
     "meta": {
@@ -478,8 +432,7 @@
     "founded": "Founded, {legalName}",
     "organicValue": "DIO",
     "organic": "Certified organic farming",
-    "vineyardsValue": "3",
-    "vineyards": "Vineyards: Krasna, Xerolakkos, Lakka",
+    "vineyards": "{count, plural, one {Vineyard} other {Vineyards}}: {names}",
     "elevationValue": "{min}–{max} m",
     "elevation": "Vineyard altitude",
     "pdoValue": "PDO",
@@ -525,16 +478,6 @@
     },
     "experiences": {
       "title": "Experiences",
-      "tasting": {
-        "title": "Tour & tasting",
-        "text": "The production areas, the family's story and several different labels.",
-        "cta": "Book"
-      },
-      "group": {
-        "title": "Groups & trade",
-        "text": "For groups, restaurants and importers: technical sheets and samples by arrangement.",
-        "cta": "Get in touch"
-      },
       "from": "From {price}",
       "duration": "Duration: {value}"
     },

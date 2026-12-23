@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Icon from "@/components/admin/icons";
+import { publicUrl } from "@/lib/admin-public-url";
 import { useAuth } from "@/hooks/useAuth";
 import { signIn } from "@/lib/auth";
 import type { FirebaseError } from "firebase/app";
@@ -40,6 +41,8 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [siteHref, setSiteHref] = useState("/el");
+  useEffect(() => setSiteHref(publicUrl("/el")), []);
 
   // Redirect if already logged in
   useEffect(() => {
@@ -50,7 +53,10 @@ export default function LoginPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email.trim() || !password) return;
+    if (!email.trim() || !password) {
+      setError("Συμπληρώστε το email και τον κωδικό.");
+      return;
+    }
 
     const lock = readLock();
     if (Date.now() < lock.lockedUntil) {
@@ -95,87 +101,56 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#f8f6f3] px-4">
-      <div className="w-full max-w-sm">
-        {/* Logo / brand */}
-        <div className="text-center mb-10">
-          <p className="text-xs tracking-[0.4em] uppercase text-[#c69d53] mb-3">
-            Argatia Winery
-          </p>
-          <h1
-            className="text-3xl font-light text-[#2c2c2c]"
-            style={{ fontFamily: "var(--font-serif)" }}
-          >
-            Σύνδεση Διαχειριστή
-          </h1>
-          <div className="w-10 h-px bg-[#c69d53] mx-auto mt-4" aria-hidden="true" />
-        </div>
+    <main className="min-h-screen grid lg:grid-cols-2">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/vineyard-aerial.jpg" alt="" className="hidden lg:block w-full h-screen object-cover" />
+      <div className="flex items-center justify-center px-5 py-10">
+        <div className="w-full max-w-[380px]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/brand/logo-gold.png" alt="Αργατία" width={170} className="mb-10 -ml-[17px]" />
+          <h1 className="adm-title">Διαχείριση ιστοτόπου</h1>
+          <p className="adm-lead mb-8">Συνδεθείτε για να αλλάξετε κείμενα, κρασιά και φωτογραφίες.</p>
 
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          aria-label="Admin login form"
-          className="bg-white rounded-2xl shadow-lg p-8 space-y-5"
-        >
-          {error && (
-            <div
-              role="alert"
-              className="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700"
-            >
-              {error}
+          <form onSubmit={handleSubmit} noValidate aria-label="Σύνδεση" className="grid gap-5">
+            {error && <p role="alert" className="adm-error !mt-0">{error}</p>}
+            <div>
+              <label htmlFor="email" className="adm-label">Email</label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="adm-input"
+                autoComplete="username"
+                required
+                disabled={submitting}
+              />
             </div>
-          )}
+            <div>
+              <label htmlFor="password" className="adm-label">Κωδικός</label>
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="adm-input"
+                autoComplete="current-password"
+                required
+                disabled={submitting}
+              />
+            </div>
+            <button type="submit" disabled={submitting} className="adm-btn primary w-full">
+              {submitting ? "Σύνδεση…" : "Σύνδεση"}
+            </button>
+          </form>
 
-          <div>
-            <label htmlFor="email" className="form-label">
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="form-input"
-              placeholder="admin@argatia.gr"
-              autoComplete="username"
-              required
-              disabled={submitting}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="password" className="form-label">
-              Κωδικός
-            </label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="form-input"
-              placeholder="••••••••"
-              autoComplete="current-password"
-              required
-              disabled={submitting}
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={submitting || !email || !password}
-            className="btn btn-gold w-full text-sm tracking-widest uppercase disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {submitting ? "Σύνδεση…" : "Σύνδεση"}
-          </button>
-        </form>
-
-        <p className="text-center mt-6 text-xs text-gray-400">
-          <Link href="/" className="hover:text-[#c69d53] transition-colors">
-            ← Επιστροφή στον ιστότοπο
-          </Link>
-        </p>
+          <a href={siteHref} className="adm-back mt-6">
+            <Icon name="back" size={18} />
+            Επιστροφή στον ιστότοπο
+          </a>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }
 

@@ -1,19 +1,32 @@
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { SITE, pick } from "@/lib/site";
 
 /**
  * Quick-facts band: server-rendered <dl>. The same facts feed the Winery JSON-LD
- * (foundingDate, elevation range) through src/lib/site.ts.
+ * (foundingDate) through src/lib/site.ts; vineyards come from the admin panel.
  */
-export default function QuickFacts() {
+export default function QuickFacts({
+  locale,
+  vineyards,
+}: {
+  locale: string;
+  vineyards: { name: string; elevationM: number }[];
+}) {
   const t = useTranslations("quickFacts");
-  const locale = useLocale();
+  const heights = vineyards.map((v) => v.elevationM);
 
   const facts = [
     { v: String(SITE.foundingYear), l: t("founded", { legalName: pick(SITE.legalName, locale) }) },
     { v: t("organicValue"), l: t("organic") },
-    { v: t("vineyardsValue"), l: t("vineyards") },
-    { v: t("elevationValue", SITE.vineyardElevationM), l: t("elevation") },
+    ...(vineyards.length
+      ? [
+          {
+            v: String(vineyards.length),
+            l: t("vineyards", { count: vineyards.length, names: vineyards.map((v) => v.name).join(", ") }),
+          },
+          { v: t("elevationValue", { min: Math.min(...heights), max: Math.max(...heights) }), l: t("elevation") },
+        ]
+      : []),
     { v: t("pdoValue"), l: t("pdo") },
   ];
 

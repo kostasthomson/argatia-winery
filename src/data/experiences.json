@@ -1,23 +1,28 @@
 [
   {
     "id": "tasting",
-    "confirmed": true,
+    "order": 1,
+    "title_el": "Ξενάγηση & γευσιγνωσία",
+    "title_en": "Tour & tasting",
+    "text_el": "Οι χώροι παραγωγής, η ιστορία της οικογένειας και διαφορετικές ετικέτες.",
+    "text_en": "The production areas, the family's story and several different labels.",
+    "cta_el": "Κράτηση",
+    "cta_en": "Book",
     "price": null,
-    "duration": null,
-    "todo": "TODO(owner): duration and price of the tour & tasting."
-  },
-  {
-    "id": "vineyard-walk",
-    "confirmed": false,
-    "price": null,
-    "duration": null,
-    "todo": "TODO(owner): mockup flagged 'if offered' for a vineyard walk during harvest. Not shown until the owner confirms it exists, with duration and price."
+    "duration_el": null,
+    "duration_en": null
   },
   {
     "id": "group",
-    "confirmed": true,
+    "order": 2,
+    "title_el": "Ομάδες & επαγγελματίες",
+    "title_en": "Groups & trade",
+    "text_el": "Για γκρουπ, εστιατόρια και εισαγωγείς: τεχνικά φύλλα και δείγματα κατόπιν συνεννόησης.",
+    "text_en": "For groups, restaurants and importers: technical sheets and samples by arrangement.",
+    "cta_el": "Επικοινωνία",
+    "cta_en": "Get in touch",
     "price": null,
-    "duration": null,
-    "todo": null
+    "duration_el": null,
+    "duration_en": null
   }
 ]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "charoula",
+    "order": 1,
+    "name_el": "Dr. Χαρούλα Σπινθηροπούλου",
+    "name_en": "Dr. Charoula Spintheropoulou",
+    "role_el": "Αμπελουργός · Συνιδρύτρια",
+    "role_en": "Viticulturist · Co-founder",
+    "bio_el": "Έχοντας αφιερώσει τη ζωή της στην άμπελο και στη μελέτη των ελληνικών ποικιλιών, θέτει τις βάσεις για σταφύλια υψηλής ποιότητας που αναδεικνύουν το terroir της περιοχής.",
+    "bio_en": "Having devoted her life to the vine and to the study of Greek varieties, she lays the foundations for high-quality grapes that express the terroir of the area.",
+    "photo": "/images/people/charoula.jpg",
+    "photoAlt_el": "Η Dr Χαρούλα Σπινθηροπούλου στην είσοδο του οινοποιείου",
+    "photoAlt_en": "Dr Charoula Spintheropoulou at the winery entrance"
+  },
+  {
+    "id": "panagiotis",
+    "order": 2,
+    "name_el": "Παναγιώτης Γεωργιάδης",
+    "name_en": "Panagiotis Georgiadis",
+    "role_el": "Ιδιοκτήτης · Συνιδρυτής",
+    "role_en": "Owner · Co-founder",
+    "bio_el": "Γεννημένος στο Ροδοχώρι, πέρασε από Νάουσα, Θεσσαλονίκη και Αθήνα πριν επιστρέψει. Στόχος του, η Αργατία να γίνει συνώνυμο της ποιότητας του Ξινόμαυρου.",
+    "bio_en": "Born in Rodochori, he worked in Naoussa, Thessaloniki and Athens before returning. His goal: for Argatia to become synonymous with the quality of Xinomavro.",
+    "photo": "/images/people/panagiotis.jpg",
+    "photoAlt_el": "Ο Παναγιώτης Γεωργιάδης δοκιμάζει κρασί δίπλα σε βαρέλι",
+    "photoAlt_en": "Panagiotis Georgiadis tasting wine next to a barrel"
+  },
+  {
+    "id": "christoforos",
+    "order": 3,
+    "name_el": "Χριστόφορος Γεωργιάδης",
+    "name_en": "Christoforos Georgiadis",
+    "role_el": "Οινολόγος · 2η γενιά",
+    "role_en": "Winemaker · 2nd generation",
+    "bio_el": "Απόφοιτος της οινολογικής σχολής της Δράμας, έχει την ευθύνη της οινοποίησης των κρασιών της Αργατίας.",
+    "bio_en": "A graduate of the oenology school of Drama, he is responsible for making Argatia's wines.",
+    "photo": "/images/people/christoforos.jpg",
+    "photoAlt_el": "Ο Χριστόφορος Γεωργιάδης σηκώνει ποτήρι κρασί",
+    "photoAlt_en": "Christoforos Georgiadis raising a glass of wine"
+  },
+  {
+    "id": "konstantinos",
+    "order": 4,
+    "name_el": "Κωνσταντίνος Γεωργιάδης",
+    "name_en": "Konstantinos Georgiadis",
+    "role_el": "Πωλήσεις & marketing · 2η γενιά",
+    "role_en": "Sales & marketing · 2nd generation",
+    "bio_el": "Σπούδασε ψηφιακό μάρκετινγκ στην Αμερικανική Γεωργική Σχολή και είναι υπεύθυνος πωλήσεων της Αργατίας.",
+    "bio_en": "He studied digital marketing at the American Farm School and is Argatia's sales manager.",
+    "photo": "/images/people/konstantinos.jpg",
+    "photoAlt_el": "Ο Κωνσταντίνος Γεωργιάδης κρατά δύο φιάλες Αργατία",
+    "photoAlt_en": "Konstantinos Georgiadis holding two bottles of Argatia"
+  }
+]

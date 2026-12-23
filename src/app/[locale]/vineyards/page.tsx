@@ -1,15 +1,14 @@
 import Image from "next/image";
-import { useTranslations, useLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { use } from "react";
 import type { Metadata } from "next";
 import { localizedAlternates, localizedPath } from "@/lib/seo";
 import { buildVineyardPlaceSchema } from "@/lib/schema";
-import vineyardsDataRaw from "@/data/vineyards.json";
-import type { Vineyard } from "@/types/vineyard";
+import { getVineyards } from "@/lib/content-server";
+import { pickList, pickText } from "@/lib/content-docs";
 import VineyardMap, { type MapVineyard } from "@/components/vineyards/vineyard-map";
 
-const vineyardsData = vineyardsDataRaw as unknown as Vineyard[];
+// Vineyards are managed in the admin panel
+export const revalidate = 300;
 
 interface VineyardsPageProps {
 	params: Promise<{ locale: string }>;
@@ -32,11 +31,12 @@ export async function generateMetadata({
  * photo, a keyboard-accessible schematic map, and one anchored article per
  * parcel (#krasna, #lakka, #xerolakos) with Place schema.
  */
-export default function VineyardsPage({ params }: { params: Promise<{ locale: string }> }) {
-	setRequestLocale(use(params).locale);
-	const t = useTranslations("vineyards");
-	const locale = useLocale();
-	const loc = (el: string, en: string) => (locale === "el" ? el : en);
+export default async function VineyardsPage({ params }: VineyardsPageProps) {
+	const { locale } = await params;
+	setRequestLocale(locale);
+	const t = await getTranslations({ locale, namespace: "vineyards" });
+	const vineyardsData = await getVineyards();
+	const loc = (el: string, en: string) => pickText(locale, el, en);
 
 	const mapData: MapVineyard[] = vineyardsData.map((v) => ({
 		id: v.id,
@@ -46,10 +46,8 @@ export default function VineyardsPage({ params }: { params: Promise<{ locale: st
 		elevationM: v.elevationM,
 		established: v.established,
 		soil: loc(v.soil_el, v.soil_en),
-		varieties: loc(v.varieties_el.join(", "), v.varieties_en.join(", ")),
-		x: v.mapPoint.x,
-		y: v.mapPoint.y,
-		r: v.mapPoint.r,
+		varieties: pickList(locale, v.varieties_el, v.varieties_en).join(", "),
+		point: v.mapPoint,
 	}));
 
 	const places = vineyardsData.map((v) =>
@@ -58,8 +56,7 @@ export default function VineyardsPage({ params }: { params: Promise<{ locale: st
 			name: loc(v.name_el, v.name_en),
 			description: loc(v.description_el, v.description_en),
 			locality: loc(v.location_el, v.location_en),
-			latitude: v.coordinates[0],
-			longitude: v.coordinates[1],
+			coordinates: v.coordinates,
 			elevationM: v.elevationM,
 			image: v.photo ?? undefined,
 		}),
@@ -99,13 +96,16 @@ export default function VineyardsPage({ params }: { params: Promise<{ locale: st
 				</div>
 			</section>
 
+			{mapData.length > 0 && (
 			<section className="section" aria-labelledby="map-heading">
 				<div className="mx-auto w-full max-w-[1160px] px-6 md:px-7">
 					<h2 id="map-heading" className="sr-only">{t("map.label")}</h2>
 					<VineyardMap vineyards={mapData} />
 				</div>
 			</section>
+			)}
 
+			{vineyardsData.length > 0 && (
 			<section className="section-alt" aria-labelledby="parcels-heading">
 				<div className="mx-auto w-full max-w-[1160px] px-6 md:px-7">
 					<h2 id="parcels-heading" className="sr-only">{t("map.group")}</h2>
@@ -123,7 +123,7 @@ export default function VineyardsPage({ params }: { params: Promise<{ locale: st
 											<Image src={v.photo} alt={name} fill sizes="(max-width: 768px) 100vw, 560px" quality={72} className="object-cover" />
 										</div>
 									) : (
-										/* TODO(owner): one photo per parcel (vineyards.json → photo) */
+										/* TODO(owner): one photo per parcel (admin panel → Αμπελώνες) */
 										<div className="photo-slot h-72 md:h-96">
 											<p>
 												{t("photoSlot", { name })}
@@ -141,11 +141,11 @@ export default function VineyardsPage({ params }: { params: Promise<{ locale: st
 										<dl className="grid grid-cols-2 gap-4">
 											{[
 												[t("elevation"), t("elevationValue", { value: v.elevationM })],
-												[t("established"), String(v.established)],
+												[t("established"), v.established ? String(v.established) : ""],
 												[t("soil"), loc(v.soil_el, v.soil_en)],
-												[t("varieties"), (locale === "el" ? v.varieties_el : v.varieties_en).join(", ")],
+												[t("varieties"), pickList(locale, v.varieties_el, v.varieties_en).join(", ")],
 												[t("rootstock"), v.rootstock.join(", ")],
-											].map(([label, value]) => (
+											].filter(([, value]) => value).map(([label, value]) => (
 												<div key={label} className="border-l-2 border-[var(--color-gold-medium)] pl-4">
 													<dt className="text-xs uppercase tracking-wider text-[var(--color-text-muted)] mb-1">{label}</dt>
 													<dd className="text-sm text-[var(--color-dark)]">{value}</dd>
@@ -159,6 +159,7 @@ export default function VineyardsPage({ params }: { params: Promise<{ locale: st
 					</div>
 				</div>
 			</section>
+			)}
 
 			<section className="section" aria-labelledby="organic-heading">
 				<div className="container mx-auto px-6 max-w-[1200px]">

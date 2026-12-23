@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { localizeWine } from "@/lib/wines";
-import { getWines } from "@/lib/wines-server";
+import { getVineyards, getWines } from "@/lib/content-server";
+import { VINEYARDS, pickText } from "@/lib/content-docs";
 import HomeHeroImage from "@/components/home/hero-image";
 import WineCard from "@/components/wines/wine-card";
 import PairingFinder from "@/components/home/pairing-finder";
 import Footnote from "@/components/home/footnote";
 import QuickFacts from "@/components/home/quick-facts";
 import { SITE, mapsDirectionsUrl, formatAddress } from "@/lib/site";
-import vineyardsData from "@/data/vineyards.json";
 import { buildFaqSchema } from "@/lib/schema";
 import { localizedAlternates } from "@/lib/seo";
 import FeaturedNews from "@/components/home/featured-news";
@@ -42,7 +42,7 @@ export async function generateMetadata({
 export default async function HomePage({ params }: HomePageProps) {
 	const { locale } = await params;
 	setRequestLocale(locale);
-	const wines = await getWines();
+	const [wines, vineyards] = await Promise.all([getWines(), getVineyards()]);
 	const hero = await getTranslations({ locale, namespace: "home.hero" });
 	const about = await getTranslations({ locale, namespace: "home.about" });
 	const winesT = await getTranslations({ locale, namespace: "home.wines" });
@@ -58,14 +58,19 @@ export default async function HomePage({ params }: HomePageProps) {
 	const visitPage = await getTranslations({ locale, namespace: "visit.hero" });
 
 	const elevations = [
-		...vineyardsData.map((v) => ({
+		...vineyards.map((v) => ({
 			id: v.id,
-			name: locale === "el" ? v.name_el : v.name_en,
+			name: pickText(locale, v.name_el, v.name_en),
 			m: v.elevationM,
 			winery: false,
 		})),
 		{ id: "winery", name: terroir("winery"), m: SITE.elevationM, winery: true },
 	].sort((x, y) => x.m - y.m);
+	// The band's sentence names the three original parcels, so it only fits that set
+	const originalParcels =
+		vineyards.length === VINEYARDS.bundled.length &&
+		VINEYARDS.bundled.every((b) => vineyards.some((v) => v.id === b.id));
+	const heights = vineyards.map((v) => v.elevationM);
 	const maxElev = Math.max(...elevations.map((e) => e.m));
 	const faqItems = [1, 2, 3].map((n) => ({
 		q: faqT(`q${n}`),
@@ -139,7 +144,10 @@ export default async function HomePage({ params }: HomePageProps) {
 				</div>
 			</section>
 
-			<QuickFacts />
+			<QuickFacts
+				locale={locale}
+				vineyards={vineyards.map((v) => ({ name: pickText(locale, v.name_el, v.name_en), elevationM: v.elevationM }))}
+			/>
 
 			{/* ══════════════════════════════════════════
           STORY SNAPSHOT
@@ -190,7 +198,7 @@ export default async function HomePage({ params }: HomePageProps) {
 					<h2 id="wines-heading" className="section-title">
 						{winesT("title")}
 					</h2>
-					<p className="section-subtitle">{winesT("subtitle")}</p>
+					<p className="section-subtitle">{winesT("subtitle", { count: wines.length })}</p>
 
 					<div className="wine-grid mt-4">
 						{wines.map((wine) => (
@@ -221,8 +229,9 @@ export default async function HomePage({ params }: HomePageProps) {
 
 			{/* ══════════════════════════════════════════
           TERROIR: photo beside a solid panel (no text over the photo)
-          Altitudes come from vineyards.json and SITE.
+          Altitudes come from the vineyards (admin panel) and SITE.
       ══════════════════════════════════════════ */}
+			{vineyards.length > 0 && (
 			<section className="grid md:grid-cols-[5fr_7fr] min-h-[420px]" aria-labelledby="vineyard-banner-heading">
 				<div className="relative min-h-[280px] md:min-h-full">
 					<Image
@@ -235,13 +244,13 @@ export default async function HomePage({ params }: HomePageProps) {
 					/>
 				</div>
 				<div className="bg-[#efe8dc] px-6 py-12 md:px-12 md:py-14">
-					<p className="text-sm tracking-[0.1em] uppercase font-medium mb-3 text-[var(--color-gold-ink)]">
-						{vineyardsT("eyebrow", { min: SITE.vineyardElevationM.min, max: SITE.vineyardElevationM.max })}
+					<p className="text-sm tracking-[0.1em] uppercase font-medium mb-3 text-[#7d5f28]">
+						{vineyardsT("eyebrow", { min: Math.min(...heights), max: Math.max(...heights) })}
 					</p>
 					<h2 id="vineyard-banner-heading" className="text-3xl md:text-4xl mb-4">
-						{terroir("title")}
+						{terroir("title", { count: vineyards.length })}
 					</h2>
-					<p className="text-[#3a3530] leading-relaxed">{terroir("text")}</p>
+					{originalParcels && <p className="text-[#3a3530] leading-relaxed">{terroir("text")}</p>}
 					<ul className="elev my-6" aria-label={terroir("elevLabel")}>
 						{elevations.map((e) => (
 							<li key={e.id}>
@@ -256,6 +265,7 @@ export default async function HomePage({ params }: HomePageProps) {
 					</Link>
 				</div>
 			</section>
+			)}
 
 			{/* ══════════════════════════════════════════
           VISIT BAND: hours, phones, booking (all from site.ts)

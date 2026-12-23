@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { useTranslations, useLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { use } from "react";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { localizedAlternates, localizedPath } from "@/lib/seo";
 import { buildPeopleSchema } from "@/lib/schema";
+import { getTeam } from "@/lib/content-server";
+import { pickText } from "@/lib/content-docs";
 import timeline from "@/data/timeline.json";
 
 interface AboutPageProps {
@@ -24,26 +24,34 @@ export async function generateMetadata({
 	};
 }
 
-const PEOPLE = ["charoula", "panagiotis", "christoforos", "konstantinos"] as const;
+// People are managed in the admin panel
+export const revalidate = 300;
 
 /**
  * Winery page (mockup screen 2): intro + photo, timeline (only dates the
  * owner's documents agree on; conflicts live in src/data/timeline.json as
- * TODOs), founder quote, meaning of "Αργατία", four people with Person schema.
+ * TODOs), founder quote, meaning of "Αργατία", the people (admin panel) with Person schema.
  */
-export default function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
-	setRequestLocale(use(params).locale);
-	const t = useTranslations("about");
-	const team = useTranslations("about.team");
-	const locale = useLocale();
+export default async function AboutPage({ params }: AboutPageProps) {
+	const { locale } = await params;
+	setRequestLocale(locale);
+	const t = await getTranslations({ locale, namespace: "about" });
+	const team = (await getTeam()).map((p) => ({
+		id: p.id,
+		name: pickText(locale, p.name_el, p.name_en),
+		role: pickText(locale, p.role_el, p.role_en),
+		bio: pickText(locale, p.bio_el, p.bio_en),
+		photo: p.photo,
+		alt: pickText(locale, p.photoAlt_el, p.photoAlt_en),
+	}));
 
 	const people = buildPeopleSchema(
-		PEOPLE.map((key) => ({
-			id: key,
-			name: team(`${key}.name`),
-			jobTitle: team(`${key}.role`),
-			description: team(`${key}.bio`),
-			image: `/images/people/${key}.jpg`,
+		team.map((p) => ({
+			id: p.id,
+			name: p.name,
+			jobTitle: p.role,
+			description: p.bio,
+			image: p.photo ?? undefined,
 		})),
 		localizedPath(locale, "/about"),
 	);
@@ -126,35 +134,38 @@ export default function AboutPage({ params }: { params: Promise<{ locale: string
 				</div>
 			</section>
 
+			{team.length > 0 && (
 			<section className="section" aria-labelledby="people-heading">
 				<div className="mx-auto w-full max-w-[1160px] px-6 md:px-7">
 					<h2 id="people-heading" className="text-[32px]">{t("people.title")}</h2>
 					<p className="text-lg text-[var(--color-text-muted)] mb-8">{t("people.lead")}</p>
 					<ul className="list-none p-0 grid gap-x-4 gap-y-8 md:gap-6 grid-cols-2 lg:grid-cols-4">
-						{PEOPLE.map((key) => (
-							<li key={key}>
+						{team.map((p) => (
+							<li key={p.id}>
 								<figure className="m-0">
-									<div className="relative aspect-[4/5]">
-										<Image
-											src={`/images/people/${key}.jpg`}
-											alt={t(`people.${key}.alt`)}
-											fill
-											sizes="(max-width: 640px) 100vw, 280px"
-											quality={72}
-											className="object-cover"
-										/>
+									<div className="relative aspect-[4/5] bg-[#efe8dc]">
+										{p.photo && (
+											<Image
+												src={p.photo}
+												alt={p.alt || p.name}
+												fill
+												sizes="(max-width: 640px) 100vw, 280px"
+												quality={72}
+												className="object-cover"
+											/>
+										)}
 									</div>
 									<figcaption className="pt-4">
 										<small className="block text-xs md:text-[13px] tracking-[0.08em] uppercase text-[var(--color-gold-ink)] font-medium">
-											{t(`people.${key}.role`)}
+											{p.role}
 										</small>
-										<h3 className="text-[18px] md:text-[22px] my-1.5">{team(`${key}.name`)}</h3>
-										<p className="hidden md:block text-[15px] text-[#3a3530]">{t(`people.${key}.short`)}</p>
+										<h3 className="text-[18px] md:text-[22px] my-1.5">{p.name}</h3>
+										{p.bio && <p className="hidden md:block text-[15px] text-[#3a3530]">{p.bio}</p>}
 										{/* Phones: two portraits per row, tap for the bio */}
-										<details className="md:hidden text-[15px] text-[#3a3530]">
+										{p.bio && <details className="md:hidden text-[15px] text-[#3a3530]">
 											<summary className="cursor-pointer text-[var(--color-gold-ink)] underline underline-offset-4">{t("people.more")}</summary>
-											<p className="mt-2">{t(`people.${key}.short`)}</p>
-										</details>
+											<p className="mt-2">{p.bio}</p>
+										</details>}
 									</figcaption>
 								</figure>
 							</li>
@@ -162,6 +173,7 @@ export default function AboutPage({ params }: { params: Promise<{ locale: string
 					</ul>
 				</div>
 			</section>
+			)}
 		</>
 	);
 }

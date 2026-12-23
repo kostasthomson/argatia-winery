@@ -36,7 +36,8 @@
       "y": 236,
       "r": 64
     },
-    "photo": null
+    "photo": null,
+    "order": 1
   },
   {
     "id": "lakka",
@@ -69,7 +70,8 @@
       "y": 628,
       "r": 58
     },
-    "photo": null
+    "photo": null,
+    "order": 2
   },
   {
     "id": "xerolacos",
@@ -102,6 +104,7 @@
       "y": 152,
       "r": 54
     },
-    "photo": null
+    "photo": null,
+    "order": 3
   }
 ]

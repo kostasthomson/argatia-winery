@@ -28,6 +28,12 @@ service firebase.storage {
       allow write: if isAdmin();
     }
 
+    // ── Site images (vineyards, people) ──────────────────
+    match /site-images/{imageFile} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // ── Deny everything else ──────────────────────────────
     match /{allPaths=**} {
       allow read, write: if false;

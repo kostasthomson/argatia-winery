@@ -7,7 +7,11 @@ import ImageExtension from "@tiptap/extension-image";
 import Underline from "@tiptap/extension-underline";
 import TextAlign from "@tiptap/extension-text-align";
 import Placeholder from "@tiptap/extension-placeholder";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { useFeedback } from "@/components/admin/feedback";
+import { STORAGE_PATHS } from "@/lib/constants";
+import { uploadImage } from "@/lib/storage";
+import { validateImageFile } from "@/lib/validation";
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -16,6 +20,7 @@ interface RichTextEditorProps {
   onChange: (html: string) => void;
   placeholder?: string;
   id?: string;
+  ariaLabel?: string;
   ariaInvalid?: boolean;
   ariaDescribedby?: string;
 }
@@ -41,12 +46,14 @@ function ToolbarButton({
       onClick={onClick}
       disabled={disabled}
       title={title}
+      aria-label={title}
+      aria-pressed={active}
       className={`
-        p-1.5 rounded text-sm transition-colors duration-150 min-w-[28px] h-[28px]
+        p-1.5 rounded text-sm transition-colors duration-150 min-w-[36px] h-[36px]
         flex items-center justify-center
         ${active
-          ? "bg-[var(--color-gold)] text-white"
-          : "text-gray-600 hover:bg-gray-100"
+          ? "bg-[var(--color-gold)] text-[#221c14]"
+          : "text-gray-700 hover:bg-gray-100"
         }
         ${disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}
       `}
@@ -78,12 +85,25 @@ function Toolbar({ editor }: { editor: Editor }) {
     setShowLinkInput(false);
   }, [editor, linkUrl]);
 
-  const addImage = useCallback(() => {
-    const url = window.prompt("URL εικόνας:");
-    if (url) {
-      editor.chain().focus().setImage({ src: url }).run();
+  const { toast } = useFeedback();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+
+  async function addImage(file: File | undefined) {
+    if (!file) return;
+    const problem = validateImageFile(file);
+    if (problem) return toast(problem, "bad");
+    setUploading(true);
+    try {
+      const src = await uploadImage(STORAGE_PATHS.newsImages, file);
+      editor.chain().focus().setImage({ src }).run();
+    } catch (error) {
+      console.error("Image upload failed:", error);
+      toast("Η φωτογραφία δεν ανέβηκε. Δοκιμάστε ξανά.", "bad");
+    } finally {
+      setUploading(false);
     }
-  }, [editor]);
+  }
 
   return (
     <div className="border-b border-gray-200 bg-gray-50 px-2 py-1.5 flex flex-wrap items-center gap-0.5">
@@ -220,7 +240,12 @@ function Toolbar({ editor }: { editor: Editor }) {
             type="url"
             value={linkUrl}
             onChange={(e) => setLinkUrl(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && addLink()}
+            aria-label="Διεύθυνση συνδέσμου"
+            onKeyDown={(e) => {
+              if (e.key !== "Enter") return;
+              e.preventDefault(); // do not submit the article form
+              addLink();
+            }}
             placeholder="https://..."
             className="text-xs border border-gray-300 rounded px-2 py-1 w-48 focus:outline-none focus:border-[var(--color-gold)]"
             autoFocus
@@ -228,14 +253,15 @@ function Toolbar({ editor }: { editor: Editor }) {
           <button
             type="button"
             onClick={addLink}
-            className="text-xs text-[var(--color-gold)] hover:text-[var(--color-gold-dark)] font-medium"
+            className="px-2 min-h-[36px] text-sm text-[var(--a-gold-ink)] font-medium"
           >
             OK
           </button>
           <button
             type="button"
             onClick={() => { setShowLinkInput(false); setLinkUrl(""); }}
-            className="text-xs text-gray-400 hover:text-gray-600"
+            aria-label="Ακύρωση συνδέσμου"
+            className="px-2 min-h-[36px] text-sm text-gray-600 hover:text-gray-900"
           >
             ✕
           </button>
@@ -262,7 +288,21 @@ function Toolbar({ editor }: { editor: Editor }) {
       )}
 
       {/* Image */}
-      <ToolbarButton onClick={addImage} title="Εικόνα (URL)">
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        className="hidden"
+        onChange={(e) => {
+          addImage(e.target.files?.[0]);
+          e.target.value = "";
+        }}
+      />
+      <ToolbarButton
+        onClick={() => fileRef.current?.click()}
+        disabled={uploading}
+        title={uploading ? "Η φωτογραφία ανεβαίνει" : "Προσθήκη φωτογραφίας"}
+      >
         <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" />
           <polyline points="21 15 16 10 5 21" />
@@ -301,6 +341,7 @@ export default function RichTextEditor({
   onChange,
   placeholder = "",
   id,
+  ariaLabel,
   ariaInvalid,
   ariaDescribedby,
 }: RichTextEditorProps) {
@@ -337,6 +378,9 @@ export default function RichTextEditor({
     editorProps: {
       attributes: {
         id: id ?? "",
+        role: "textbox",
+        "aria-multiline": "true",
+        "aria-label": ariaLabel ?? "",
         "aria-invalid": ariaInvalid ? "true" : "false",
         "aria-describedby": ariaDescribedby ?? "",
         class:
@@ -358,7 +402,7 @@ export default function RichTextEditor({
         border rounded-lg overflow-hidden transition-all duration-200
         ${ariaInvalid
           ? "border-red-400 shadow-[0_0_0_3px_rgba(220,38,38,0.12)] focus-within:border-red-500 focus-within:shadow-[0_0_0_3px_rgba(220,38,38,0.18)]"
-          : "border-gray-300 focus-within:border-[var(--color-gold)] focus-within:shadow-[0_0_0_3px_var(--color-gold-light)]"
+          : "border-[var(--a-line-strong)] focus-within:border-[var(--color-gold)] focus-within:shadow-[0_0_0_3px_var(--color-gold-light)]"
         }
       `}
     >

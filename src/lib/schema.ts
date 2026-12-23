@@ -152,8 +152,8 @@ interface PlaceInput {
   name: string;
   description: string;
   locality: string;
-  latitude: number;
-  longitude: number;
+  /** [latitude, longitude]; null = unknown */
+  coordinates: [number, number] | null;
   elevationM: number;
   image?: string;
 }
@@ -174,12 +174,14 @@ export function buildVineyardPlaceSchema(p: PlaceInput) {
       addressRegion: "Imathia",
       addressCountry: "GR",
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: p.latitude,
-      longitude: p.longitude,
-      elevation: p.elevationM,
-    },
+    geo: p.coordinates
+      ? {
+          "@type": "GeoCoordinates",
+          latitude: p.coordinates[0],
+          longitude: p.coordinates[1],
+          elevation: p.elevationM,
+        }
+      : undefined,
     containedInPlace: { "@id": WINERY_ID },
   };
 }

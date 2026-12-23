@@ -6,7 +6,7 @@ import PageHero from "@/components/ui/page-hero";
 import NewsGrid from "@/components/news/news-grid";
 import { loadInitialNews } from "@/lib/news-server";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 interface AwardsPageProps {
 	params: Promise<{ locale: string }>;

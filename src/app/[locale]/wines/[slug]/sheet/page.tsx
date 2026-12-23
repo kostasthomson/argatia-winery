@@ -5,12 +5,13 @@ import { useTranslations, useLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import vineyardsData from "@/data/vineyards.json";
 import { localizedAlternates } from "@/lib/seo";
 import { SITE, formatAddress, pick } from "@/lib/site";
 import { getWineBySlug, localizeWine, wineSlug } from "@/lib/wines";
-import { getWines } from "@/lib/wines-server";
+import { getVineyards, getWines } from "@/lib/content-server";
+import { pickText } from "@/lib/content-docs";
 import PrintButton from "@/components/wines/print-button";
+import type { Vineyard } from "@/types/vineyard";
 import type { Wine } from "@/types/wine";
 
 interface Props {
@@ -51,10 +52,10 @@ export default async function SheetPage({ params }: Props) {
   setRequestLocale(locale);
   const wine = getWineBySlug(await getWines(), locale, slug);
   if (!wine) notFound();
-  return <Sheet wine={wine} />;
+  return <Sheet wine={wine} vineyardsData={await getVineyards()} />;
 }
 
-function Sheet({ wine }: { wine: Wine }) {
+function Sheet({ wine, vineyardsData }: { wine: Wine; vineyardsData: Vineyard[] }) {
   const t = useTranslations("sheet");
   const wt = useTranslations("wine");
   const locale = useLocale();
@@ -62,7 +63,7 @@ function Sheet({ wine }: { wine: Wine }) {
 
   const vineyards = (wine.vineyardIds ?? [])
     .map((id) => vineyardsData.find((v) => v.id === id))
-    .map((v) => (v ? (locale === "el" ? v.name_el : v.name_en) : null))
+    .map((v) => (v ? pickText(locale, v.name_el, v.name_en) : null))
     .filter(Boolean)
     .join(" / ");
 

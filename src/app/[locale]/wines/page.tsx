@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { localizedAlternates, localizedPath } from "@/lib/seo";
 import { SITE_URL, SITE, pick } from "@/lib/site";
 import { localizeWine, wineSlug } from "@/lib/wines";
-import { getWines } from "@/lib/wines-server";
+import { getWines } from "@/lib/content-server";
 import PageHero from "@/components/ui/page-hero";
 import WineCard from "@/components/wines/wine-card";
 
@@ -55,7 +55,7 @@ export default async function WinesPage({ params }: WinesPageProps) {
 				objectPosition="50% 62%"
 				alt={t("heroAlt")}
 				title={t("title")}
-				subtitle={t("subtitle")}
+				subtitle={t("subtitle", { count: wines.length })}
 			/>
 			<section className="section" aria-label={t("title")}>
 				<div className="container mx-auto px-6 max-w-[1200px]">
