@@ -1,10 +1,9 @@
-import { useTranslations, useLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { use } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { localizeWine, wines } from "@/lib/wines";
+import { localizeWine } from "@/lib/wines";
+import { getWines } from "@/lib/wines-server";
 import HomeHeroImage from "@/components/home/hero-image";
 import WineCard from "@/components/wines/wine-card";
 import PairingFinder from "@/components/home/pairing-finder";
@@ -40,23 +39,23 @@ export async function generateMetadata({
 	};
 }
 
-export default function HomePage({ params }: HomePageProps) {
-	const { locale: paramLocale } = use(params);
-	setRequestLocale(paramLocale);
-	const locale = useLocale();
-	const hero = useTranslations("home.hero");
-	const about = useTranslations("home.about");
-	const winesT = useTranslations("home.wines");
-	const vineyardsT = useTranslations("home.vineyards");
-	const nav = useTranslations("nav");
-	const home = useTranslations("home");
-	const story = useTranslations("home.story");
-	const terroir = useTranslations("home.terroir");
-	const visit = useTranslations("home.visit");
-	const faqT = useTranslations("home.faq");
-	const footer = useTranslations("footer");
-	const actionBar = useTranslations("actionBar");
-	const visitPage = useTranslations("visit.hero");
+export default async function HomePage({ params }: HomePageProps) {
+	const { locale } = await params;
+	setRequestLocale(locale);
+	const wines = await getWines();
+	const hero = await getTranslations({ locale, namespace: "home.hero" });
+	const about = await getTranslations({ locale, namespace: "home.about" });
+	const winesT = await getTranslations({ locale, namespace: "home.wines" });
+	const vineyardsT = await getTranslations({ locale, namespace: "home.vineyards" });
+	const nav = await getTranslations({ locale, namespace: "nav" });
+	const home = await getTranslations({ locale, namespace: "home" });
+	const story = await getTranslations({ locale, namespace: "home.story" });
+	const terroir = await getTranslations({ locale, namespace: "home.terroir" });
+	const visit = await getTranslations({ locale, namespace: "home.visit" });
+	const faqT = await getTranslations({ locale, namespace: "home.faq" });
+	const footer = await getTranslations({ locale, namespace: "footer" });
+	const actionBar = await getTranslations({ locale, namespace: "actionBar" });
+	const visitPage = await getTranslations({ locale, namespace: "visit.hero" });
 
 	const elevations = [
 		...vineyardsData.map((v) => ({

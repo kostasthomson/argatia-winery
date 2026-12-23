@@ -1,7 +1,8 @@
 import vineyardsData from "@/data/vineyards.json";
 import { SITE, SITE_URL, formatAddress, mapsDirectionsUrl } from "@/lib/site";
 import { localizedPath } from "@/lib/seo";
-import { wines, wineSlug } from "@/lib/wines";
+import { wineSlug } from "@/lib/wines";
+import type { Wine } from "@/types/wine";
 
 const url = (path: string) => `${SITE_URL}${path}`;
 const winePath = (l: "el" | "en", slug: string) =>
@@ -21,7 +22,7 @@ const summary = `> Argatia (Αργατία) is a small family-run organic winery
 > Η Αργατία είναι οικογενειακό βιολογικό οινοποιείο στο Ροδοχώρι Νάουσας, από το ${SITE.foundingYear}, με αποκλειστικά ελληνικές ποικιλίες.`;
 
 /** /llms.txt: short index for AI assistants. */
-export function buildLlmsTxt(): string {
+export function buildLlmsTxt(wines: Wine[]): string {
   const lines = [`# Argatia Winery · Αργατία Οινοποιείο`, "", summary, "", "## Key pages", ""];
   for (const [name, en, el] of keyPages()) lines.push(`- ${name}: [EN](${en}) · [EL](${el})`);
   lines.push("", "## Wines / Κρασιά", "");
@@ -33,7 +34,7 @@ export function buildLlmsTxt(): string {
 }
 
 /** /llms-full.txt: all key facts in Markdown, both languages. */
-export function buildLlmsFullTxt(): string {
+export function buildLlmsFullTxt(wines: Wine[]): string {
   const { hours, geo } = SITE;
   const phones = SITE.phones.map((p) => p.display).join(", ");
   const out: string[] = [

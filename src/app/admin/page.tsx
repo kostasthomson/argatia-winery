@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import AuthGuard from "@/components/auth/auth-guard";
 import { useAuth } from "@/hooks/useAuth";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * Admin dashboard — protected by AuthGuard.
@@ -76,6 +77,13 @@ function Dashboard() {
               color: "border-gray-200 bg-white",
             },
             {
+              href: "/admin/wines",
+              icon: "🍷",
+              title: "Διαχείριση Κρασιών",
+              desc: "Κρασιά, προφίλ γεύσης, φωτογραφίες και συχνές ερωτήσεις",
+              color: "border-gray-200 bg-white",
+            },
+            {
               href: "/admin/settings",
               icon: "🖼️",
               title: "Φωτογραφία Αρχικής",
@@ -83,7 +91,7 @@ function Dashboard() {
               color: "border-gray-200 bg-white",
             },
             {
-              href: "/",
+              href: SITE_URL,
               icon: "🌐",
               title: "Προβολή Ιστοτόπου",
               desc: "Ανοίξτε τον δημόσιο ιστότοπο",

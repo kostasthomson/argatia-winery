@@ -5,9 +5,9 @@ import { routing } from "./i18n/routing";
 /**
  * Next.js middleware:
  * 1. i18n locale routing — redirects / → /el (or /en based on Accept-Language)
- * 2. /admin/login only: per-IP rate limit on page loads and noindex header.
- *    Other admin routes are excluded; they use their own auth guard
- *    (Firebase Auth, client-side).
+ * 2. Admin subdomain routing, noindex header, and a per-IP rate limit on the
+ *    login page. Admin routes use their own auth guard (Firebase Auth,
+ *    client-side).
  */
 const intlMiddleware = createMiddleware(routing);
 
@@ -36,33 +36,82 @@ function loginRateLimit(ip: string): number {
   return entry.count > LOGIN_LIMIT ? Math.ceil((entry.resetAt - now) / 1000) : 0;
 }
 
+/**
+ * The admin panel is served from a subdomain of the brand domain
+ * (admin.<domain>), the same Next app behind the same deployment:
+ *  - admin.<domain>/x      → rewritten to /admin/x (noindex)
+ *  - <domain>/admin/...    → redirected to the admin subdomain in production
+ *  - localhost / *.vercel.app previews keep working at /admin
+ * Override the host with NEXT_PUBLIC_ADMIN_HOST if the subdomain is not "admin.".
+ */
+function hostParts() {
+  const site = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://argatia.gr");
+  const root = site.hostname.replace(/^www\./, "");
+  return { root, adminHost: process.env.NEXT_PUBLIC_ADMIN_HOST ?? `admin.${root}` };
+}
+
+const noindex = (res: NextResponse) => {
+  res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return res;
+};
+
+function loginGuard(request: NextRequest): NextResponse | null {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    request.headers.get("x-real-ip") ??
+    "unknown";
+  const retryAfter = loginRateLimit(ip);
+  if (retryAfter === 0) return null;
+  return noindex(
+    new NextResponse("Too many requests", {
+      status: 429,
+      headers: { "Retry-After": String(retryAfter) },
+    }),
+  );
+}
+
 export default function middleware(request: NextRequest) {
-  if (request.nextUrl.pathname === "/admin/login") {
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-      request.headers.get("x-real-ip") ??
-      "unknown";
-    const retryAfter = loginRateLimit(ip);
-    if (retryAfter > 0) {
-      return new NextResponse("Too many requests", {
-        status: 429,
-        headers: {
-          "Retry-After": String(retryAfter),
-          "X-Robots-Tag": "noindex, nofollow",
-        },
-      });
+  const { pathname } = request.nextUrl;
+  const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+  const { root, adminHost } = hostParts();
+
+  // Admin subdomain: everything is the admin app.
+  if (host === adminHost) {
+    const target = pathname.startsWith("/admin") ? pathname : `/admin${pathname === "/" ? "" : pathname}`;
+    if (target === "/admin/login") {
+      const limited = loginGuard(request);
+      if (limited) return limited;
     }
-    const res = NextResponse.next();
-    res.headers.set("X-Robots-Tag", "noindex, nofollow");
-    return res;
+    const url = request.nextUrl.clone();
+    url.pathname = target;
+    return noindex(NextResponse.rewrite(url));
   }
+
+  // Public domain: /admin belongs on the subdomain.
+  if (pathname.startsWith("/admin")) {
+    if (host === root || host === `www.${root}`) {
+      const url = request.nextUrl.clone();
+      url.protocol = "https";
+      url.host = adminHost;
+      url.port = "";
+      url.pathname = pathname.replace(/^\/admin/, "") || "/";
+      return NextResponse.redirect(url, 308);
+    }
+    // localhost and preview deployments: serve in place
+    if (pathname === "/admin/login") {
+      const limited = loginGuard(request);
+      if (limited) return limited;
+    }
+    return noindex(NextResponse.next());
+  }
+
   return intlMiddleware(request);
 }
 
 export const config = {
-  // Exclude: API routes, Next.js internals, static assets, and /admin/** (except /admin/login)
+  // Everything except API routes, Next.js internals and static assets.
+  // /admin and the admin subdomain are handled inside the middleware.
   matcher: [
-    "/admin/login",
-    "/((?!api|admin|_next/static|_next/image|favicon.ico|images|robots.txt|sitemap.xml|llms.txt|llms-full.txt|opengraph-image|twitter-image).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|images|robots.txt|sitemap.xml|llms.txt|llms-full.txt|opengraph-image|twitter-image).*)",
   ],
 };

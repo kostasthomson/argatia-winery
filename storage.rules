@@ -22,6 +22,12 @@ service firebase.storage {
       allow write: if isAdmin();
     }
 
+    // ── Wine images (bottle shots, lifestyle photos) ─────
+    match /wine-images/{imageFile} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // ── Deny everything else ──────────────────────────────
     match /{allPaths=**} {
       allow read, write: if false;

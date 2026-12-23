@@ -3,16 +3,20 @@ import type { Wine } from "@/types/wine";
 
 const loc = (locale: string) => (locale === "el" ? "el" : "en") as "el" | "en";
 
-/** All wines in display order. */
-export const wines = (winesDataRaw as Wine[])
-  .slice()
-  .sort((a, b) => a.order - b.order);
+export const sortWines = (list: Wine[]) => list.slice().sort((a, b) => a.order - b.order);
+
+/**
+ * Bundled catalogue (src/data/wines.json). Used as the seed for the admin
+ * panel's "import" button and as the fallback when Firestore has no wines or
+ * cannot be read. The live source is Firestore (see wines-server.ts).
+ */
+export const staticWines = sortWines(winesDataRaw as Wine[]);
 
 export const wineSlug = (wine: Wine, locale: string) =>
   locale === "el" ? wine.slug_el : wine.slug_en;
 
-export function getWineBySlug(locale: string, slug: string): Wine | undefined {
-  return wines.find((w) => wineSlug(w, locale) === slug);
+export function getWineBySlug(list: Wine[], locale: string, slug: string): Wine | undefined {
+  return list.find((w) => wineSlug(w, locale) === slug);
 }
 
 /** Locale-resolved text fields of a wine (English falls back to Greek). */
@@ -37,9 +41,9 @@ export function localizeWine(wine: Wine, locale: string) {
 }
 
 /** slug in `locale` → slug in the other language (for the language switcher). */
-export function getWineSlugMap(locale: string): Record<string, string> {
+export function getWineSlugMap(list: Wine[], locale: string): Record<string, string> {
   return Object.fromEntries(
-    wines.map((w) =>
+    list.map((w) =>
       locale === "el" ? [w.slug_el, w.slug_en] : [w.slug_en, w.slug_el],
     ),
   );

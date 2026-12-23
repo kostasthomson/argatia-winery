@@ -27,6 +27,12 @@ service cloud.firestore {
       allow read: if isAdmin();
     }
 
+    // ── Wines (managed in the admin panel) ───────────────
+    match /wines/{wineId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
     // ── Site settings (Home hero image) ──────────────────
     // Only the "home" document is public; only the owner can change it.
     match /settings/{docId} {

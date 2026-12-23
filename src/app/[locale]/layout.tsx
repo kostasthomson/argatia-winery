@@ -8,6 +8,7 @@ import { SITE, SITE_URL, pick } from "@/lib/site";
 import { buildWinerySchema } from "@/lib/schema";
 import { localizedAlternates } from "@/lib/seo";
 import { getWineSlugMap } from "@/lib/wines";
+import { getWines } from "@/lib/wines-server";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import MobileActionBar from "@/components/ui/mobile-action-bar";
 import Header from "@/components/header/header";
@@ -97,7 +98,7 @@ export default async function LocaleLayout({
           <a href="#main-content" className="skip-link print:hidden">
             {nav("skip")}
           </a>
-          <Header wineSlugs={getWineSlugMap(locale)} />
+          <Header wineSlugs={getWineSlugMap(await getWines(), locale)} />
           {/* pt-20/pt-24 offsets the fixed header height on mobile/desktop */}
           <Main id="main-content" className="flex flex-col min-h-screen pt-20 md:pt-24 print:pt-0">
             {children}

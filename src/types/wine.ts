@@ -60,4 +60,6 @@ export interface Wine {
   lifestyleAlt_en: string | null;
   faq: WineFaq[];
   order: number;
+  /** Managed in the admin panel. Missing = published (static fallback data). */
+  published?: boolean;
 }

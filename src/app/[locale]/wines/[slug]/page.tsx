@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { useTranslations, useLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { use } from "react";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import vineyardsData from "@/data/vineyards.json";
 import { localizedAlternates, localizedPath } from "@/lib/seo";
-import { getWineBySlug, localizeWine, wines, wineSlug } from "@/lib/wines";
+import { getWineBySlug, localizeWine, wineSlug } from "@/lib/wines";
+import { getWines } from "@/lib/wines-server";
 import { buildBreadcrumbSchema, buildFaqSchema, buildWineProductSchema } from "@/lib/schema";
 import WineCard from "@/components/wines/wine-card";
 import type { Wine } from "@/types/wine";
@@ -17,10 +17,12 @@ interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-// Only the known slugs exist; everything else is a 404.
-export const dynamicParams = false;
+// Wines are managed in the admin panel: new slugs render on demand, then refresh every 5 minutes.
+export const dynamicParams = true;
+export const revalidate = 300;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const wines = await getWines();
   return routing.locales.flatMap((locale) =>
     wines.map((w) => ({ locale, slug: wineSlug(w, locale) })),
   );
@@ -31,7 +33,7 @@ const hrefFor = (wine: Wine, locale: string) =>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const wine = getWineBySlug(locale, slug);
+  const wine = getWineBySlug(await getWines(), locale, slug);
   if (!wine) return {};
   const t = await getTranslations({ locale, namespace: "wine" });
   const w = localizeWine(wine, locale);
@@ -52,16 +54,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function WinePage({ params }: Props) {
-  const { locale, slug } = use(params);
+export default async function WinePage({ params }: Props) {
+  const { locale, slug } = await params;
   setRequestLocale(locale);
-  const wine = getWineBySlug(locale, slug);
+  const wines = await getWines();
+  const wine = getWineBySlug(wines, locale, slug);
   if (!wine) notFound();
 
-  return <WineView wine={wine} />;
+  return <WineView wine={wine} wines={wines} />;
 }
 
-function WineView({ wine }: { wine: Wine }) {
+function WineView({ wine, wines }: { wine: Wine; wines: Wine[] }) {
   const t = useTranslations("wine");
   const locale = useLocale();
   const w = localizeWine(wine, locale);

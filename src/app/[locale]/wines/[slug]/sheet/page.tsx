@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { useTranslations, useLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { use } from "react";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import vineyardsData from "@/data/vineyards.json";
 import { localizedAlternates } from "@/lib/seo";
 import { SITE, formatAddress, pick } from "@/lib/site";
-import { getWineBySlug, localizeWine, wines, wineSlug } from "@/lib/wines";
+import { getWineBySlug, localizeWine, wineSlug } from "@/lib/wines";
+import { getWines } from "@/lib/wines-server";
 import PrintButton from "@/components/wines/print-button";
 import type { Wine } from "@/types/wine";
 
@@ -17,9 +17,11 @@ interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 300;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const wines = await getWines();
   return routing.locales.flatMap((locale) =>
     wines.map((w) => ({ locale, slug: wineSlug(w, locale) })),
   );
@@ -30,7 +32,7 @@ const hrefFor = (wine: Wine, locale: string) =>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const wine = getWineBySlug(locale, slug);
+  const wine = getWineBySlug(await getWines(), locale, slug);
   if (!wine) return {};
   const t = await getTranslations({ locale, namespace: "sheet" });
   return {
@@ -44,10 +46,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function SheetPage({ params }: Props) {
-  const { locale, slug } = use(params);
+export default async function SheetPage({ params }: Props) {
+  const { locale, slug } = await params;
   setRequestLocale(locale);
-  const wine = getWineBySlug(locale, slug);
+  const wine = getWineBySlug(await getWines(), locale, slug);
   if (!wine) notFound();
   return <Sheet wine={wine} />;
 }

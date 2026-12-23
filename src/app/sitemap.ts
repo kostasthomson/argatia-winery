@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL as BASE_URL } from "@/lib/site";
 import { localizedPath } from "@/lib/seo";
-import { wines, wineSlug } from "@/lib/wines";
+import { wineSlug } from "@/lib/wines";
+import { getWines } from "@/lib/wines-server";
 
 /** Static pages change only with a deploy, so their lastModified is the build time. */
 const BUILD_TIME = new Date();
@@ -46,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Wine pages (the slug differs per language)
   const wineHref = (l: string, slug: string) =>
     ({ pathname: "/wines/[slug]", params: { slug } }) as const;
-  for (const wine of wines) {
+  for (const wine of await getWines()) {
     for (const locale of LOCALES) {
       entries.push({
         url: abs(localizedPath(locale, wineHref(locale, wineSlug(wine, locale)))),

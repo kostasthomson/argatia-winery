@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { useTranslations, useLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { use } from "react";
 import { localizedAlternates, localizedPath } from "@/lib/seo";
 import { SITE_URL, SITE, pick } from "@/lib/site";
-import { localizeWine, wines, wineSlug } from "@/lib/wines";
+import { localizeWine, wineSlug } from "@/lib/wines";
+import { getWines } from "@/lib/wines-server";
 import PageHero from "@/components/ui/page-hero";
 import WineCard from "@/components/wines/wine-card";
 
@@ -25,11 +24,13 @@ export async function generateMetadata({
 }
 
 /** Wines index: five labels, each card links to its own page. */
-export default function WinesPage({ params }: WinesPageProps) {
-	const { locale: paramLocale } = use(params);
-	setRequestLocale(paramLocale);
-	const locale = useLocale();
-	const t = useTranslations("wines");
+export const revalidate = 300;
+
+export default async function WinesPage({ params }: WinesPageProps) {
+	const { locale } = await params;
+	setRequestLocale(locale);
+	const wines = await getWines();
+	const t = await getTranslations({ locale, namespace: "wines" });
 
 	const listJsonLd = {
 		"@context": "https://schema.org",

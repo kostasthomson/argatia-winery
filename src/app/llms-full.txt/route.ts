@@ -1,9 +1,10 @@
+import { getWines } from "@/lib/wines-server";
 import { buildLlmsFullTxt } from "@/lib/llms";
 
-export const dynamic = "force-static";
+export const revalidate = 300;
 
-export function GET() {
-  return new Response(buildLlmsFullTxt(), {
+export async function GET() {
+  return new Response(buildLlmsFullTxt(await getWines()), {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
   });
 }

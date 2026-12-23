@@ -48,3 +48,11 @@ export async function deleteNewsImage(imageUrl: string): Promise<void> {
     // Silently ignore — the image may already be deleted or the URL malformed
   }
 }
+
+/** Upload a wine image (bottle or lifestyle photo). Returns the public download URL. */
+export async function uploadWineImage(file: File): Promise<string> {
+  const filename = `${Date.now()}-${sanitizeFilename(file.name)}`;
+  const storageRef = ref(storage, `${STORAGE_PATHS.wineImages}/${filename}`);
+  await uploadBytes(storageRef, file, { contentType: file.type });
+  return getDownloadURL(storageRef);
+}
